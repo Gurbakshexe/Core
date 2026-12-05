@@ -285,7 +285,7 @@ TabCompleter {
         if (item.getType() != null) {
             Object itemName = item.getType().toString().toLowerCase().replace("_", " ");
             itemName = ((String)itemName).substring(0, 1).toUpperCase() + ((String)itemName).substring(1);
-            return itemName;
+            return (java.lang.String)itemName;
         }
         return "Unknown";
     }
@@ -308,7 +308,7 @@ TabCompleter {
         json = (String)json + "    }\n";
         json = (String)json + "  ]\n";
         json = (String)json + "}";
-        return json;
+        return (java.lang.String)json;
     }
 
     private String escapeJson(String text) {

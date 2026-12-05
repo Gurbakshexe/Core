@@ -109,7 +109,7 @@ implements TabCompleter {
         }
         if (args.length >= 2 && !(suggestions = this.getConfig().getStringList("tab-suggestions.msg")).isEmpty()) {
             String lastArg = args[args.length - 1];
-            return suggestions.stream().filter(suggestion -> suggestion.toLowerCase().startsWith(lastArg.toLowerCase())).collect(Collectors.toList());
+            return (java.util.List<java.lang.String>)suggestions.stream().filter(suggestion -> suggestion.toLowerCase().startsWith(lastArg.toLowerCase())).collect(Collectors.toList());
         }
         return new ArrayList<String>();
     }
@@ -118,7 +118,7 @@ implements TabCompleter {
         List suggestions;
         if (args.length >= 1 && !(suggestions = this.getConfig().getStringList("tab-suggestions.reply")).isEmpty()) {
             String lastArg = args[args.length - 1];
-            return suggestions.stream().filter(suggestion -> suggestion.toLowerCase().startsWith(lastArg.toLowerCase())).collect(Collectors.toList());
+            return (java.util.List<java.lang.String>)suggestions.stream().filter(suggestion -> suggestion.toLowerCase().startsWith(lastArg.toLowerCase())).collect(Collectors.toList());
         }
         return new ArrayList<String>();
     }

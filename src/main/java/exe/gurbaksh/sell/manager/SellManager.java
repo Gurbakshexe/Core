@@ -750,7 +750,7 @@ implements Listener {
         for (ItemStack item : unsellableItems) {
             HashMap leftover;
             if (item == null || item.getType() == Material.AIR || (leftover = player.getInventory().addItem(new ItemStack[]{item})).isEmpty()) continue;
-            for (ItemStack left : leftover.values()) {
+            for (ItemStack left : (org.bukkit.inventory.ItemStack)leftover.values()) {
                 player.getWorld().dropItemNaturally(player.getLocation(), left);
             }
         }
@@ -801,7 +801,7 @@ implements Listener {
             sb.append(entry.getKey()).append(":").append(entry.getValue());
         }
         for (Map.Entry<String, Object> entry : shulkerContents.entrySet()) {
-            for (Map.Entry contentEntry : ((Map)entry.getValue()).entrySet()) {
+            for (Map.Entry contentEntry : (java.util.Map.Entry)((Map)entry.getValue()).entrySet()) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }

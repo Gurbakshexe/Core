@@ -308,7 +308,7 @@ implements Listener {
         if (!(((String)converted).startsWith("block.") || ((String)converted).startsWith("entity.") || ((String)converted).startsWith("ui.") || ((String)converted).contains("."))) {
             converted = "entity." + (String)converted;
         }
-        return converted;
+        return (java.lang.String)converted;
     }
 
     private static class GUIHolder

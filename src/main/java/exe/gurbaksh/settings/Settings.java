@@ -264,7 +264,7 @@ TabCompleter {
 
     private boolean getSettingValue(UUID uuid, String key) {
         Map settings = this.playerSettings.getOrDefault(uuid, new HashMap());
-        return settings.getOrDefault(key, this.config.getBoolean("settings-gui.items." + key + ".default", true));
+        return (boolean)settings.getOrDefault(key, this.config.getBoolean("settings-gui.items." + key + ".default", true));
     }
 
     @EventHandler
@@ -334,7 +334,7 @@ TabCompleter {
                 int slot;
                 ItemStack item;
                 ItemMeta meta;
-                boolean status = settings.getOrDefault(key, true);
+                boolean status = (boolean)settings.getOrDefault(key, true);
                 String path = "settings-gui.items." + key;
                 Material mat = Material.matchMaterial((String)this.config.getString(path + ".material", "STONE"));
                 if (mat == null) {
@@ -467,7 +467,7 @@ TabCompleter {
                 String path = "settings-gui.items." + key;
                 int slot = this.config.getInt(path + ".slot", -1);
                 if (e.getSlot() != slot) continue;
-                boolean current = ((Map)this.playerSettings.getOrDefault(uuid, new HashMap())).getOrDefault(key, true);
+                boolean current = (boolean)((Map)this.playerSettings.getOrDefault(uuid, new HashMap())).getOrDefault(key, true);
                 boolean newValue = !current;
                 this.savePlayerSetting(uuid, key, newValue);
                 String command = this.config.getString(path + ".command");

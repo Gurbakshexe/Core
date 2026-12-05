@@ -175,7 +175,7 @@ implements Listener {
         double pricePerItem = (Double)playerData.getOrDefault("pricePerItem", 100.0);
         double totalPrice = (double)amount * pricePerItem;
         String formattedAmount = this.formatNumber(amount);
-        MaterialsManager.SpecialItemEntry selectedEntry = playerData.getOrDefault("specialItemEntry", null);
+        MaterialsManager.SpecialItemEntry selectedEntry = (exe.gurbaksh.order.Manager.MaterialsManager.SpecialItemEntry)playerData.getOrDefault("specialItemEntry", null);
         Material selectedMaterial = Material.STONE;
         String itemName = "Stone";
         String materialDisplayName = "Stone";
@@ -451,7 +451,7 @@ implements Listener {
                 return;
             }
             Map<String, Object> playerData = this.getPlayerNewOrderData(player);
-            MaterialsManager.SpecialItemEntry selectedEntry = playerData.getOrDefault("specialItemEntry", null);
+            MaterialsManager.SpecialItemEntry selectedEntry = (exe.gurbaksh.order.Manager.MaterialsManager.SpecialItemEntry)playerData.getOrDefault("specialItemEntry", null);
             if (selectedEntry == null && !playerData.containsKey("material")) {
                 selectedEntry = this.materialsManager.getNormalItem(Material.STONE);
                 if (selectedEntry != null) {
@@ -534,7 +534,7 @@ implements Listener {
                 itemName = selectedEntry.displayName;
                 itemId = selectedEntry.getIdentifier();
                 materialDisplayName = selectedEntry.displayName;
-                orderPlaceholders = new HashMap<String, String>();
+                HashMap<String, String> orderPlaceholders = new HashMap<String, String>();
                 orderPlaceholders.put("%amount%", String.valueOf(amount));
                 orderPlaceholders.put("%item%", itemName);
                 orderPlaceholders.put("%price%", this.orderManager.formatCurrency(pricePerItem));
@@ -545,7 +545,7 @@ implements Listener {
                 itemName = this.formatMaterialName(material.name());
                 itemId = material.name().toLowerCase();
                 materialDisplayName = this.formatMaterialName(material.name());
-                orderPlaceholders = new HashMap();
+                HashMap<String, String> orderPlaceholders = new HashMap<String, String>();
                 orderPlaceholders.put("%amount%", String.valueOf(amount));
                 orderPlaceholders.put("%item%", itemName);
                 orderPlaceholders.put("%price%", this.orderManager.formatCurrency(pricePerItem));

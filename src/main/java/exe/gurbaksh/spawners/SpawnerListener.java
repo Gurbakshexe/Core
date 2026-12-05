@@ -97,7 +97,7 @@ implements Listener {
             ItemStack itemStack2 = this.plugin.manager().item(spawnerData.type, n);
             if (bl) {
                 HashMap hashMap = player.getInventory().addItem(new ItemStack[]{itemStack2});
-                for (ItemStack itemStack3 : hashMap.values()) {
+                for (ItemStack itemStack3 : (org.bukkit.inventory.ItemStack)hashMap.values()) {
                     block.getWorld().dropItemNaturally(block.getLocation(), itemStack3);
                 }
                 continue;

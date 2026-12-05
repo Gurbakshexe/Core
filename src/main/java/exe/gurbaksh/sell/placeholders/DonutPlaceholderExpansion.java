@@ -171,7 +171,7 @@ extends PlaceholderExpansion {
             if (currentPlayer != null && currentPlayer.getName().equalsIgnoreCase((String)playerName)) {
                 playerName = (String)playerName;
             }
-            return playerName;
+            return (java.lang.String)playerName;
         }
         catch (NumberFormatException e) {
             return "Invalid Rank";
@@ -244,7 +244,7 @@ extends PlaceholderExpansion {
             if (currentPlayer != null && currentPlayer.getName().equalsIgnoreCase((String)playerName)) {
                 playerName = (String)playerName;
             }
-            return playerName;
+            return (java.lang.String)playerName;
         }
         catch (NumberFormatException e) {
             return "Invalid Rank";

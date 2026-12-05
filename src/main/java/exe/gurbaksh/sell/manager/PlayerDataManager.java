@@ -61,7 +61,7 @@ public class PlayerDataManager {
             tempConfig.set("totalItems", data.getOrDefault("totalItems", 0));
             if (data.containsKey("levelData")) {
                 Map levelData = (Map)data.get("levelData");
-                for (Map.Entry entry : levelData.entrySet()) {
+                for (Map.Entry entry : (java.util.Map.Entry)levelData.entrySet()) {
                     tempConfig.set("levels." + (String)entry.getKey(), entry.getValue());
                 }
             }
@@ -195,7 +195,7 @@ public class PlayerDataManager {
                 tempConfig.set("totalItems", data.getOrDefault("totalItems", 0));
                 if (data.containsKey("levelData")) {
                     Map levelData = (Map)data.get("levelData");
-                    for (Map.Entry entry : levelData.entrySet()) {
+                    for (Map.Entry entry : (java.util.Map.Entry)levelData.entrySet()) {
                         tempConfig.set("levels." + (String)entry.getKey(), entry.getValue());
                     }
                 }
@@ -499,7 +499,7 @@ public class PlayerDataManager {
                 tempConfig.set("name", (Object)playerName);
                 if (stats.containsKey("levelData")) {
                     Map levelData = (Map)stats.get("levelData");
-                    for (Map.Entry entry : levelData.entrySet()) {
+                    for (Map.Entry entry : (java.util.Map.Entry)levelData.entrySet()) {
                         tempConfig.set("levels." + (String)entry.getKey(), entry.getValue());
                     }
                 }

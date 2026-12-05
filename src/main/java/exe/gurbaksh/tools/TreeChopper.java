@@ -481,6 +481,10 @@ public class TreeChopper {
     }
 
     public boolean isLog(Material material) {
+        String materialName = material.name();
+        if (materialName.contains("PALE_OAK") && (materialName.endsWith("_LOG") || materialName.endsWith("_WOOD"))) {
+            return true;
+        }
         switch (material) {
             case OAK_LOG: 
             case SPRUCE_LOG: 
@@ -490,7 +494,6 @@ public class TreeChopper {
             case DARK_OAK_LOG: 
             case MANGROVE_LOG: 
             case CHERRY_LOG: 
-            case PALE_OAK_LOG: 
             case CRIMSON_STEM: 
             case WARPED_STEM: 
             case STRIPPED_OAK_LOG: 
@@ -501,7 +504,6 @@ public class TreeChopper {
             case STRIPPED_DARK_OAK_LOG: 
             case STRIPPED_MANGROVE_LOG: 
             case STRIPPED_CHERRY_LOG: 
-            case STRIPPED_PALE_OAK_LOG: 
             case STRIPPED_CRIMSON_STEM: 
             case STRIPPED_WARPED_STEM: 
             case OAK_WOOD: 
@@ -512,7 +514,6 @@ public class TreeChopper {
             case DARK_OAK_WOOD: 
             case MANGROVE_WOOD: 
             case CHERRY_WOOD: 
-            case PALE_OAK_WOOD: 
             case CRIMSON_HYPHAE: 
             case WARPED_HYPHAE: 
             case STRIPPED_OAK_WOOD: 

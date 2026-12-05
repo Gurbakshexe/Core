@@ -59,7 +59,7 @@ implements TabCompleter {
             Object registryObj = getRegistryMethod.invoke(null, soundRegistryConstant);
             if (registryObj != null && registryObj instanceof Iterable) {
                 Iterable soundRegistry = (Iterable)registryObj;
-                for (Sound sound : soundRegistry) {
+                for (Sound sound : (org.bukkit.Sound)soundRegistry) {
                     if (!(sound instanceof Keyed)) continue;
                     String key = sound.getKey().getKey();
                     map.put(key.toUpperCase(), sound);
@@ -254,7 +254,7 @@ implements TabCompleter {
             List<String> commands = this.config.getStringList(keyType + ".commands");
             if (!commands.isEmpty()) {
                 ArrayList<String> playerNames = new ArrayList<String>();
-                for (Player player : onlinePlayers) {
+                for (Player player : (org.bukkit.entity.Player)onlinePlayers) {
                     playerNames.add(player.getName());
                 }
                 String allPlayerNames = String.join((CharSequence)",", playerNames);
@@ -267,7 +267,7 @@ implements TabCompleter {
                     Bukkit.dispatchCommand((CommandSender)Bukkit.getConsoleSender(), (String)formattedCmd);
                 }
             }
-            for (Player player : onlinePlayers) {
+            for (Player player : (org.bukkit.entity.Player)onlinePlayers) {
                 this.sendPlayerMessagesAndSounds(player, keyType);
             }
         }

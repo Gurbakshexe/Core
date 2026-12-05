@@ -54,7 +54,7 @@ public final class SpawnerConfirmHead {
                 catch (Throwable throwable) { CoreLog.warn("SpawnerConfirmHead", throwable); }
             }
             object42 = Class.forName("org.bukkit.inventory.meta.ItemMeta");
-            clazz2.getMethod("setItemMeta", new Class[]{object42}).invoke(obj2, object5);
+            clazz2.getMethod("setItemMeta", new Class[]{(java.lang.Class)object42}).invoke(obj2, object5);
             return obj2;
         }
         catch (Throwable throwable) {

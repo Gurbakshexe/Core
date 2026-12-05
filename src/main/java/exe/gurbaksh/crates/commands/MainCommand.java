@@ -646,7 +646,7 @@ TabCompleter {
         }
         int playersReceived = 0;
         int totalKeysGiven = 0;
-        for (Player target : onlinePlayers) {
+        for (Player target : (org.bukkit.entity.Player)onlinePlayers) {
             if (type.equalsIgnoreCase("physical")) {
                 this.plugin.getKeyManager().giveKey(target, crateName, amount);
             } else {

@@ -27,7 +27,7 @@ public final class ToolRewardFix {
                 if (object2 == null) continue;
                 try {
                     Object object5;
-                    object = ToolRewardFix.findTool(object4, object2);
+                    object = ToolRewardFix.findTool(object4, (org.bukkit.inventory.ItemStack)object2);
                     if (object == null || (object5 = ToolRewardFix.invokeSingleArg(((ToolMatch)object).tool, "getItemForPlayer", object3)) == null || !ToolRewardFix.isItemStack(object5)) continue;
                     int n = ToolRewardFix.intValue(ToolRewardFix.invokeNoArgs(object2, "getAmount"), 1);
                     ToolRewardFix.invokeSingleArg(object5, "setAmount", Math.max(1, n));
@@ -45,7 +45,7 @@ public final class ToolRewardFix {
             object2 = method.invoke((Object)playerInventory, new Object[]{itemStackArray});
             if (object2 instanceof HashMap) {
                 object = (HashMap)object2;
-                return object;
+                return (java.util.HashMap<java.lang.Integer,org.bukkit.inventory.ItemStack>)object;
             }
         }
         catch (Throwable throwable) { CoreLog.warn("ToolRewardFix", throwable); }

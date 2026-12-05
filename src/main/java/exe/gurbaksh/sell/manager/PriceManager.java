@@ -147,7 +147,7 @@ public class PriceManager {
             if (enchants.isEmpty()) {
                 return null;
             }
-            Map.Entry enchant = enchants.entrySet().iterator().next();
+            Map.Entry enchant = (java.util.Map.Entry)enchants.entrySet().iterator().next();
             String enchantmentKey = this.getEnchantmentKey((Enchantment)enchant.getKey(), (Integer)enchant.getValue());
             return this.enchantedBookPrices.get(enchantmentKey);
         }

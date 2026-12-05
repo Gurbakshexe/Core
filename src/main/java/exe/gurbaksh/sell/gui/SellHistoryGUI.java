@@ -246,7 +246,7 @@ implements InventoryHolder {
             logs = this.offlineConfig.getConfigurationSection("logs").getValues(false);
         }
         HashMap<String, CombinedItemData> combinedMap = new HashMap<String, CombinedItemData>();
-        for (Map.Entry entry : logs.entrySet()) {
+        for (Map.Entry entry : (java.util.Map.Entry)logs.entrySet()) {
             try {
                 String[] soldItems;
                 String logKey = (String)entry.getKey();

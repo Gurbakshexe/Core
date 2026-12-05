@@ -103,7 +103,7 @@ Listener {
                 object2.setItemMeta(object);
             }
             for (n = 0; n < inventory.getSize(); ++n) {
-                inventory.setItem(n, object2);
+                inventory.setItem(n, (org.bukkit.inventory.ItemStack)object2);
             }
         }
         if (fileConfiguration.isConfigurationSection("media-ranks")) {
