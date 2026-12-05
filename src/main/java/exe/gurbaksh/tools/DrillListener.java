@@ -101,7 +101,7 @@ implements Listener {
     }
 
     private void updateDrillLore(ItemMeta meta, int uses) {
-        List loreList = this.drill.getConfig().getStringList("lore");
+        List<String> loreList = this.drill.getConfig().getStringList("lore");
         if (loreList.isEmpty()) {
             String loreText = this.drill.getConfig().getString("lore", "&#FF5555&lBuild &#FFAA00&l3x3 &#FFFF55&lBlocks");
             if (!loreText.isEmpty()) {

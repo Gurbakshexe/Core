@@ -299,7 +299,7 @@ public class RTPManager {
 
     public boolean sendCooldownMessage(Player player, long time) {
         String formatted;
-        List messages;
+        List<String> messages;
         if (player == null) {
             return false;
         }

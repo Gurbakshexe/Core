@@ -189,7 +189,7 @@ public class ShardConfirmMenu {
         ItemMeta meta = displayItem.getItemMeta();
         if (meta != null) {
             ArrayList<String> lore = new ArrayList<String>();
-            List configLore = this.confirmConfig.getStringList(path + "lore");
+            List<String> configLore = this.confirmConfig.getStringList(path + "lore");
             for (String line : configLore) {
                 String formattedLine = this.replacePlaceholders(line);
                 lore.add(ColorUtils.color(formattedLine));

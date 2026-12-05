@@ -85,7 +85,7 @@ implements Listener {
     }
 
     private String findRootKey(YamlConfiguration config) {
-        Set rootKeys = config.getKeys(false);
+        Set<String> rootKeys = config.getKeys(false);
         for (String key : rootKeys) {
             if (!config.contains(key + ".inventory")) continue;
             return key;

@@ -216,7 +216,7 @@ implements Listener {
             material = Material.BLACK_STAINED_GLASS_PANE;
         }
         String name = ColorUtils.color(this.upgradeConfig.getString("background.name", ""));
-        List lore = this.upgradeConfig.getStringList("background.lore");
+        List<String> lore = this.upgradeConfig.getStringList("background.lore");
         ArrayList<String> coloredLore = new ArrayList<String>();
         for (String line : lore) {
             coloredLore.add(ColorUtils.color(line));
@@ -282,7 +282,7 @@ implements Listener {
             material = Material.STONE;
         }
         String name = this.upgradeConfig.getString(path + ".name", " ");
-        List lore = this.upgradeConfig.getStringList(path + ".lore");
+        List<String> lore = this.upgradeConfig.getStringList(path + ".lore");
         int nextLevel = currentLevel + 1;
         int nextGemsPerMinute = this.shardManager != null ? this.shardManager.getShardsPerMinuteForLevel(nextLevel) : currentGemsPerMinute + 1;
         double nextUpgradeCost = this.shardManager != null ? this.shardManager.getUpgradeCost(nextLevel) : upgradeCost * 1.25;

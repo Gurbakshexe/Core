@@ -108,7 +108,7 @@ Listener {
             CommandMap commandMap = (CommandMap)commandMapField.get(Bukkit.getServer());
             PluginCommand sellCommand = this.getCommand("sell");
             if (sellCommand != null) {
-                List aliases = this.getConfig().getStringList("command-aliases");
+                List<String> aliases = this.getConfig().getStringList("command-aliases");
                 sellCommand.setAliases(aliases);
                 sellCommand.setExecutor((CommandExecutor)this);
                 sellCommand.setTabCompleter((TabCompleter)this);

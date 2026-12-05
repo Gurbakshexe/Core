@@ -148,7 +148,7 @@ Listener {
 
     private String getKickMessage() {
         YamlConfiguration confirmConfig = YamlConfiguration.loadConfiguration((File)new File(this.getDataFolder(), "confirm-rules.yml"));
-        List kickLines = confirmConfig.getStringList("kick-screen");
+        List<String> kickLines = confirmConfig.getStringList("kick-screen");
         if (kickLines.isEmpty()) {
             // empty if block
         }
@@ -225,7 +225,7 @@ Listener {
                 String itemName = config.getString(path + ".item");
                 int slot = config.isInt(path + ".slot") ? config.getInt(path + ".slot") : Integer.parseInt(config.getString(path + ".slot"));
                 String displayName = ColorUtils.color(config.getString(path + ".name", "Rule"));
-                List lore = config.getStringList(path + ".lore");
+                List<String> lore = config.getStringList(path + ".lore");
                 try {
                     Material material = Material.valueOf((String)itemName);
                     ItemStack item = new ItemStack(material);
@@ -259,7 +259,7 @@ Listener {
                 int slot = confirmConfig.isInt(path + ".slot") ? confirmConfig.getInt(path + ".slot") : Integer.parseInt(confirmConfig.getString(path + ".slot"));
                 String itemName = confirmConfig.getString(path + ".material");
                 String displayName = ColorUtils.color(confirmConfig.getString(path + ".displayname", ""));
-                List lore = confirmConfig.getStringList(path + ".lore");
+                List<String> lore = confirmConfig.getStringList(path + ".lore");
                 if (itemName == null) {
                     itemName = confirmConfig.getString(path + ".item");
                 }

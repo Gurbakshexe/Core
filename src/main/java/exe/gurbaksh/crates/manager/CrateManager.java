@@ -63,7 +63,7 @@ public class CrateManager {
     private void loadCrate(File file) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration((File)file);
         String crateName = file.getName().replace(".yml", "");
-        Set rootKeys = config.getKeys(false);
+        Set<String> rootKeys = config.getKeys(false);
         CrateData data = new CrateData();
         data.name = crateName;
         String rootKey = crateName + "-crate";

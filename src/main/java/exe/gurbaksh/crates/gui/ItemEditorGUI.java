@@ -59,7 +59,7 @@ implements Listener {
             return this.crateData.name + "-crate";
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration((File)file);
-        Set rootKeys = config.getKeys(false);
+        Set<String> rootKeys = config.getKeys(false);
         for (String key : rootKeys) {
             if (!config.contains(key + ".inventory")) continue;
             return key;

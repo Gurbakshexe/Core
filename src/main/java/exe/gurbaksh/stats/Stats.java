@@ -272,7 +272,7 @@ implements Listener {
                 }
                 String name = this.guiConfig.getString(path + ".name", "&cUnknown");
                 String coloredName = ColorUtils.color(name);
-                List lore = this.guiConfig.getStringList(path + ".lore");
+                List<String> lore = this.guiConfig.getStringList(path + ".lore");
                 ArrayList<String> processedLore = new ArrayList<String>();
                 for (String line : lore) {
                     String processed = line.replace("%player_name%", targetName);

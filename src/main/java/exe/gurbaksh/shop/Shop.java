@@ -528,7 +528,7 @@ implements Listener {
             Material material;
             String displayName = this.config.getString("back-button.displayname", "&#FF0000\u0299\u1d00\u1d04\u1d0b");
             String materialName = this.config.getString("back-button.material", "RED_STAINED_GLASS_PANE");
-            List lore = this.config.contains("back-button.lore") && this.config.isList("back-button.lore") ? this.config.getStringList("back-button.lore") : Arrays.asList("&fClick to return");
+            List<String> lore = this.config.contains("back-button.lore") && this.config.isList("back-button.lore") ? this.config.getStringList("back-button.lore") : Arrays.asList("&fClick to return");
             try {
                 material = Material.valueOf((String)materialName.toUpperCase());
             }
@@ -704,7 +704,7 @@ implements Listener {
             return;
         }
         try {
-            Set categoryKeys = categoriesSection.getKeys(false);
+            Set<String> categoryKeys = categoriesSection.getKeys(false);
             if (categoryKeys == null || categoryKeys.isEmpty()) {
                 this.initializeDefaultCategories();
                 return;
@@ -717,8 +717,8 @@ implements Listener {
                 int slot = this.mainguiConfig.getInt(path + ".slot", 0);
                 String action = this.mainguiConfig.getString(path + ".action", key);
                 String command = this.mainguiConfig.getString(path + ".command", null);
-                List lore = this.mainguiConfig.getStringList(path + ".lore");
-                List enchantments = this.mainguiConfig.getStringList(path + ".enchant");
+                List<String> lore = this.mainguiConfig.getStringList(path + ".lore");
+                List<String> enchantments = this.mainguiConfig.getStringList(path + ".enchant");
                 try {
                     material = Material.valueOf((String)materialName.toUpperCase());
                 }
@@ -809,7 +809,7 @@ implements Listener {
                 if (categoryConfig.contains("icons.next-page")) {
                     String nextMaterial = categoryConfig.getString("icons.next-page.material", "ARROW");
                     String nextDisplayName = categoryConfig.getString("icons.next-page.displayname", "&#00fc88\u0274\u1d07x\u1d1b");
-                    List nextLore = categoryConfig.getStringList("icons.next-page.lore");
+                    List<String> nextLore = categoryConfig.getStringList("icons.next-page.lore");
                     try {
                         Material mat = Material.valueOf((String)nextMaterial.toUpperCase());
                         ItemStack nextItem = new ItemStack(mat, 1);
@@ -839,14 +839,14 @@ implements Listener {
                 this.categoryInventories.put(categoryKey, categoryInventory);
                 return;
             }
-            Set itemKeys = itemsSection.getKeys(false);
+            Set<String> itemKeys = itemsSection.getKeys(false);
             if (itemKeys == null || itemKeys.isEmpty()) {
                 this.categoryInventories.put(categoryKey, categoryInventory);
                 return;
             }
             for (String itemKey : itemKeys) {
                 Material material;
-                List lore;
+                List<String> lore;
                 int amount;
                 double price;
                 String priceString;

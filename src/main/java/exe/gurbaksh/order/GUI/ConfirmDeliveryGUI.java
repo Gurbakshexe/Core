@@ -88,7 +88,7 @@ implements Listener {
     }
 
     private void addGuiItems(Inventory gui, Player player, OrderItem order, int totalAmount) {
-        List lore;
+        List<String> lore;
         String displayName;
         String materialName;
         int slot;

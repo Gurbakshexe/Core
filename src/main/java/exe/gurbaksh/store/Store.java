@@ -65,7 +65,7 @@ Listener {
         this.guiSlot = this.guiConfig.getInt("items.slot", 13);
         this.guiDisplayName = ColorUtils.color(this.guiConfig.getString("items.name", "&#E0E319&lSTORE"));
         this.guiLore = new ArrayList<String>();
-        List rawLore = this.guiConfig.getStringList("items.lore");
+        List<String> rawLore = this.guiConfig.getStringList("items.lore");
         for (String line : rawLore) {
             this.guiLore.add(ColorUtils.color(line));
         }
@@ -175,7 +175,7 @@ Listener {
     private void sendDiscordMessage(Player player) {
         if (this.config.contains("message.store") && this.config.contains("message.link")) {
             String link = this.config.getString("message.link", "https://discord.gg/yourserver");
-            List discordMessages = this.config.getStringList("message.store");
+            List<String> discordMessages = this.config.getStringList("message.store");
             for (String line : discordMessages) {
                 String formattedLine = line.replace("%link%", link);
                 player.sendMessage(ColorUtils.color(formattedLine));
@@ -220,7 +220,7 @@ Listener {
 
     private void sendConfigMessages(CommandSender sender, String path) {
         if (this.config.contains(path)) {
-            List messages = this.config.getStringList(path);
+            List<String> messages = this.config.getStringList(path);
             for (String line : messages) {
                 sender.sendMessage(ColorUtils.color(line));
             }

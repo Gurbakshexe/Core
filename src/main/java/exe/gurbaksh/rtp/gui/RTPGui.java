@@ -204,7 +204,7 @@ implements Listener {
         }
         meta.setDisplayName(name);
         ArrayList<String> lore = new ArrayList<String>();
-        List configLore = this.guiConfig.getStringList("worlds." + worldKey + ".lore");
+        List<String> configLore = this.guiConfig.getStringList("worlds." + worldKey + ".lore");
         for (String line : configLore) {
             String processedLine = line.replace("%players%", String.valueOf(playerCount));
             lore.add(ColorUtils.color(processedLine));

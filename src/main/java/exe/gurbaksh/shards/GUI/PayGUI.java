@@ -317,7 +317,7 @@ implements Listener {
             playerName = "...";
         }
         String name = this.payConfig.getString(configPath + ".name", "player_name%");
-        List lore = this.payConfig.getStringList(configPath + ".lore");
+        List<String> lore = this.payConfig.getStringList(configPath + ".lore");
         HashMap<String, String> placeholders = new HashMap<String, String>();
         placeholders.put("player_name", playerName);
         placeholders.put("shards", String.valueOf(gems));
@@ -623,7 +623,7 @@ implements Listener {
             material = Material.BLACK_STAINED_GLASS_PANE;
         }
         String name = ColorUtils.color(this.payConfig.getString("background.name", ""));
-        List lore = this.payConfig.getStringList("background.lore");
+        List<String> lore = this.payConfig.getStringList("background.lore");
         ArrayList<String> coloredLore = new ArrayList<String>();
         for (String line : lore) {
             coloredLore.add(ColorUtils.color(line));
@@ -688,7 +688,7 @@ implements Listener {
             material = Material.STONE;
         }
         String name = this.payConfig.getString(path + ".name", " ");
-        List lore = this.payConfig.getStringList(path + ".lore");
+        List<String> lore = this.payConfig.getStringList(path + ".lore");
         HashMap<String, String> placeholders = new HashMap<String, String>();
         placeholders.put("current_page", String.valueOf(currentPage));
         placeholders.put("total_pages", String.valueOf(totalPages));

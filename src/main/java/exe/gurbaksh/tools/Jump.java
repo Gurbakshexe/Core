@@ -177,7 +177,7 @@ public class Jump {
                 }
             }
             if (this.config.getBoolean("enchantments.enabled", true)) {
-                List enchantList = this.config.getStringList("enchantments.list");
+                List<String> enchantList = this.config.getStringList("enchantments.list");
                 for (String enchantEntry : enchantList) {
                     try {
                         String[] parts = enchantEntry.split(":");
@@ -256,7 +256,7 @@ public class Jump {
     public void updateLore(ItemMeta meta, Player player) {
         File configFile = new File(String.valueOf(this.plugin.getDataFolder()) + "/Tools", "jump.yml");
         YamlConfiguration freshConfig = YamlConfiguration.loadConfiguration((File)configFile);
-        List loreList = freshConfig.getStringList("lore");
+        List<String> loreList = freshConfig.getStringList("lore");
         if (loreList.isEmpty()) {
             loreList.add("&7Boost you in the destination");
             loreList.add("&7that you look &a" + this.jumpDistance + " &7blocks");

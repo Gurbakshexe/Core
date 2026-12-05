@@ -210,7 +210,7 @@ implements Listener {
     private void sendBroadcast(Player player, CrateManager.CrateData crateData, CrateManager.Reward reward) {
         String finalFormatted;
         String formatted;
-        List messages;
+        List<String> messages;
         String rewardName = this.getRewardName(reward);
         if (this.plugin.getConfig().getBoolean("broadcast.module.chat.enabled", true)) {
             messages = this.plugin.getConfig().getStringList("broadcast.module.chat.message");

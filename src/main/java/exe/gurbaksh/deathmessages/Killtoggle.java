@@ -231,7 +231,7 @@ TabCompleter {
     private void sendDiscordWebhook(String killer, String victim, ItemStack item, Double hearts, String cause, boolean isKill) {
         this.webhookLock.readLock().lock();
         try {
-            List descriptionLines;
+            List<String> descriptionLines;
             String title;
             int color;
             boolean enabled = this.webhookConfig.getBoolean("enabled", false);

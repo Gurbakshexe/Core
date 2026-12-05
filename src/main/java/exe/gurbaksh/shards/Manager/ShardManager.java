@@ -235,7 +235,7 @@ public class ShardManager {
             }
         }
         if (actionBarEnabled = this.plugin.getConfig().getBoolean("area-join.module.actionbar.enabled", false)) {
-            List actionBarMessages = this.plugin.getConfig().getStringList("area-join.module.actionbar.message");
+            List<String> actionBarMessages = this.plugin.getConfig().getStringList("area-join.module.actionbar.message");
             for (String message : actionBarMessages) {
                 if (message == null || message.isEmpty()) continue;
                 player.sendActionBar(ColorUtils.color(message));
@@ -369,7 +369,7 @@ public class ShardManager {
         player.sendActionBar(ColorUtils.color(personalMessage));
         if (this.levelConfig.getBoolean("announce_level_ups", true)) {
             if (this.levelConfig.isList("message")) {
-                List announceMessages = this.levelConfig.getStringList("message");
+                List<String> announceMessages = this.levelConfig.getStringList("message");
                 for (String message : announceMessages) {
                     message = message.replace("%shards_level%", String.valueOf(newLevel)).replace("%player%", player.getName());
                     Bukkit.broadcastMessage((String)ColorUtils.color(message));

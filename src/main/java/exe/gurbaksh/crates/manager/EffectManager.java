@@ -45,7 +45,7 @@ public class EffectManager {
                 RollingData rollingData = new RollingData();
                 ConfigurationSection rollingSection = config.getConfigurationSection("rolling-gui");
                 if (rollingSection != null) {
-                    List items;
+                    List<String> items;
                     ConfigurationSection soundsSection;
                     rollingData.name = ColorUtils.color(rollingSection.getString("name", "&8\u0280\u1d0f\u029f\u029f\u026a\u0274\u0262"));
                     rollingData.rows = rollingSection.getInt("rows", 3);

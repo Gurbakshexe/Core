@@ -176,7 +176,7 @@ public class LangManager {
     }
 
     public List<String> getLore(String path, Map<String, String> customPlaceholders) {
-        List lore = this.langConfig.getStringList(path);
+        List<String> lore = this.langConfig.getStringList(path);
         ArrayList<String> formattedLore = new ArrayList<String>();
         for (String line : lore) {
             formattedLore.add(ColorUtils.color(PlaceholderManager.replacePlaceholders(line, customPlaceholders)));

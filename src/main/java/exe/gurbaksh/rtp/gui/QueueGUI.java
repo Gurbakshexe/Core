@@ -231,7 +231,7 @@ implements Listener {
         }
         meta.setDisplayName(itemName);
         ArrayList<String> lore = new ArrayList<String>();
-        List configLore = this.queueConfig.getStringList(path + ".lore");
+        List<String> configLore = this.queueConfig.getStringList(path + ".lore");
         for (String line : configLore) {
             if (line.contains("%queue-amount%")) {
                 int queueSize = this.getQueueSize(worldName);
@@ -389,7 +389,7 @@ implements Listener {
 
     private void broadcastFirstPlayerJoin(Player player) {
         String displayWorldName = this.getDisplayWorldName(player.getWorld().getName());
-        List broadcastMessages = this.plugin.getLangConfig().getStringList("messages.rtp-first-join-queue-broadcast");
+        List<String> broadcastMessages = this.plugin.getLangConfig().getStringList("messages.rtp-first-join-queue-broadcast");
         for (String message : broadcastMessages) {
             String formattedMessage = ColorUtils.color(message.replace("%player%", player.getName()).replace("%world%", displayWorldName).replace("/rtpqueue", "/rtpqueue"));
             Bukkit.broadcastMessage((String)formattedMessage);

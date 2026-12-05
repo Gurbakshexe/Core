@@ -147,7 +147,7 @@ implements Listener {
 
     private void sendZoneCooldownMessage(Player player, int time) {
         String formatted;
-        List messages;
+        List<String> messages;
         if (player == null) {
             return;
         }

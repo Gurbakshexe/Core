@@ -131,7 +131,7 @@ extends FeatureModule {
 
     private void registerCommands() {
         try {
-            List aliases;
+            List<String> aliases;
             Field commandMapField = Bukkit.getServer().getClass().getDeclaredField("commandMap");
             commandMapField.setAccessible(true);
             CommandMap commandMap = (CommandMap)commandMapField.get(Bukkit.getServer());

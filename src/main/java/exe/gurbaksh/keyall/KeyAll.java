@@ -251,7 +251,7 @@ implements TabCompleter {
         this.isGivingKeys = true;
         try {
             ArrayList onlinePlayers = new ArrayList(Bukkit.getOnlinePlayers());
-            List commands = this.config.getStringList(keyType + ".commands");
+            List<String> commands = this.config.getStringList(keyType + ".commands");
             if (!commands.isEmpty()) {
                 ArrayList<String> playerNames = new ArrayList<String>();
                 for (Player player : onlinePlayers) {

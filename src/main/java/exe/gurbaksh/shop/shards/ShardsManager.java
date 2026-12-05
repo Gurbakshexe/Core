@@ -95,7 +95,7 @@ public class ShardsManager {
             String materialName = this.shardsConfig.getString("main-menu.material", "AMETHYST_SHARD");
             int slot = this.shardsConfig.getInt("main-menu.slot", 15);
             String displayName = this.shardsConfig.getString("main-menu.displayname", "&#A303F9\ua731\u029c\u1d00\u0280\u1d05 \ua731\u029c\u1d0f\u1d18");
-            List lore = this.shardsConfig.getStringList("main-menu.lore");
+            List<String> lore = this.shardsConfig.getStringList("main-menu.lore");
             try {
                 material = Material.valueOf((String)materialName.toUpperCase());
             }
@@ -431,8 +431,8 @@ public class ShardsManager {
             if (!existingName.equals(newName)) {
                 return false;
             }
-            List existingLore = existingMeta.hasLore() ? existingMeta.getLore() : new ArrayList();
-            ArrayList newLore = this.lore != null ? this.lore : new ArrayList();
+            List<String> existingLore = existingMeta.hasLore() ? existingMeta.getLore() : new ArrayList<String>();
+            ArrayList<String> newLore = this.lore != null ? this.lore : new ArrayList<String>();
             ArrayList<String> cleanNewLore = new ArrayList<String>();
             for (String line : newLore) {
                 if (line.contains("%price%")) continue;

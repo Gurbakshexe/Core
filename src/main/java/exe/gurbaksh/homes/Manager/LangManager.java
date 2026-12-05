@@ -132,7 +132,7 @@ public class LangManager {
         List actionBarMessages;
         boolean actionBarEnabled;
         String translated;
-        List chatMessages;
+        List<String> chatMessages;
         HashMap<String, String> placeholders = new HashMap<String, String>();
         placeholders.put("count", String.valueOf(count));
         boolean chatEnabled = this.langConfig.getBoolean("cooldown.module.chat.enabled", true);

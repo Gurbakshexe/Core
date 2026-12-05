@@ -248,7 +248,7 @@ implements Listener {
         }
         Material material = Material.valueOf((String)this.viewConfig.getString(path + ".material", "STONE"));
         String name = this.viewConfig.getString(path + ".name", " ");
-        List lore = this.viewConfig.getStringList(path + ".lore");
+        List<String> lore = this.viewConfig.getStringList(path + ".lore");
         name = PlaceholderManager.replacePlaceholders(name, player, gems);
         ArrayList<String> formattedLore = new ArrayList<String>();
         for (String line : lore) {

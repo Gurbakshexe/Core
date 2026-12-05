@@ -66,7 +66,7 @@ TabCompleter {
         if (!abbreviationsEnabled) {
             return Double.parseDouble(input);
         }
-        List formats = this.plugin.getConfig().getStringList("economy.abbreviations.formats");
+        List<String> formats = this.plugin.getConfig().getStringList("economy.abbreviations.formats");
         String upperInput = input.toUpperCase();
         double multiplier = 1.0;
         String numberPart = input;

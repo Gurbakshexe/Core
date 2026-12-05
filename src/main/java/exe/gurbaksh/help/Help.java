@@ -74,7 +74,7 @@ Listener {
                 Map knownCommands = (Map)knownCommandsField.get(commandMap);
                 knownCommands.remove("help");
                 knownCommands.remove("help:help");
-                List aliases = this.getConfig().getStringList("command-aliases");
+                List<String> aliases = this.getConfig().getStringList("command-aliases");
                 for (String alias : aliases) {
                     knownCommands.remove(alias);
                     knownCommands.remove("help:" + alias);
@@ -90,7 +90,7 @@ Listener {
                 mainCommand.setAliases(new ArrayList());
                 commandMap.register("", (Command)mainCommand);
             }
-            List aliases = this.getConfig().getStringList("command-aliases");
+            List<String> aliases = this.getConfig().getStringList("command-aliases");
             for (String alias : aliases) {
                 if (alias.equals("help")) continue;
                 PluginCommand aliasCommand = this.getCommand(alias);

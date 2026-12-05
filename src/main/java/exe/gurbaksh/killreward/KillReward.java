@@ -114,7 +114,7 @@ TabCompleter {
                 int cooldownMinutes = this.getConfig().getInt("cooldown.time", 60);
                 this.setCooldown(killer, cooldownMinutes);
             }
-            ArrayList commands = new ArrayList(this.getConfig().getStringList("reward-commands"));
+            ArrayList<String> commands = new ArrayList(this.getConfig().getStringList("reward-commands"));
             String killerName = killer.getName();
             String victimName = victim.getName();
             ConfigurationSection killRewardSection = this.getConfig().getConfigurationSection("kill-reward");
@@ -142,8 +142,8 @@ TabCompleter {
                     subtitleMessage = (String)subtitles.get(0);
                 }
             }
-            ArrayList finalChatMessages = chatMessages;
-            ArrayList finalActionbarMessages = actionbarMessages;
+            ArrayList<String> finalChatMessages = chatMessages;
+            ArrayList<String> finalActionbarMessages = actionbarMessages;
             String finalTitleMessage = titleMessage;
             String finalSubtitleMessage = subtitleMessage;
             String finalVictimName = victimName;

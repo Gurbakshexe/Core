@@ -260,7 +260,7 @@ implements Listener {
     private void sendBroadcast() {
         String finalFormatted;
         String formatted;
-        List messages;
+        List<String> messages;
         String rewardName = this.getRewardName();
         if (this.plugin.getConfig().getBoolean("broadcast.module.chat.enabled", true)) {
             messages = this.plugin.getConfig().getStringList("broadcast.module.chat.message");

@@ -237,7 +237,7 @@ TabCompleter {
                         lowerToOriginal.putIfAbsent(low2, name);
                     }
                     ArrayList lowerList = new ArrayList(lowerToOriginal.keySet());
-                    ArrayList lowerMatches = new ArrayList();
+                    ArrayList<String> lowerMatches = new ArrayList<String>();
                     String partial = args[1] == null ? "" : args[1].toLowerCase();
                     StringUtil.copyPartialMatches((String)partial, lowerList, lowerMatches);
                     for (String lowMatch : lowerMatches) {

@@ -540,7 +540,7 @@ implements Listener {
             if (meta == null || !meta.hasLore()) {
                 return;
             }
-            List lore = meta.getLore();
+            List<String> lore = meta.getLore();
             if (lore == null || lore.isEmpty()) {
                 return;
             }

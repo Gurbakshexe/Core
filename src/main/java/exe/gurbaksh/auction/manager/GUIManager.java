@@ -230,7 +230,7 @@ public class GUIManager {
         ItemMeta meta = item.getItemMeta();
         String displayName = ColorUtils.color(this.guiConfig.getString("sort.name", "&#00fc88\ua731\u1d0f\u0280\u1d1b"));
         meta.setDisplayName(displayName);
-        List configLore = this.guiConfig.getStringList("sort.lore");
+        List<String> configLore = this.guiConfig.getStringList("sort.lore");
         ArrayList<String> lore = new ArrayList<String>();
         if (!configLore.isEmpty()) {
             for (String line : configLore) {
@@ -289,7 +289,7 @@ public class GUIManager {
         ItemMeta meta = item.getItemMeta();
         String displayName = ColorUtils.color(this.guiConfig.getString("filter.name", "&#00fc88\ua730\u026a\u029f\u1d1b\u1d07\u0280"));
         meta.setDisplayName(displayName);
-        List configLore = this.guiConfig.getStringList("filter.lore");
+        List<String> configLore = this.guiConfig.getStringList("filter.lore");
         ArrayList<String> lore = new ArrayList<String>();
         if (!configLore.isEmpty()) {
             for (String line : configLore) {

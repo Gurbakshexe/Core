@@ -199,7 +199,7 @@ public class Drill {
                 }
             }
             if (this.config.getBoolean("enchantments.enabled", true)) {
-                List enchantList = this.config.getStringList("enchantments.list");
+                List<String> enchantList = this.config.getStringList("enchantments.list");
                 for (String enchantEntry : enchantList) {
                     try {
                         String[] parts = enchantEntry.split(":");
@@ -277,7 +277,7 @@ public class Drill {
     }
 
     public void updateLore(ItemMeta meta, Player player) {
-        List loreList = this.config.getStringList("lore");
+        List<String> loreList = this.config.getStringList("lore");
         if (loreList.isEmpty()) {
             String loreText = this.config.getString("lore", "");
             if (!loreText.isEmpty()) {

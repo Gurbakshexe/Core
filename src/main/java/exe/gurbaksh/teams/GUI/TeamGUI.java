@@ -387,7 +387,7 @@ implements Listener {
             meta.setDisplayName(ColorUtils.color(displayName));
         }
         if (this.guiConfig.contains(path + ".lore")) {
-            List configLore = this.guiConfig.getStringList(path + ".lore");
+            List<String> configLore = this.guiConfig.getStringList(path + ".lore");
             ArrayList<String> newLore = new ArrayList<String>();
             Player onlinePlayer = Bukkit.getPlayer((String)playerName);
             for (String line : configLore) {

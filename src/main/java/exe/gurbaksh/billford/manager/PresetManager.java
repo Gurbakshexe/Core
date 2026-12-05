@@ -24,7 +24,7 @@ public class PresetManager {
         this.presets.clear();
         FileConfiguration config = this.plugin.getConfig();
         if (config.contains("presets")) {
-            Set presetKeys = config.getConfigurationSection("presets").getKeys(false);
+            Set<String> presetKeys = config.getConfigurationSection("presets").getKeys(false);
             for (String key : presetKeys) {
                 List requiredItems;
                 int id = Integer.parseInt(key);
