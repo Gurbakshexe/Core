@@ -215,6 +215,10 @@ TabCompleter {
         return t;
     }
 
+    public io.papermc.paper.plugin.lifecycle.event.LifecycleEventManager<org.bukkit.plugin.Plugin> getLifecycleManager() {
+        return CoreBridge.CORE.getLifecycleManager();
+    }
+
     public PluginMeta getPluginMeta() {
         return CoreBridge.CORE.getPluginMeta();
     }

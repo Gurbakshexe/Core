@@ -56,14 +56,14 @@ implements CommandExecutor {
      * WARNING - Removed try catching itself - possible behaviour change.
      */
     public void onEnable() {
-        PluginCommand pluginCommand;
+        List<FeatureModule> pluginCommand;
         CoreBridge.CORE = this;
         CoreBridge.clear();
         this.getDataFolder().mkdirs();
         this.migrateLegacyData();
         CoreBridge.STARTING = true;
         try {
-            pluginCommand = new ArrayList();
+            pluginCommand = new ArrayList<FeatureModule>();
             for (Map.Entry<String, String> object : FEATURES.entrySet()) {
                 try {
                     Class<?> clazz = Class.forName(object.getValue(), true, ((Object)((Object)this)).getClass().getClassLoader());
@@ -351,7 +351,7 @@ implements CommandExecutor {
     private static void mergeTree(Path path, Path path2) throws IOException {
         Files.createDirectories(path2, new FileAttribute[0]);
         try (Stream<Path> stream = Files.walk(path, new FileVisitOption[0]);){
-            for (Path path3 : stream::iterator) {
+            for (Path path3 : (Iterable<Path>)stream::iterator) {
                 if (path3.equals(path)) continue;
                 Path path4 = path.relativize(path3);
                 Path path5 = path2.resolve(path4);
@@ -375,8 +375,8 @@ implements CommandExecutor {
                 block9: {
                     try {
                         if (!Files.isDirectory(path, new LinkOption[0])) break block9;
-                        try (Stream<Path> stream = Files.list(path);){
-                            if (stream.findAny().isEmpty()) {
+                        try (Stream<Path> children = Files.list(path);){
+                            if (children.findAny().isEmpty()) {
                                 Files.deleteIfExists(path);
                             }
                         }
