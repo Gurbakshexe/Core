@@ -135,6 +135,7 @@ implements Listener {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta meta = (SkullMeta)head.getItemMeta();
         String amountFormatted = this.formatAmountWithAbbreviation(this.amount);
+        String displayName;
         if (this.target != null) {
             meta.setOwningPlayer((OfflinePlayer)this.target);
             displayName = this.plugin.getConfigManager().getConfirmGuiConfig().getString(path + ".name", "&#00fc88%target_name%");

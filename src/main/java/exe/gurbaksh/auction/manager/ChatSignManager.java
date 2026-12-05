@@ -87,14 +87,10 @@ implements Listener {
             if (this.plugin.isFolia()) {
                 this.plugin.runForPlayer((Player)p, () -> callback.accept((String)input));
             } else {
-                new BukkitRunnable(this, (String)input){
-                    final /* synthetic */ String val$input;
-                    {
-                        this.val$input = string;
-                    }
+                new BukkitRunnable(){
 
                     public void run() {
-                        callback.accept(this.val$input);
+                        callback.accept((String)input);
                     }
                 }.runTask((Plugin)this.plugin);
             }
@@ -167,7 +163,7 @@ implements Listener {
             if (this.plugin.isFolia()) {
                 this.plugin.runForPlayer(player, () -> callback.accept(message));
             } else {
-                new BukkitRunnable(this){
+                new BukkitRunnable(){
 
                     public void run() {
                         callback.accept(message);

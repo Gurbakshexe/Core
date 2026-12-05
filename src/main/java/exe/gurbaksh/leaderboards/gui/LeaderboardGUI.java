@@ -45,7 +45,7 @@ public class LeaderboardGUI {
                 if (!enabled || (slot = guiConfig.getInt(path + ".slot", -1)) < 0) continue;
                 String materialName = guiConfig.getString(path + ".material", "STONE");
                 String displayName = guiConfig.getString(path + ".display-name", key);
-                List lore = guiConfig.getStringList(path + ".lore");
+                List<String> lore = guiConfig.getStringList(path + ".lore");
                 Material material = Material.getMaterial((String)materialName);
                 if (material == null) {
                     material = Material.STONE;
@@ -106,24 +106,24 @@ public class LeaderboardGUI {
             UUID uuid;
             int slot = playerSlots.get(i);
             if (statType == DataManager.StatType.MONEY) {
-                entry = (DataManager.MoneyEntry)entries.get(i);
-                uuid = ((DataManager.MoneyEntry)entry).uuid;
-                name = ((DataManager.MoneyEntry)entry).name;
-                value = (long)((DataManager.MoneyEntry)entry).balance;
-                rank = ((DataManager.MoneyEntry)entry).rank;
+                DataManager.MoneyEntry entry = (DataManager.MoneyEntry)entries.get(i);
+                uuid = entry.uuid;
+                name = entry.name;
+                value = (long)entry.balance;
+                rank = entry.rank;
             } else {
-                entry = (DataManager.StatEntry)entries.get(i);
-                uuid = ((DataManager.StatEntry)entry).uuid;
-                name = ((DataManager.StatEntry)entry).name;
-                value = ((DataManager.StatEntry)entry).value;
-                rank = ((DataManager.StatEntry)entry).rank;
+                DataManager.StatEntry entry = (DataManager.StatEntry)entries.get(i);
+                uuid = entry.uuid;
+                name = entry.name;
+                value = entry.value;
+                rank = entry.rank;
             }
             ItemStack head = this.plugin.getHeadDatabaseManager().getPlayerHead(uuid, name);
             SkullMeta meta = (SkullMeta)head.getItemMeta();
             String displayNameFormat = guiConfig.getString("items.player.display-name", "&#04fc84%name%");
             String displayName = displayNameFormat.replace("%name%", name).replace("%rank%", "#" + rank);
             meta.setDisplayName(ColorUtils.color(displayName));
-            List loreFormat = guiConfig.getStringList("items.player.lore");
+            List<String> loreFormat = guiConfig.getStringList("items.player.lore");
             ArrayList<String> lore = new ArrayList<String>();
             for (String line : loreFormat) {
                 line = line.replace("%name%", name).replace("%value%", this.formatValue(value, valueFormat)).replace("%rank%", "#" + rank);
@@ -154,7 +154,7 @@ public class LeaderboardGUI {
         }
         String materialName = guiConfig.getString(path + ".material", "STONE");
         String displayName = guiConfig.getString(path + ".display-name", buttonKey);
-        List lore = guiConfig.getStringList(path + ".lore");
+        List<String> lore = guiConfig.getStringList(path + ".lore");
         Material material = Material.getMaterial((String)materialName);
         if (material == null) {
             material = Material.STONE;
@@ -187,7 +187,7 @@ public class LeaderboardGUI {
         String displayNameFormat = guiConfig.getString("items.self.display-name", "&#04fc84%name%");
         String displayName = displayNameFormat.replace("%name%", player.getName());
         selfMeta.setDisplayName(ColorUtils.color(displayName));
-        List loreFormat = guiConfig.getStringList("items.self.lore");
+        List<String> loreFormat = guiConfig.getStringList("items.self.lore");
         ArrayList<String> lore = new ArrayList<String>();
         for (String line : loreFormat) {
             line = line.replace("%name%", player.getName()).replace("%value%", this.formatValue(playerValue, valueFormat)).replace("%rank%", "#" + String.valueOf(playerRank > 0 ? Integer.valueOf(playerRank) : "?"));
@@ -293,24 +293,24 @@ public class LeaderboardGUI {
             UUID uuid;
             int slot = playerSlots.get(i);
             if (statType == DataManager.StatType.MONEY) {
-                entry = (DataManager.MoneyEntry)results.get(i);
-                uuid = ((DataManager.MoneyEntry)entry).uuid;
-                name = ((DataManager.MoneyEntry)entry).name;
-                value = (long)((DataManager.MoneyEntry)entry).balance;
-                rank = ((DataManager.MoneyEntry)entry).rank;
+                DataManager.MoneyEntry entry = (DataManager.MoneyEntry)results.get(i);
+                uuid = entry.uuid;
+                name = entry.name;
+                value = (long)entry.balance;
+                rank = entry.rank;
             } else {
-                entry = (DataManager.StatEntry)results.get(i);
-                uuid = ((DataManager.StatEntry)entry).uuid;
-                name = ((DataManager.StatEntry)entry).name;
-                value = ((DataManager.StatEntry)entry).value;
-                rank = ((DataManager.StatEntry)entry).rank;
+                DataManager.StatEntry entry = (DataManager.StatEntry)results.get(i);
+                uuid = entry.uuid;
+                name = entry.name;
+                value = entry.value;
+                rank = entry.rank;
             }
             ItemStack head = this.plugin.getHeadDatabaseManager().getPlayerHead(uuid, name);
             SkullMeta meta = (SkullMeta)head.getItemMeta();
             String displayNameFormat = guiConfig.getString("items.player.display-name", "&#04fc84%name%");
             String displayName = displayNameFormat.replace("%name%", name).replace("%rank%", "#" + rank);
             meta.setDisplayName(ColorUtils.color(displayName));
-            List loreFormat = guiConfig.getStringList("items.player.lore");
+            List<String> loreFormat = guiConfig.getStringList("items.player.lore");
             ArrayList<String> lore = new ArrayList<String>();
             for (String line : loreFormat) {
                 line = line.replace("%name%", name).replace("%value%", this.formatValue(value, valueFormat)).replace("%rank%", "#" + rank);

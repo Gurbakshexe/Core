@@ -119,11 +119,11 @@ implements Listener {
         int i;
         String currentSort;
         String currentFilter;
-        List activeOrders;
+        List<OrderItem> activeOrders;
         Map<String, Object> configItems = this.orderManager.getOrderViewItems();
         UUID playerId = player.getUniqueId();
         List<OrderItem> allOrders = this.orderManager.getOrderItems();
-        List filteredOrders = activeOrders = allOrders.stream().filter(order -> {
+        List<OrderItem> filteredOrders = activeOrders = allOrders.stream().filter(order -> {
             if (!order.isActive()) {
                 return false;
             }
@@ -346,10 +346,10 @@ implements Listener {
         }
         if (items.containsKey("next-page") && slot == this.getIntFromObject(items.get("next-page-slot"), 53)) {
             String currentFilter;
-            List activeOrders;
+            List<OrderItem> activeOrders;
             currentSearch = this.orderViewSearchQuery.get(playerId);
             List<OrderItem> allOrders = this.orderManager.getOrderItems();
-            List filteredOrders = activeOrders = allOrders.stream().filter(order -> {
+            List<OrderItem> filteredOrders = activeOrders = allOrders.stream().filter(order -> {
                 if (!order.isActive()) {
                     return false;
                 }
@@ -395,12 +395,12 @@ implements Listener {
         int itemsPerPage;
         int index;
         String currentSort;
-        List activeOrders;
+        List<OrderItem> activeOrders;
         UUID playerId = player.getUniqueId();
         String currentSearch = this.orderViewSearchQuery.get(playerId);
         String currentFilter = this.orderViewFilterMode.get(playerId);
         List<OrderItem> allOrders = this.orderManager.getOrderItems();
-        List filteredOrders = activeOrders = allOrders.stream().filter(order -> {
+        List<OrderItem> filteredOrders = activeOrders = allOrders.stream().filter(order -> {
             if (!order.isActive()) {
                 return false;
             }

@@ -49,23 +49,24 @@ public final class SpawnerType {
     }
 
     public static SpawnerType load(String string, File file) {
-        Object object;
-        Object object22;
         YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration((File)file);
         ArrayList<Drop> arrayList = new ArrayList<Drop>();
-        for (Object object22 : yamlConfiguration.getStringList("Generated_Items")) {
+        for (String entryLine : yamlConfiguration.getStringList("Generated_Items")) {
             Material material;
-            object = ((String)object22).split(":");
-            if (((String[])object).length < 3 || (material = Material.matchMaterial((String)object[0].trim().toUpperCase(Locale.ROOT))) == null || !material.isItem()) continue;
+            String[] parts = entryLine.split(":");
+            if (parts.length < 3 || (material = Material.matchMaterial((String)parts[0].trim().toUpperCase(Locale.ROOT))) == null || !material.isItem()) continue;
             try {
-                arrayList.add(new Drop(material, Long.parseLong(((String)object[1]).trim()), Double.parseDouble(((String)object[2]).trim())));
+                arrayList.add(new Drop(material, Long.parseLong(parts[1].trim()), Double.parseDouble(parts[2].trim())));
             }
             catch (NumberFormatException numberFormatException) { CoreLog.debug("SpawnerType", numberFormatException); }
         }
-        Object object3 = SpawnerType.pretty(string);
-        object22 = yamlConfiguration.getStringList("SpawnerItem_lore");
-        if (!object22.isEmpty() && !((String)(object = ColorUtils.stripColors((String)object22.get(0)).trim())).isBlank()) {
-            object3 = object;
+        String object3 = SpawnerType.pretty(string);
+        List<String> object22 = yamlConfiguration.getStringList("SpawnerItem_lore");
+        if (!object22.isEmpty()) {
+            String stripped = ColorUtils.stripColors((String)object22.get(0)).trim();
+            if (!stripped.isBlank()) {
+                object3 = stripped;
+            }
         }
         return new SpawnerType(string.toUpperCase(Locale.ROOT), (String)object3, yamlConfiguration.getInt("Generation_Speed", 60), yamlConfiguration.getInt("Spawner_storage", 670), yamlConfiguration.getInt("GUI_Size", 54), yamlConfiguration.getInt("Stacks_per_page", 45), yamlConfiguration.getInt("AntiESP_radius", 15), yamlConfiguration.getString("Gui_Title", "#545657%amount% " + (String)object3 + " spawners"), yamlConfiguration.getString("SpawnerItem_name", "&dSpawner"), (List<String>)object22, yamlConfiguration.getString("selling.confirm-menu.info.storage-line", "#00fc88%amount% &f%item%"), SpawnerType.guiItem(yamlConfiguration, "SellAll", 48, Material.GOLD_INGOT), SpawnerType.guiItem(yamlConfiguration, "DropAll", 50, Material.DROPPER), SpawnerType.guiItem(yamlConfiguration, "Info", 49, Material.PAPER), SpawnerType.guiItem(yamlConfiguration, "Previous_Page", 45, Material.ARROW), SpawnerType.guiItem(yamlConfiguration, "Next_Page", 53, Material.ARROW), arrayList);
     }

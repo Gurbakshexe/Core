@@ -12,7 +12,6 @@ import org.bukkit.Particle;
 import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.World;
-import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -107,7 +106,7 @@ implements Listener {
             int count = this.getParticleCount();
             this.spawnParticleSafely(player.getWorld(), particle, loc, count, 0.5, 0.5, 0.5, 0.1);
         }
-        final EnderPearl pearl = (EnderPearl)player.launchProjectile(EnderPearl.class);
+        final org.bukkit.entity.EnderPearl pearl = (org.bukkit.entity.EnderPearl)player.launchProjectile(org.bukkit.entity.EnderPearl.class);
         pearl.setShooter((ProjectileSource)player);
         pearl.setVelocity(player.getLocation().getDirection().multiply(1.5));
         player.setCooldown(Material.ENDER_PEARL, 60);

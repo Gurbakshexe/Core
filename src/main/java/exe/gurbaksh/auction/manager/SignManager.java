@@ -38,7 +38,8 @@ implements Listener {
     }
 
     public void openSignEditor(Player player, String[] defaultLines, BiConsumer<Player, String> callback) {
-        Object line;
+        int i;
+        String line;
         UUID uuid = player.getUniqueId();
         this.closeSession(player);
         SignSession session = new SignSession(callback, defaultLines);
