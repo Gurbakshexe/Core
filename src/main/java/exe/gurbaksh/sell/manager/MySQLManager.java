@@ -380,38 +380,18 @@ public class MySQLManager {
     }
 
     public boolean deletePlayerData(UUID uuid) {
-        boolean bl;
-        block9: {
-            if (!this.mysqlEnabled || this.conn() == null) {
-                return false;
-            }
-            String query = "DELETE FROM player_data WHERE uuid = ?";
-            PreparedStatement ps = this.conn().prepareStatement(query);
-            try {
-                ps.setString(1, uuid.toString());
-                boolean bl2 = bl = ps.executeUpdate() > 0;
-                if (ps == null) break block9;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (ps != null) {
-                        try {
-                            ps.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (SQLException e) {
-                    CoreLog.error("MySQLManager", e);
-                    return false;
-                }
-            }
-            ps.close();
+        if (!this.mysqlEnabled || this.conn() == null) {
+            return false;
         }
-        return bl;
+        String query = "DELETE FROM player_data WHERE uuid = ?";
+        try (PreparedStatement ps = this.conn().prepareStatement(query);){
+            ps.setString(1, uuid.toString());
+            return ps.executeUpdate() > 0;
+        }
+        catch (SQLException e) {
+            CoreLog.error("MySQLManager", e);
+            return false;
+        }
     }
 
     public void resetPlayerData(UUID uuid) {
