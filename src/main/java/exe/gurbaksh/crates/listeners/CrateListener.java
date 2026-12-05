@@ -208,7 +208,6 @@ implements Listener {
     }
 
     private void sendBroadcast(Player player, CrateManager.CrateData crateData, CrateManager.Reward reward) {
-        String finalFormatted;
         String formatted;
         List<String> messages;
         String rewardName = this.getRewardName(reward);
@@ -216,7 +215,7 @@ implements Listener {
             messages = this.plugin.getConfig().getStringList("broadcast.module.chat.message");
             for (String message : messages) {
                 formatted = message.replace("%player%", player.getName()).replace("%crate%", crateData.name).replace("%reward%", rewardName);
-                finalFormatted = ColorUtils.color(formatted);
+                String finalFormatted = ColorUtils.color(formatted);
                 Bukkit.getGlobalRegionScheduler().run((Plugin)this.plugin, task -> Bukkit.broadcastMessage((String)finalFormatted));
             }
         }
@@ -224,7 +223,7 @@ implements Listener {
             messages = this.plugin.getConfig().getStringList("broadcast.module.actionbar.message");
             for (String message : messages) {
                 formatted = message.replace("%player%", player.getName()).replace("%crate%", crateData.name).replace("%reward%", rewardName);
-                finalFormatted = ColorUtils.color(formatted);
+                String finalFormatted = ColorUtils.color(formatted);
                 for (Player online : Bukkit.getOnlinePlayers()) {
                     online.sendActionBar(finalFormatted);
                 }
