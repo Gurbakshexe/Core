@@ -61,8 +61,20 @@ public final class CoreBridge {
             if (string.equalsIgnoreCase("Core")) {
                 return CORE;
             }
+            if (string.equalsIgnoreCase("Vault")) {
+                Plugin vault = pluginManager.getPlugin("Vault");
+                if (vault != null) {
+                    return vault;
+                }
+                return CORE != null && CORE.isEnabled() && BY_NAME.containsKey("paycore") ? CORE : null;
+            }
         }
         return pluginManager.getPlugin(string);
+    }
+
+    /** Returns the real Core plugin instance, which owns services registered by feature modules (for example the Vault economy). */
+    public static Plugin owner() {
+        return CORE;
     }
 
     public static boolean isPluginEnabled(PluginManager pluginManager, String string) {

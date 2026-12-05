@@ -21,6 +21,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.ServicesManager;
 
 public class ShardManager {
@@ -47,10 +48,8 @@ public class ShardManager {
             return;
         }
         ServicesManager servicesManager = this.plugin.getServer().getServicesManager();
-        this.economy = (Economy)servicesManager.getRegistration(Economy.class).getProvider();
-        if (this.economy == null) {
-            // empty if block
-        }
+        RegisteredServiceProvider<Economy> registration = servicesManager.getRegistration(Economy.class);
+        this.economy = registration != null ? (Economy)registration.getProvider() : null;
     }
 
     private void loadLevelConfig() {

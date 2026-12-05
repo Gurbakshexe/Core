@@ -9,6 +9,7 @@ provides:
 depend:
 - PlaceholderAPI
 softdepend:
+- Vault
 - LuckPerms
 - WorldGuard
 commands:

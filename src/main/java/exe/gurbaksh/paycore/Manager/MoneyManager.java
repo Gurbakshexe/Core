@@ -68,6 +68,15 @@ implements Economy {
         }
     }
 
+    private static EconomyResponse banksUnsupported() {
+        return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.NOT_IMPLEMENTED, "Paycore does not support banks");
+    }
+
+    /** Exact-name lookup: Bukkit.getPlayer(String) matches prefixes, which could debit the wrong player. */
+    private static Player onlineExact(String name) {
+        return name == null ? null : Bukkit.getPlayerExact(name);
+    }
+
     @Override
     public boolean isEnabled() {
         return this.plugin != null && this.plugin.isEnabled();
@@ -108,7 +117,7 @@ implements Economy {
         if (playerName == null || playerName.trim().isEmpty()) {
             return false;
         }
-        Player player = Bukkit.getPlayer((String)playerName);
+        Player player = MoneyManager.onlineExact(playerName);
         if (player != null) {
             return this.hasAccount((OfflinePlayer)player);
         }
@@ -139,7 +148,7 @@ implements Economy {
             return 0.0;
         }
         this.clearOldCache();
-        Player player = Bukkit.getPlayer((String)playerName);
+        Player player = MoneyManager.onlineExact(playerName);
         if (player != null) {
             return this.getBalance(player);
         }
@@ -182,10 +191,13 @@ implements Economy {
     @Override
     public EconomyResponse withdrawPlayer(String playerName, double amount) {
         UUID uuid;
-        if (amount < 0.0) {
+        if (playerName == null || playerName.trim().isEmpty()) {
+            return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.FAILURE, this.langManager.getPlayerNotFound());
+        }
+        if (!(amount >= 0.0) || !Double.isFinite(amount)) {
             return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.FAILURE, this.langManager.getAmountPositive());
         }
-        Player player = Bukkit.getPlayer((String)playerName);
+        Player player = MoneyManager.onlineExact(playerName);
         if (player != null) {
             return this.withdrawPlayer(player, amount);
         }
@@ -218,10 +230,13 @@ implements Economy {
     public EconomyResponse depositPlayer(String playerName, double amount) {
         boolean success;
         UUID uuid;
-        if (amount < 0.0) {
+        if (playerName == null || playerName.trim().isEmpty()) {
+            return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.FAILURE, this.langManager.getPlayerNotFound());
+        }
+        if (!(amount >= 0.0) || !Double.isFinite(amount)) {
             return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.FAILURE, this.langManager.getAmountPositive());
         }
-        Player player = Bukkit.getPlayer((String)playerName);
+        Player player = MoneyManager.onlineExact(playerName);
         if (player != null) {
             return this.depositPlayer(player, amount);
         }
@@ -245,57 +260,57 @@ implements Economy {
 
     @Override
     public EconomyResponse createBank(String s, String s1) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse createBank(String s, OfflinePlayer offlinePlayer) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse deleteBank(String s) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse bankBalance(String s) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse bankHas(String s, double v) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse bankWithdraw(String s, double v) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse bankDeposit(String s, double v) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse isBankOwner(String s, String s1) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse isBankOwner(String s, OfflinePlayer offlinePlayer) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse isBankMember(String s, String s1) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
     public EconomyResponse isBankMember(String s, OfflinePlayer offlinePlayer) {
-        return null;
+        return MoneyManager.banksUnsupported();
     }
 
     @Override
@@ -305,7 +320,10 @@ implements Economy {
 
     @Override
     public boolean createPlayerAccount(String playerName) {
-        Player player = Bukkit.getPlayer((String)playerName);
+        if (playerName == null || playerName.trim().isEmpty()) {
+            return false;
+        }
+        Player player = MoneyManager.onlineExact(playerName);
         if (player != null) {
             return this.createPlayerAccount((OfflinePlayer)player);
         }
@@ -585,7 +603,7 @@ implements Economy {
         if (offlinePlayer == null) {
             return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.FAILURE, "Player not found");
         }
-        if (d < 0.0 || !Double.isFinite(d)) {
+        if (!(d >= 0.0) || !Double.isFinite(d)) {
             return new EconomyResponse(0.0, this.getBalance(offlinePlayer), EconomyResponse.ResponseType.FAILURE, this.langManager.getAmountPositive());
         }
         UUID uUID = offlinePlayer.getUniqueId();
@@ -602,7 +620,7 @@ implements Economy {
         if (offlinePlayer == null) {
             return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.FAILURE, "Player not found");
         }
-        if (d < 0.0 || !Double.isFinite(d)) {
+        if (!(d >= 0.0) || !Double.isFinite(d)) {
             return new EconomyResponse(0.0, this.getBalance(offlinePlayer), EconomyResponse.ResponseType.FAILURE, this.langManager.getAmountPositive());
         }
         UUID uUID = offlinePlayer.getUniqueId();

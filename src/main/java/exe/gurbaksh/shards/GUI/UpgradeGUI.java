@@ -35,6 +35,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.ServicesManager;
 
 public class UpgradeGUI
@@ -63,10 +64,8 @@ implements Listener {
             return;
         }
         ServicesManager servicesManager = this.plugin.getServer().getServicesManager();
-        this.economy = (Economy)servicesManager.getRegistration(Economy.class).getProvider();
-        if (this.economy == null) {
-            // empty if block
-        }
+        RegisteredServiceProvider<Economy> registration = servicesManager.getRegistration(Economy.class);
+        this.economy = registration != null ? (Economy)registration.getProvider() : null;
     }
 
     private void setupGemManager() {
