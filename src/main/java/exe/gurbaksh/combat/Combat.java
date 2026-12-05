@@ -234,11 +234,10 @@ TabCompleter {
                 return true;
             }
         }
-        finally {
-            return false;
+        catch (Throwable regionError) {
+            CoreLog.debug("Combat", regionError);
         }
-        {
-        }
+        return false;
     }
 
     private boolean isInBlacklistRegion(Location location) {
@@ -273,11 +272,10 @@ TabCompleter {
                 return true;
             }
         }
-        finally {
-            return false;
+        catch (Throwable regionError) {
+            CoreLog.debug("Combat", regionError);
         }
-        {
-        }
+        return false;
     }
 
     private boolean isLocationInBlockedRegion(Location location) {
@@ -302,11 +300,10 @@ TabCompleter {
                 return true;
             }
         }
-        finally {
-            return false;
+        catch (Throwable regionError) {
+            CoreLog.debug("Combat", regionError);
         }
-        {
-        }
+        return false;
     }
 
     private void showGlassBarrier(Player player, Location location) {
