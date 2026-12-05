@@ -75,7 +75,7 @@ public class KeyManager {
         meta.setDisplayName(data.name);
         meta.setLore(data.lore);
         NamespacedKey namespacedKey = new NamespacedKey((Plugin)this.plugin, "crate_key");
-        meta.getPersistentDataContainer().set(namespacedKey, PersistentDataType.STRING, (Object)crateName.toLowerCase());
+        meta.getPersistentDataContainer().set(namespacedKey, PersistentDataType.STRING, crateName.toLowerCase());
         key.setItemMeta(meta);
         return key;
     }

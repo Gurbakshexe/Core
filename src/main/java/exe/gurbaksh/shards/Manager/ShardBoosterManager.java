@@ -136,7 +136,7 @@ implements Listener {
         if (meta != null) {
             meta.setDisplayName(ColorUtils.color(name));
             meta.setLore(formattedLore);
-            meta.getPersistentDataContainer().set(this.boosterKey, PersistentDataType.STRING, (Object)(durationHours + ";" + amount));
+            meta.getPersistentDataContainer().set(this.boosterKey, PersistentDataType.STRING, (durationHours + ";" + amount));
             item.setItemMeta(meta);
         }
         return item;

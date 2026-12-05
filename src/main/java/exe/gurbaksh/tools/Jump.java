@@ -163,16 +163,16 @@ public class Jump {
             String displayName = this.config.getString("name", "&#A20AD6\u1d00\u1d0d\u1d07\u1d1b\u029c\u028f\ua731\u1d1b \u1d0a\u1d1c\u1d0d\u1d18");
             meta.setDisplayName(ColorUtils.color(displayName));
             PersistentDataContainer container = meta.getPersistentDataContainer();
-            container.set(this.modeKey, PersistentDataType.STRING, (Object)this.durabilityMode.name());
+            container.set(this.modeKey, PersistentDataType.STRING, this.durabilityMode.name());
             long currentTime = System.currentTimeMillis();
             switch (this.durabilityMode.ordinal()) {
                 case 0: {
-                    container.set(this.usesKey, PersistentDataType.INTEGER, (Object)this.maxUses);
+                    container.set(this.usesKey, PersistentDataType.INTEGER, this.maxUses);
                     break;
                 }
                 case 1: {
-                    container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-                    container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + this.durationMillis));
+                    container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+                    container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + this.durationMillis));
                     break;
                 }
             }
@@ -203,12 +203,12 @@ public class Jump {
         if (meta != null) {
             PersistentDataContainer container = meta.getPersistentDataContainer();
             if (player != null) {
-                container.set(this.ownerKey, PersistentDataType.STRING, (Object)player.getUniqueId().toString());
+                container.set(this.ownerKey, PersistentDataType.STRING, player.getUniqueId().toString());
             }
             if (this.durabilityMode == DurabilityMode.TIME) {
                 long currentTime = System.currentTimeMillis();
-                container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-                container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + this.durationMillis));
+                container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+                container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + this.durationMillis));
             }
             this.updateLore(meta, player);
             freshJump.setItemMeta(meta);
@@ -223,26 +223,26 @@ public class Jump {
             DurabilityMode newMode;
             PersistentDataContainer container = meta.getPersistentDataContainer();
             if (player != null) {
-                container.set(this.ownerKey, PersistentDataType.STRING, (Object)player.getUniqueId().toString());
+                container.set(this.ownerKey, PersistentDataType.STRING, player.getUniqueId().toString());
             }
             switch (mode.toLowerCase()) {
                 case "uses": {
                     newMode = DurabilityMode.USES;
-                    container.set(this.usesKey, PersistentDataType.INTEGER, (Object)customUses);
+                    container.set(this.usesKey, PersistentDataType.INTEGER, customUses);
                     break;
                 }
                 case "time": {
                     newMode = DurabilityMode.TIME;
                     long currentTime = System.currentTimeMillis();
-                    container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-                    container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + customTime));
+                    container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+                    container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + customTime));
                     break;
                 }
                 default: {
                     newMode = DurabilityMode.INFINITE;
                 }
             }
-            container.set(this.modeKey, PersistentDataType.STRING, (Object)newMode.name());
+            container.set(this.modeKey, PersistentDataType.STRING, newMode.name());
             this.updateLore(meta, player);
             freshJump.setItemMeta(meta);
         }
@@ -372,7 +372,7 @@ public class Jump {
         }
         Integer n = uses;
         uses = uses - 1;
-        container.set(this.usesKey, PersistentDataType.INTEGER, (Object)uses);
+        container.set(this.usesKey, PersistentDataType.INTEGER, uses);
         this.updateLore(meta);
         return true;
     }
@@ -443,7 +443,7 @@ public class Jump {
         direction.setY(distance * 0.15 + 0.3);
         player.setVelocity(direction);
         long cooldownEndTime = System.currentTimeMillis() + (long)this.cooldownSeconds * 1000L;
-        container.set(cooldownKey, PersistentDataType.LONG, (Object)cooldownEndTime);
+        container.set(cooldownKey, PersistentDataType.LONG, cooldownEndTime);
         jumpItem.setItemMeta(meta);
         if (!isCreative) {
             if (currentMode == DurabilityMode.USES) {
@@ -537,8 +537,8 @@ public class Jump {
         if (meta != null && this.durabilityMode == DurabilityMode.TIME) {
             long currentTime = System.currentTimeMillis();
             PersistentDataContainer container = meta.getPersistentDataContainer();
-            container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-            container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + this.durationMillis));
+            container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+            container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + this.durationMillis));
             this.updateLore(meta);
             freshJump.setItemMeta(meta);
         }

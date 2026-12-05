@@ -85,7 +85,7 @@ implements Listener {
             AuctionItem auction = myAuctions.get(auctionIndex);
             ItemStack displayItem = guiManager.createAuctionItem(auction);
             ItemMeta meta = displayItem.getItemMeta();
-            meta.getPersistentDataContainer().set(this.auctionIdKey, PersistentDataType.STRING, (Object)auction.getAuctionId().toString());
+            meta.getPersistentDataContainer().set(this.auctionIdKey, PersistentDataType.STRING, auction.getAuctionId().toString());
             displayItem.setItemMeta(meta);
             gui.setItem(targetSlot, displayItem);
         }
@@ -295,7 +295,7 @@ implements Listener {
             AuctionItem auction = myAuctions.get(auctionIndex);
             ItemStack displayItem = guiManager.createAuctionItem(auction);
             ItemMeta meta = displayItem.getItemMeta();
-            meta.getPersistentDataContainer().set(this.auctionIdKey, PersistentDataType.STRING, (Object)auction.getAuctionId().toString());
+            meta.getPersistentDataContainer().set(this.auctionIdKey, PersistentDataType.STRING, auction.getAuctionId().toString());
             displayItem.setItemMeta(meta);
             currentInventory.setItem(targetSlot, displayItem);
         }

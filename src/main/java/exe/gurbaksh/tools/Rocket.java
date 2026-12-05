@@ -175,16 +175,16 @@ public class Rocket {
             String displayName = this.config.getString("name", "&#A20AD6\u026a\u0274\ua730\u026a\u0274\u026a\u1d1b\u028f \u0280\u1d0f\u1d04\u1d0b\u1d07\u1d1b");
             meta.setDisplayName(ColorUtils.color(displayName));
             PersistentDataContainer container = meta.getPersistentDataContainer();
-            container.set(this.modeKey, PersistentDataType.STRING, (Object)this.durabilityMode.name());
+            container.set(this.modeKey, PersistentDataType.STRING, this.durabilityMode.name());
             long currentTime = System.currentTimeMillis();
             switch (this.durabilityMode.ordinal()) {
                 case 0: {
-                    container.set(this.usesKey, PersistentDataType.INTEGER, (Object)this.maxUses);
+                    container.set(this.usesKey, PersistentDataType.INTEGER, this.maxUses);
                     break;
                 }
                 case 1: {
-                    container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-                    container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + this.durationMillis));
+                    container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+                    container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + this.durationMillis));
                     break;
                 }
             }
@@ -215,12 +215,12 @@ public class Rocket {
         if (meta != null) {
             PersistentDataContainer container = meta.getPersistentDataContainer();
             if (player != null) {
-                container.set(this.ownerKey, PersistentDataType.STRING, (Object)player.getUniqueId().toString());
+                container.set(this.ownerKey, PersistentDataType.STRING, player.getUniqueId().toString());
             }
             if (this.durabilityMode == DurabilityMode.TIME) {
                 long currentTime = System.currentTimeMillis();
-                container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-                container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + this.durationMillis));
+                container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+                container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + this.durationMillis));
             }
             this.updateLore(meta, player);
             freshRocket.setItemMeta(meta);
@@ -235,26 +235,26 @@ public class Rocket {
             DurabilityMode newMode;
             PersistentDataContainer container = meta.getPersistentDataContainer();
             if (player != null) {
-                container.set(this.ownerKey, PersistentDataType.STRING, (Object)player.getUniqueId().toString());
+                container.set(this.ownerKey, PersistentDataType.STRING, player.getUniqueId().toString());
             }
             switch (mode.toLowerCase()) {
                 case "uses": {
                     newMode = DurabilityMode.USES;
-                    container.set(this.usesKey, PersistentDataType.INTEGER, (Object)customUses);
+                    container.set(this.usesKey, PersistentDataType.INTEGER, customUses);
                     break;
                 }
                 case "time": {
                     newMode = DurabilityMode.TIME;
                     long currentTime = System.currentTimeMillis();
-                    container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-                    container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + customTime));
+                    container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+                    container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + customTime));
                     break;
                 }
                 default: {
                     newMode = DurabilityMode.INFINITE;
                 }
             }
-            container.set(this.modeKey, PersistentDataType.STRING, (Object)newMode.name());
+            container.set(this.modeKey, PersistentDataType.STRING, newMode.name());
             this.updateLore(meta, player);
             freshRocket.setItemMeta(meta);
         }
@@ -383,7 +383,7 @@ public class Rocket {
         }
         Integer n = uses;
         uses = uses - 1;
-        container.set(this.usesKey, PersistentDataType.INTEGER, (Object)uses);
+        container.set(this.usesKey, PersistentDataType.INTEGER, uses);
         this.updateLore(meta);
         return true;
     }
@@ -523,8 +523,8 @@ public class Rocket {
         if (meta != null && this.durabilityMode == DurabilityMode.TIME) {
             long currentTime = System.currentTimeMillis();
             PersistentDataContainer container = meta.getPersistentDataContainer();
-            container.set(this.createdKey, PersistentDataType.LONG, (Object)currentTime);
-            container.set(this.expiresKey, PersistentDataType.LONG, (Object)(currentTime + this.durationMillis));
+            container.set(this.createdKey, PersistentDataType.LONG, currentTime);
+            container.set(this.expiresKey, PersistentDataType.LONG, (currentTime + this.durationMillis));
             this.updateLore(meta);
             freshRocket.setItemMeta(meta);
         }

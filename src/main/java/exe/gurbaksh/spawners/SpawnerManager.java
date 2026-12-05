@@ -113,7 +113,7 @@ public final class SpawnerManager {
                 arrayList.add(ColorUtils.color("&7" + (spawnerType == null ? string2 : spawnerType.display)));
             }
             itemMeta.setLore(arrayList);
-            itemMeta.getPersistentDataContainer().set(this.typeKey, PersistentDataType.STRING, (Object)string2);
+            itemMeta.getPersistentDataContainer().set(this.typeKey, PersistentDataType.STRING, string2);
             ItemMeta itemMeta2 = itemMeta;
             SpawnerItemPresentation.apply(itemMeta2, spawnerType, string2);
             itemStack.setItemMeta(itemMeta2);

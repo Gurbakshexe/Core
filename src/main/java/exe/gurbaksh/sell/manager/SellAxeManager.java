@@ -200,7 +200,7 @@ implements Listener {
             }
             catch (Exception exception) { CoreLog.warn("SellAxeManager", exception); }
         }
-        meta.getPersistentDataContainer().set(this.expirationKey, PersistentDataType.LONG, (Object)expirationTimestamp);
+        meta.getPersistentDataContainer().set(this.expirationKey, PersistentDataType.LONG, expirationTimestamp);
         sellAxe.setItemMeta(meta);
         return sellAxe;
     }
@@ -589,7 +589,7 @@ implements Listener {
             return false;
         }
         Instant newExpiration = Instant.now().plus((long)this.timeInDays, ChronoUnit.DAYS);
-        meta.getPersistentDataContainer().set(this.expirationKey, PersistentDataType.LONG, (Object)newExpiration.getEpochSecond());
+        meta.getPersistentDataContainer().set(this.expirationKey, PersistentDataType.LONG, newExpiration.getEpochSecond());
         this.updateSellAxeLore(sellAxe);
         return true;
     }

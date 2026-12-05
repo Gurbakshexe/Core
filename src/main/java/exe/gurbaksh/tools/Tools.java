@@ -592,7 +592,7 @@ implements TabCompleter {
         if (usesKey == null) {
             return false;
         }
-        Integer currentUses = (Integer)container.getOrDefault(usesKey, PersistentDataType.INTEGER, (Object)this.getMaxUsesForTool(toolType));
+        Integer currentUses = (Integer)container.getOrDefault(usesKey, PersistentDataType.INTEGER, this.getMaxUsesForTool(toolType));
         if (currentUses == -1) {
             return true;
         }
@@ -600,7 +600,7 @@ implements TabCompleter {
             return false;
         }
         int newUses = currentUses - 1;
-        container.set(usesKey, PersistentDataType.INTEGER, (Object)newUses);
+        container.set(usesKey, PersistentDataType.INTEGER, newUses);
         this.updateItemLore(meta, toolType, newUses);
         item.setItemMeta(meta);
         return true;
@@ -616,7 +616,7 @@ implements TabCompleter {
         if (usesKey == null) {
             return this.getMaxUsesForTool(toolType);
         }
-        return (Integer)container.getOrDefault(usesKey, PersistentDataType.INTEGER, (Object)this.getMaxUsesForTool(toolType));
+        return (Integer)container.getOrDefault(usesKey, PersistentDataType.INTEGER, this.getMaxUsesForTool(toolType));
     }
 
     public int getMaxUsesForTool(String toolType) {

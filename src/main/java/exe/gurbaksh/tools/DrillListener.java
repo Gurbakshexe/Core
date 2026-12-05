@@ -92,7 +92,7 @@ implements Listener {
             }
             uses = uses - 1;
             this.updateDrillLore(meta, uses);
-            container.set(this.drill.getUsesKey(), PersistentDataType.INTEGER, (Object)uses);
+            container.set(this.drill.getUsesKey(), PersistentDataType.INTEGER, uses);
             item.setItemMeta(meta);
             this.drill.updateLore(meta);
             item.setItemMeta(meta);
