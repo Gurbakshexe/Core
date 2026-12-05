@@ -42,4 +42,4 @@ jobs:
           gh release create 1.0 target/Core-1.0.jar \
             --title "1.0" \
             --target "${GITHUB_SHA}" \
-            --notes-file CHANGELOG.md
+            --notes "Core 1.0 - Paper/Folia plugin bundle. Built by GitHub Actions from the latest commit on main."
