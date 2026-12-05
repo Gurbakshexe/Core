@@ -67,7 +67,7 @@ public final class SpawnerGui {
             int n7 = (int)Math.min(64L, entry.getValue());
             String string2 = "&f" + SpawnerGui.pretty(entry.getKey());
             String cfr_ignored_0 = "&7Amount: &f" + String.valueOf(entry.getValue());
-            inventory.setItem(i - n5, this.item(material, n7, string2, SpawnerGuiNaming.noLootLore(null)));
+            inventory.setItem(i - n5, this.item(material, n7, string2, java.util.Collections.singletonList(cfr_ignored_0)));
         }
         this.put(inventory, spawnerType.sellAll, spawnerType.sellAll.name, spawnerType.sellAll.lore);
         this.put(inventory, spawnerType.dropAll, spawnerType.dropAll.name, spawnerType.dropAll.lore);

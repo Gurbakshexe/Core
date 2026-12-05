@@ -60,9 +60,9 @@ implements Listener {
                 lines[i] = "";
             }
         }
-        if ((line = block.getState()) instanceof Sign) {
-            Sign sign = (Sign)line;
-            for (int i = 0; i < 4; ++i) {
+        if (block.getState() instanceof Sign) {
+            Sign sign = (Sign)block.getState();
+            for (i = 0; i < 4; ++i) {
                 sign.setLine(i, lines[i]);
             }
             sign.update();

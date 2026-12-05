@@ -174,7 +174,10 @@ public class TransactionDataManager {
             }
         }
         if (pstmt == null) return 0.0;
-        pstmt.close();
+        try {
+            pstmt.close();
+        }
+        catch (SQLException closeError) { CoreLog.debug("TransactionDataManager", closeError); }
         return 0.0;
     }
 
@@ -217,7 +220,10 @@ public class TransactionDataManager {
             }
         }
         if (pstmt == null) return 0.0;
-        pstmt.close();
+        try {
+            pstmt.close();
+        }
+        catch (SQLException closeError) { CoreLog.debug("TransactionDataManager", closeError); }
         return 0.0;
     }
 
