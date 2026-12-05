@@ -557,14 +557,6 @@ implements Listener {
         return ShardsPlugin.getPlugin(ShardsPlugin.class);
     }
 
-    private /* synthetic */ void lambda$onPlayerTeleport$0(Player player) {
-        this.checkRegionChange(player);
-    }
-
-    private /* synthetic */ void lambda$onPlayerMove$0(Player player) {
-        this.checkRegionChange(player);
-    }
-
     public boolean isCachedEarningArea(Player player) {
         Boolean bl = this.lastRegionStatus.get(player.getUniqueId());
         if (bl != null) {

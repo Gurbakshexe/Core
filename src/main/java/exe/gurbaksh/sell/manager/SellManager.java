@@ -954,8 +954,5 @@ implements Listener {
         return this.isFolia;
     }
 
-    private /* synthetic */ void lambda$onInventoryClose$5(Player player, MainGUI gui, ScheduledTask scheduledTask) {
-        this.sellItems(player, gui);
-    }
 }
 

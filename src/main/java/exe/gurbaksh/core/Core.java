@@ -424,16 +424,6 @@ implements CommandExecutor {
         CoreBridge.CORE = null;
     }
 
-    private static /* synthetic */ boolean lambda$wrapLegacyReloadCommands$0(CommandExecutor commandExecutor, CommandSender commandSender, Command command, String string, String[] stringArray) {
-        boolean bl;
-        boolean bl2 = bl = command.getName().toLowerCase(Locale.ROOT).startsWith("reload") || command.getName().toLowerCase(Locale.ROOT).endsWith("reload") || stringArray.length > 0 && stringArray[0].equalsIgnoreCase("reload");
-        if (bl) {
-            commandSender.sendMessage("\u00a7cThis reload command was removed. Use \u00a7f/core reload\u00a7c.");
-            return true;
-        }
-        return commandExecutor.onCommand(commandSender, command, string, stringArray);
-    }
-
     static {
         FEATURES.put("Paycore", "exe.gurbaksh.paycore.Paycore");
         FEATURES.put("Placeholders", "exe.gurbaksh.placeholders.Placeholders");

@@ -334,10 +334,6 @@ implements Listener {
         this.openInventories.clear();
     }
 
-    private static /* synthetic */ boolean lambda$loadKnownPlayersCache$0(File dir, String name) {
-        return name.endsWith(".dat");
-    }
-
     public static class StatsGUIHolder
     implements InventoryHolder {
         private final String targetName;

@@ -484,14 +484,5 @@ public class RTPManager {
         }));
     }
 
-    private /* synthetic */ void lambda$findSafeLocationRecursive$2(World world, int x, int z, CompletableFuture future, int minX, int maxX, int minZ, int maxZ, int maxAttempts, int attempt, ScheduledTask task) {
-        Location location;
-        int y = world.getEnvironment() == World.Environment.NETHER ? this.findSafeNetherY(world, x, z) : world.getHighestBlockYAt(x, z) + 1;
-        if (y != -1 && this.isLocationSafe(location = new Location(world, (double)x + 0.5, (double)y, (double)z + 0.5))) {
-            future.complete(location);
-            return;
-        }
-        this.findSafeLocationRecursive(world, minX, maxX, minZ, maxZ, maxAttempts, attempt + 1, future);
-    }
 }
 

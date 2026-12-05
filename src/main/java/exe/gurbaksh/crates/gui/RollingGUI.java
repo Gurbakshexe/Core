@@ -398,9 +398,5 @@ implements Listener {
         }
     }
 
-    private /* synthetic */ void lambda$onInventoryClose$0(ScheduledTask scheduledTask) {
-        this.giveReward();
-        this.rewardGiven = true;
-    }
 }
 
