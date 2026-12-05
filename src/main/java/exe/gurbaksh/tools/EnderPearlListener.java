@@ -112,17 +112,15 @@ implements Listener {
         player.setCooldown(Material.ENDER_PEARL, 60);
         if (this.isAdditionalParticleEnabled()) {
             this.plugin.runAtLocationTimer(pearl.getLocation(), new Runnable(){
-                final /* synthetic */ EnderPearlListener this$0;
                 {
-                    this.this$0 = this$0;
                 }
 
                 @Override
                 public void run() {
                     if (pearl.isValid() && !pearl.isDead()) {
-                        Particle additionalParticle = this.this$0.getParticle("particle.additional-particle.type", "DRAGON_BREATH");
-                        int additionalCount = this.this$0.getAdditionalParticleCount();
-                        this.this$0.spawnParticleSafely(pearl.getWorld(), additionalParticle, pearl.getLocation(), additionalCount, 0.2, 0.2, 0.2, 0.05);
+                        Particle additionalParticle = EnderPearlListener.this.getParticle("particle.additional-particle.type", "DRAGON_BREATH");
+                        int additionalCount = EnderPearlListener.this.getAdditionalParticleCount();
+                        EnderPearlListener.this.spawnParticleSafely(pearl.getWorld(), additionalParticle, pearl.getLocation(), additionalCount, 0.2, 0.2, 0.2, 0.05);
                     }
                 }
             }, 1L, 5L);

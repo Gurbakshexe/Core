@@ -154,9 +154,7 @@ public class HomeManager {
             Location lastValidLocation;
             String lastWorldName;
             boolean isCancelled;
-            final /* synthetic */ HomeManager this$0;
             {
-                this.this$0 = this$0;
                 this.count = teleportDelayCopy;
                 this.firstRun = true;
                 this.lastValidLocation = startLocation.clone();
@@ -170,11 +168,11 @@ public class HomeManager {
                 }
                 this.isCancelled = true;
                 if (taskHolder[0] != null) {
-                    this.this$0.plugin.cancelTask(taskHolder[0]);
+                    HomeManager.this.plugin.cancelTask(taskHolder[0]);
                     taskHolder[0] = null;
                 }
-                this.this$0.setTeleporting(player, false);
-                this.this$0.activeTeleports.remove(player.getUniqueId());
+                HomeManager.this.setTeleporting(player, false);
+                HomeManager.this.activeTeleports.remove(player.getUniqueId());
             }
 
             @Override
@@ -186,15 +184,15 @@ public class HomeManager {
                     this.firstRun = false;
                     return;
                 }
-                if (!this.this$0.isTeleporting(player) || !player.isOnline()) {
+                if (!HomeManager.this.isTeleporting(player) || !player.isOnline()) {
                     this.cancelTask();
                     return;
                 }
-                DataManager team = this.this$0.plugin.getTeamManager().getPlayerTeam(player.getName());
+                DataManager team = HomeManager.this.plugin.getTeamManager().getPlayerTeam(player.getName());
                 if (team == null || team.getHome() == null) {
-                    this.this$0.plugin.runTask(player, () -> {
-                        player.sendMessage(this.this$0.plugin.getLangManager().getMessage("errors.no-team-home"));
-                        this.this$0.plugin.getSoundManager().playSound(player, "error-sound");
+                    HomeManager.this.plugin.runTask(player, () -> {
+                        player.sendMessage(HomeManager.this.plugin.getLangManager().getMessage("errors.no-team-home"));
+                        HomeManager.this.plugin.getSoundManager().playSound(player, "error-sound");
                     });
                     this.cancelTask();
                     return;
@@ -210,9 +208,9 @@ public class HomeManager {
                     double deltaX = currentLocation.getX() - this.lastValidLocation.getX();
                     double distanceSquared = deltaX * deltaX + (deltaY = currentLocation.getY() - this.lastValidLocation.getY()) * deltaY + (deltaZ = currentLocation.getZ() - this.lastValidLocation.getZ()) * deltaZ;
                     if (distanceSquared > maxDistanceSquared) {
-                        this.this$0.plugin.runTask(player, () -> {
-                            this.this$0.sendActionBar(player, this.this$0.plugin.getLangManager().getMessageWithoutPrefix("team.teleport-cancelled"));
-                            this.this$0.plugin.getSoundManager().playSound(player, "teleport-cancel");
+                        HomeManager.this.plugin.runTask(player, () -> {
+                            HomeManager.this.sendActionBar(player, HomeManager.this.plugin.getLangManager().getMessageWithoutPrefix("team.teleport-cancelled"));
+                            HomeManager.this.plugin.getSoundManager().playSound(player, "teleport-cancel");
                         });
                         this.cancelTask();
                         return;
@@ -221,14 +219,14 @@ public class HomeManager {
                 }
                 --this.count;
                 if (this.count <= 0) {
-                    this.this$0.plugin.runTask(player, () -> this.this$0.performTeleport(player, targetLocation));
+                    HomeManager.this.plugin.runTask(player, () -> HomeManager.this.performTeleport(player, targetLocation));
                     this.cancelTask();
                 } else {
                     int currentCount = this.count;
-                    this.this$0.plugin.runTask(player, () -> {
-                        String countdownMessage = this.this$0.plugin.getLangManager().getMessageWithoutPrefix("team.teleport-countdown").replace("%count%", String.valueOf(currentCount));
-                        this.this$0.sendActionBar(player, countdownMessage);
-                        this.this$0.plugin.getSoundManager().playSound(player, "teleport-cooldown");
+                    HomeManager.this.plugin.runTask(player, () -> {
+                        String countdownMessage = HomeManager.this.plugin.getLangManager().getMessageWithoutPrefix("team.teleport-countdown").replace("%count%", String.valueOf(currentCount));
+                        HomeManager.this.sendActionBar(player, countdownMessage);
+                        HomeManager.this.plugin.getSoundManager().playSound(player, "teleport-cooldown");
                     });
                 }
             }

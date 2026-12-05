@@ -385,9 +385,7 @@ public class RTPManager {
             Location lastValidLocation;
             String lastWorldName;
             boolean isCancelled;
-            final /* synthetic */ RTPManager this$0;
             {
-                this.this$0 = this$0;
                 this.count = teleportDelay;
                 this.firstRun = true;
                 this.lastValidLocation = startLocation.clone();
@@ -401,7 +399,7 @@ public class RTPManager {
                 }
                 this.isCancelled = true;
                 if (taskHolder[0] != null) {
-                    this.this$0.plugin.cancelTask(taskHolder[0]);
+                    RTPManager.this.plugin.cancelTask(taskHolder[0]);
                     taskHolder[0] = null;
                 }
             }
@@ -414,9 +412,9 @@ public class RTPManager {
                 if (this.firstRun) {
                     this.firstRun = false;
                     int currentCount = this.count;
-                    this.this$0.plugin.runAtPlayer(player, () -> {
+                    RTPManager.this.plugin.runAtPlayer(player, () -> {
                         if (teleportDelay > 0) {
-                            this.this$0.sendCooldownMessage(player, currentCount);
+                            RTPManager.this.sendCooldownMessage(player, currentCount);
                         }
                     });
                     return;
@@ -436,10 +434,10 @@ public class RTPManager {
                     double deltaX = currentLocation.getX() - this.lastValidLocation.getX();
                     double distanceSquared = deltaX * deltaX + (deltaY = currentLocation.getY() - this.lastValidLocation.getY()) * deltaY + (deltaZ = currentLocation.getZ() - this.lastValidLocation.getZ()) * deltaZ;
                     if (distanceSquared > maxDistanceSquared) {
-                        this.this$0.plugin.runAtPlayer(player, () -> {
-                            this.this$0.playSound(player, "teleport_fail");
-                            this.this$0.sendActionBar(player, this.this$0.getActionBar("teleporting-cancel-message"));
-                            player.sendMessage(this.this$0.getMessage("teleporting-cancel-message"));
+                        RTPManager.this.plugin.runAtPlayer(player, () -> {
+                            RTPManager.this.playSound(player, "teleport_fail");
+                            RTPManager.this.sendActionBar(player, RTPManager.this.getActionBar("teleporting-cancel-message"));
+                            player.sendMessage(RTPManager.this.getMessage("teleporting-cancel-message"));
                         });
                         this.cancelTask();
                         return;
@@ -448,14 +446,14 @@ public class RTPManager {
                 }
                 --this.count;
                 if (this.count <= 0) {
-                    this.this$0.performTeleportToWorld(player, world);
+                    RTPManager.this.performTeleportToWorld(player, world);
                     this.cancelTask();
                     return;
                 }
                 int currentCount = this.count;
-                this.this$0.plugin.runAtPlayer(player, () -> {
-                    this.this$0.sendCooldownMessage(player, currentCount);
-                    this.this$0.playSound(player, "teleporting");
+                RTPManager.this.plugin.runAtPlayer(player, () -> {
+                    RTPManager.this.sendCooldownMessage(player, currentCount);
+                    RTPManager.this.playSound(player, "teleporting");
                 });
             }
         };

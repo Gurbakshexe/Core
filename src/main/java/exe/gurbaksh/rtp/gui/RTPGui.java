@@ -340,9 +340,7 @@ implements Listener {
             Location lastValidLocation;
             String lastWorldName;
             boolean isCancelled;
-            final /* synthetic */ RTPGui this$0;
             {
-                this.this$0 = this$0;
                 this.count = teleportDelay;
                 this.firstRun = true;
                 this.lastValidLocation = startLocation.clone();
@@ -356,11 +354,11 @@ implements Listener {
                 }
                 this.isCancelled = true;
                 if (taskHolder[0] != null) {
-                    this.this$0.plugin.cancelTask(taskHolder[0]);
+                    RTPGui.this.plugin.cancelTask(taskHolder[0]);
                     taskHolder[0] = null;
                 }
-                this.this$0.teleportingPlayers.remove(playerId);
-                this.this$0.startLocations.remove(playerId);
+                RTPGui.this.teleportingPlayers.remove(playerId);
+                RTPGui.this.startLocations.remove(playerId);
             }
 
             @Override
@@ -371,14 +369,14 @@ implements Listener {
                 if (this.firstRun) {
                     this.firstRun = false;
                     int currentCount = this.count;
-                    this.this$0.plugin.runAtPlayer(player, () -> {
+                    RTPGui.this.plugin.runAtPlayer(player, () -> {
                         if (teleportDelay > 0) {
-                            this.this$0.rtpManager.sendCooldownMessage(player, currentCount);
+                            RTPGui.this.rtpManager.sendCooldownMessage(player, currentCount);
                         }
                     });
                     return;
                 }
-                if (!this.this$0.teleportingPlayers.contains(playerId) || !player.isOnline()) {
+                if (!RTPGui.this.teleportingPlayers.contains(playerId) || !player.isOnline()) {
                     this.cancelTask();
                     return;
                 }
@@ -393,10 +391,10 @@ implements Listener {
                     double deltaX = currentLocation.getX() - this.lastValidLocation.getX();
                     double distanceSquared = deltaX * deltaX + (deltaY = currentLocation.getY() - this.lastValidLocation.getY()) * deltaY + (deltaZ = currentLocation.getZ() - this.lastValidLocation.getZ()) * deltaZ;
                     if (distanceSquared > maxDistanceSquared) {
-                        this.this$0.plugin.runAtPlayer(player, () -> {
-                            this.this$0.rtpManager.playSound(player, "teleport_fail");
-                            this.this$0.sendActionBar(player, this.this$0.rtpManager.getActionBar("teleporting-cancel-message"));
-                            player.sendMessage(this.this$0.rtpManager.getMessage("teleporting-cancel-message"));
+                        RTPGui.this.plugin.runAtPlayer(player, () -> {
+                            RTPGui.this.rtpManager.playSound(player, "teleport_fail");
+                            RTPGui.this.sendActionBar(player, RTPGui.this.rtpManager.getActionBar("teleporting-cancel-message"));
+                            player.sendMessage(RTPGui.this.rtpManager.getMessage("teleporting-cancel-message"));
                         });
                         this.cancelTask();
                         return;
@@ -405,14 +403,14 @@ implements Listener {
                 }
                 --this.count;
                 if (this.count <= 0) {
-                    this.this$0.performTeleport(player, world, playerId);
+                    RTPGui.this.performTeleport(player, world, playerId);
                     this.cancelTask();
                     return;
                 }
                 int currentCount = this.count;
-                this.this$0.plugin.runAtPlayer(player, () -> {
-                    this.this$0.rtpManager.sendCooldownMessage(player, currentCount);
-                    this.this$0.rtpManager.playSound(player, "teleporting");
+                RTPGui.this.plugin.runAtPlayer(player, () -> {
+                    RTPGui.this.rtpManager.sendCooldownMessage(player, currentCount);
+                    RTPGui.this.rtpManager.playSound(player, "teleporting");
                 });
             }
         };

@@ -115,9 +115,7 @@ public class TeamGUIManager {
         final AtomicBoolean isRunning = new AtomicBoolean(true);
         final Runnable loadRunnable = new Runnable(){
             private int currentIndex = 0;
-            final /* synthetic */ TeamGUIManager this$0;
             {
-                this.this$0 = this$0;
             }
 
             @Override
@@ -126,17 +124,17 @@ public class TeamGUIManager {
                     return;
                 }
                 if (this.currentIndex >= missingHeads.size()) {
-                    this.this$0.plugin.runTask(player, () -> this.this$0.teamGUI.openTeamGUI(player, page));
+                    TeamGUIManager.this.plugin.runTask(player, () -> TeamGUIManager.this.teamGUI.openTeamGUI(player, page));
                     isRunning.set(false);
-                    this.this$0.loadingTasks.remove(playerUUID);
+                    TeamGUIManager.this.loadingTasks.remove(playerUUID);
                     return;
                 }
                 String memberName = (String)missingHeads.get(this.currentIndex);
-                this.this$0.plugin.runTaskAsynchronously(() -> {
-                    ItemStack head = this.this$0.createPlayerHead(memberName, team.getName());
-                    this.this$0.plugin.runTask(() -> {
-                        if (isRunning.get() && !this.this$0.cachedPlayerHeads.containsKey(memberName)) {
-                            this.this$0.cachedPlayerHeads.put(memberName, head);
+                TeamGUIManager.this.plugin.runTaskAsynchronously(() -> {
+                    ItemStack head = TeamGUIManager.this.createPlayerHead(memberName, team.getName());
+                    TeamGUIManager.this.plugin.runTask(() -> {
+                        if (isRunning.get() && !TeamGUIManager.this.cachedPlayerHeads.containsKey(memberName)) {
+                            TeamGUIManager.this.cachedPlayerHeads.put(memberName, head);
                         }
                     });
                 });

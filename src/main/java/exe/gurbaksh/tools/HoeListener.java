@@ -113,9 +113,7 @@ implements Listener {
             this.showHarvestAreaEffect(player, center);
         }
         this.plugin.runAtLocationLater(center, new Runnable(){
-            final /* synthetic */ HoeListener this$0;
             {
-                this.this$0 = this$0;
             }
 
             @Override
@@ -124,12 +122,12 @@ implements Listener {
                 for (int x = -1; x <= 1; ++x) {
                     for (int z = -1; z <= 1; ++z) {
                         Block targetBlock = world.getBlockAt(center.getBlockX() + x, center.getBlockY(), center.getBlockZ() + z);
-                        if (this.this$0.worldGuardService != null && !this.this$0.worldGuardService.canBuild(player, targetBlock.getLocation()) || this.this$0.plugin.getPlotService().isPlotSquaredEnabled() && !this.this$0.plugin.getPlotService().canBuild(player, targetBlock.getLocation()) || !this.this$0.harvestBlock(player, targetBlock)) continue;
+                        if (HoeListener.this.worldGuardService != null && !HoeListener.this.worldGuardService.canBuild(player, targetBlock.getLocation()) || HoeListener.this.plugin.getPlotService().isPlotSquaredEnabled() && !HoeListener.this.plugin.getPlotService().canBuild(player, targetBlock.getLocation()) || !HoeListener.this.harvestBlock(player, targetBlock)) continue;
                         ++harvestedBlocks;
                     }
                 }
-                if (harvestedBlocks > 0 && (this.this$0.isSoundEnabled() || this.this$0.isParticleEnabled())) {
-                    this.this$0.playHarvestEffects(player, center);
+                if (harvestedBlocks > 0 && (HoeListener.this.isSoundEnabled() || HoeListener.this.isParticleEnabled())) {
+                    HoeListener.this.playHarvestEffects(player, center);
                 }
             }
         }, 5L);
@@ -266,9 +264,7 @@ implements Listener {
             this.showFarmlandAreaEffect(player, center);
         }
         this.plugin.runAtLocationLater(center, new Runnable(){
-            final /* synthetic */ HoeListener this$0;
             {
-                this.this$0 = this$0;
             }
 
             @Override
@@ -277,13 +273,13 @@ implements Listener {
                 for (int x = -1; x <= 1; ++x) {
                     for (int z = -1; z <= 1; ++z) {
                         Block targetBlock = world.getBlockAt(center.getBlockX() + x, center.getBlockY(), center.getBlockZ() + z);
-                        if (this.this$0.worldGuardService != null && !this.this$0.worldGuardService.canBuild(player, targetBlock.getLocation()) || this.this$0.plugin.getPlotService().isPlotSquaredEnabled() && !this.this$0.plugin.getPlotService().canBuild(player, targetBlock.getLocation()) || !this.this$0.canConvertToFarmland(targetBlock)) continue;
-                        this.this$0.convertToFarmland(targetBlock);
+                        if (HoeListener.this.worldGuardService != null && !HoeListener.this.worldGuardService.canBuild(player, targetBlock.getLocation()) || HoeListener.this.plugin.getPlotService().isPlotSquaredEnabled() && !HoeListener.this.plugin.getPlotService().canBuild(player, targetBlock.getLocation()) || !HoeListener.this.canConvertToFarmland(targetBlock)) continue;
+                        HoeListener.this.convertToFarmland(targetBlock);
                         ++blocksPlaced;
                     }
                 }
-                if (blocksPlaced > 0 && (this.this$0.isSoundEnabled() || this.this$0.isParticleEnabled())) {
-                    this.this$0.playFarmlandEffects(player, center);
+                if (blocksPlaced > 0 && (HoeListener.this.isSoundEnabled() || HoeListener.this.isParticleEnabled())) {
+                    HoeListener.this.playFarmlandEffects(player, center);
                 }
             }
         }, 5L);

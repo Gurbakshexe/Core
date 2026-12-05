@@ -469,31 +469,29 @@ implements Listener {
                 }
                 ScheduledTask teleportTask = playerToTeleport.getScheduler().runAtFixedRate((Plugin)this, (Consumer)new Consumer<ScheduledTask>(){
                     int countdown;
-                    final /* synthetic */ TPA this$0;
                     {
-                        this.this$0 = this$0;
                         this.countdown = teleportDelay;
                     }
 
                     @Override
                     public void accept(ScheduledTask task) {
                         if (!playerToTeleport.isOnline()) {
-                            this.this$0.cancelTeleport(playerToTeleport);
+                            TPA.this.cancelTeleport(playerToTeleport);
                             task.cancel();
-                        } else if (this.this$0.configManager.isCancelOnMove() && this.this$0.hasPlayerMoved(playerToTeleport)) {
-                            this.this$0.cancelTeleport(playerToTeleport);
+                        } else if (TPA.this.configManager.isCancelOnMove() && TPA.this.hasPlayerMoved(playerToTeleport)) {
+                            TPA.this.cancelTeleport(playerToTeleport);
                             task.cancel();
                         } else if (this.countdown <= 0) {
-                            this.this$0.executeTeleport(request, sender, target);
-                            this.this$0.teleportLocations.remove(playerToTeleport.getUniqueId());
-                            this.this$0.teleportTasks.remove(playerToTeleport.getUniqueId());
+                            TPA.this.executeTeleport(request, sender, target);
+                            TPA.this.teleportLocations.remove(playerToTeleport.getUniqueId());
+                            TPA.this.teleportTasks.remove(playerToTeleport.getUniqueId());
                             task.cancel();
                         } else {
                             if (this.countdown <= 5) {
-                                String countdownActionBar = this.this$0.languageManager.getActionBar("teleport-started").replace("%count%", String.valueOf(this.countdown));
-                                this.this$0.sendActionBarIfPossible((CommandSender)playerToTeleport, countdownActionBar);
-                                playerToTeleport.sendMessage(this.this$0.languageManager.getMessage("teleport-started").replace("%count%", String.valueOf(this.countdown)));
-                                this.this$0.soundManager.playTeleportingSound(playerToTeleport);
+                                String countdownActionBar = TPA.this.languageManager.getActionBar("teleport-started").replace("%count%", String.valueOf(this.countdown));
+                                TPA.this.sendActionBarIfPossible((CommandSender)playerToTeleport, countdownActionBar);
+                                playerToTeleport.sendMessage(TPA.this.languageManager.getMessage("teleport-started").replace("%count%", String.valueOf(this.countdown)));
+                                TPA.this.soundManager.playTeleportingSound(playerToTeleport);
                             }
                             --this.countdown;
                         }
