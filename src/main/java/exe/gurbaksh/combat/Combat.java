@@ -1,5 +1,6 @@
 package exe.gurbaksh.combat;
 
+import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.Sched;
 
