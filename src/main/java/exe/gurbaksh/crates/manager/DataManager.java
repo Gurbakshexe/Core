@@ -147,38 +147,18 @@ public class DataManager {
     }
 
     public synchronized boolean useVirtualKey(UUID playerUUID, String crateName) {
-        boolean bl;
-        block8: {
-            String sql = "UPDATE virtual_keys SET amount = amount - 1 WHERE player_uuid = ? AND crate_name = ? AND amount > 0";
-            PreparedStatement pstmt = this.connection.prepareStatement(sql);
-            try {
-                pstmt.setString(1, playerUUID.toString());
-                pstmt.setString(2, crateName.toLowerCase());
-                int affected = pstmt.executeUpdate();
-                boolean bl2 = bl = affected > 0;
-                if (pstmt == null) break block8;
-            }
-            catch (Throwable throwable) {
-                try {
-                    if (pstmt != null) {
-                        try {
-                            pstmt.close();
-                        }
-                        catch (Throwable throwable2) {
-                            throwable.addSuppressed(throwable2);
-                        }
-                    }
-                    throw throwable;
-                }
-                catch (SQLException e) {
-                    this.invalidateVirtualKeyCache(playerUUID, crateName);
-                    return false;
-                }
-            }
-            pstmt.close();
+        boolean used = false;
+        String sql = "UPDATE virtual_keys SET amount = amount - 1 WHERE player_uuid = ? AND crate_name = ? AND amount > 0";
+        try (PreparedStatement pstmt = this.connection.prepareStatement(sql);){
+            pstmt.setString(1, playerUUID.toString());
+            pstmt.setString(2, crateName.toLowerCase());
+            used = pstmt.executeUpdate() > 0;
+        }
+        catch (SQLException e) {
+            CoreLog.warn("DataManager", e);
         }
         this.invalidateVirtualKeyCache(playerUUID, crateName);
-        return bl;
+        return used;
     }
 
     /*
