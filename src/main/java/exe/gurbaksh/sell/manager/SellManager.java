@@ -600,10 +600,11 @@ implements Listener {
             gui = this.openGUIs.get(player.getUniqueId());
             if (event.getView().getTopInventory().equals((Object)((MainGUI)gui).getInventory())) {
                 this.openGUIs.remove(player.getUniqueId());
+                MainGUI mainGui = (MainGUI)gui;
                 if (this.isFolia) {
-                    player.getScheduler().run((Plugin)this.plugin, arg_0 -> this.lambda$onInventoryClose$5(player, (MainGUI)gui, arg_0), null);
+                    player.getScheduler().run((Plugin)this.plugin, sellTask -> this.sellItems(player, mainGui), null);
                 } else {
-                    this.sellItems(player, (MainGUI)gui);
+                    this.sellItems(player, mainGui);
                 }
             }
         }
