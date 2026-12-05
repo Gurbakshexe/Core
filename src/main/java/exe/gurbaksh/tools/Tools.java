@@ -670,7 +670,7 @@ implements TabCompleter {
             return;
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration((File)toolFile);
-        ArrayList<String> loreList = config.getStringList("lore");
+        List<String> loreList = config.getStringList("lore");
         int maxUses = 100;
         maxUses = config.contains("durability.uses") ? config.getInt("durability.uses", 100) : config.getInt("uses", 100);
         if (loreList.isEmpty()) {

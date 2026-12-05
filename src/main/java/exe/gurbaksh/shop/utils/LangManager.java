@@ -59,13 +59,13 @@ public class LangManager {
     private void loadModuleMessage(String key) {
         String basePath = key + ".module.";
         boolean chatEnabled = this.langConfig.getBoolean(basePath + "chat.enabled", true);
-        ArrayList<String> chatMessages = this.langConfig.getStringList(basePath + "chat.message");
+        List<String> chatMessages = this.langConfig.getStringList(basePath + "chat.message");
         if (chatMessages.isEmpty()) {
             chatMessages = new ArrayList<String>();
             chatMessages.add("&fYou bought &a{item} &ffor &#00FF00{price}&f!");
         }
         boolean actionBarEnabled = this.langConfig.getBoolean(basePath + "actionbar.enabled", true);
-        ArrayList<String> actionBarMessages = this.langConfig.getStringList(basePath + "actionbar.message");
+        List<String> actionBarMessages = this.langConfig.getStringList(basePath + "actionbar.message");
         if (actionBarMessages.isEmpty()) {
             actionBarMessages = new ArrayList<String>();
             actionBarMessages.add("&fYou bought &a{item} &ffor &#00FF00{price}&f!");

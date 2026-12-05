@@ -432,7 +432,7 @@ public class ShardsManager {
                 return false;
             }
             List<String> existingLore = existingMeta.hasLore() ? existingMeta.getLore() : new ArrayList<String>();
-            ArrayList<String> newLore = this.lore != null ? this.lore : new ArrayList<String>();
+            List<String> newLore = this.lore != null ? this.lore : new ArrayList<String>();
             ArrayList<String> cleanNewLore = new ArrayList<String>();
             for (String line : newLore) {
                 if (line.contains("%price%")) continue;

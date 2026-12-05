@@ -31,9 +31,9 @@ public final class ShardShopInPlace {
             Map map = (Map)field2.get(object);
             Class<?> clazz = Class.forName("org.bukkit.inventory.ItemStack");
             Method method = object6.getClass().getMethod("setItem", Integer.TYPE, clazz);
-            for (Object object42 : map.values()) {
-                int n3 = (Integer)object42.getClass().getMethod("getSlot", new Class[0]).invoke(object42, new Object[0]);
-                if (n3 < 0 || n3 >= n2 || (object3 = object42.getClass().getMethod("getDisplayItem", new Class[0]).invoke(object42, new Object[0])) == null) continue;
+            for (Object shardItem : map.values()) {
+                int n3 = (Integer)shardItem.getClass().getMethod("getSlot", new Class[0]).invoke(shardItem, new Object[0]);
+                if (n3 < 0 || n3 >= n2 || (object3 = shardItem.getClass().getMethod("getDisplayItem", new Class[0]).invoke(shardItem, new Object[0])) == null) continue;
                 method.invoke(object6, n3, object3);
             }
             Field field3 = object.getClass().getDeclaredField("plugin");

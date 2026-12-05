@@ -134,15 +134,15 @@ public class BountyManager {
     }
 
     public List<Map.Entry<UUID, Double>> getTopBounties(int limit) {
-        return this.bountyCache.entrySet().stream().sorted(Map.Entry.comparingByValue().reversed()).limit(limit).toList();
+        return this.bountyCache.entrySet().stream().sorted(Map.Entry.<UUID, Double>comparingByValue().reversed()).limit(limit).toList();
     }
 
     public List<Map.Entry<UUID, Double>> getAllBountiesSorted(String sortBy) {
         return this.bountyCache.entrySet().stream().sorted(switch (sortBy) {
-            case "oldest" -> Comparator.comparing(e -> this.bountyTimestampCache.getOrDefault(e.getKey(), 0L));
-            case "highest_price" -> Map.Entry.comparingByValue().reversed();
-            case "lowest_price" -> Map.Entry.comparingByValue();
-            default -> Comparator.comparingDouble(e -> this.bountyTimestampCache.getOrDefault(e.getKey(), 0L).longValue()).reversed();
+            case "oldest" -> Comparator.<Map.Entry<UUID, Double>, Long>comparing(e -> this.bountyTimestampCache.getOrDefault(e.getKey(), 0L));
+            case "highest_price" -> Map.Entry.<UUID, Double>comparingByValue().reversed();
+            case "lowest_price" -> Map.Entry.<UUID, Double>comparingByValue();
+            default -> Comparator.<Map.Entry<UUID, Double>>comparingLong(e -> this.bountyTimestampCache.getOrDefault(e.getKey(), 0L)).reversed();
         }).toList();
     }
 

@@ -346,7 +346,7 @@ implements InventoryHolder {
                 break;
             }
             case 3: {
-                this.sortedEntries.sort(Comparator.comparing(a -> a.getDisplayName().toLowerCase()).reversed());
+                this.sortedEntries.sort(Comparator.comparing((SellHistoryEntry a) -> a.getDisplayName().toLowerCase()).reversed());
             }
         }
     }

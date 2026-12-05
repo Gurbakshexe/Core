@@ -252,7 +252,7 @@ implements Listener {
         StatsGUIHolder holder = new StatsGUIHolder(targetName, player.getUniqueId());
         Inventory gui = Bukkit.createInventory((InventoryHolder)holder, (int)(rows * 9), (String)coloredTitle);
         this.openInventories.put(player.getUniqueId(), targetName);
-        Player offlineTarget = null;
+        OfflinePlayer offlineTarget = null;
         Player onlineTarget = Bukkit.getPlayer((String)targetName);
         if (onlineTarget != null) {
             offlineTarget = onlineTarget;

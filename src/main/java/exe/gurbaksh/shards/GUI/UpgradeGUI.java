@@ -435,6 +435,7 @@ implements Listener {
         int maxLevel = this.shardManager.getMaxLevel();
         int upgradeCostInt = (int)Math.round(upgradeCost);
         boolean canAfford = false;
+        double currentBalance;
         if (currency.equalsIgnoreCase("VAULT")) {
             if (this.economy == null) {
                 this.sendMessageOnce(player, "economy-not-available");

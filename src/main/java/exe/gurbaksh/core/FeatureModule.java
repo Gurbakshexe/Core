@@ -219,6 +219,13 @@ TabCompleter {
         return CoreBridge.CORE.getLifecycleManager();
     }
 
+    public boolean isNaggable() {
+        return false;
+    }
+
+    public void setNaggable(boolean canNag) {
+    }
+
     public org.bukkit.generator.ChunkGenerator getDefaultWorldGenerator(String worldName, String id) {
         return null;
     }

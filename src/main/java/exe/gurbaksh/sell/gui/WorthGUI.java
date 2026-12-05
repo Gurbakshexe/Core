@@ -183,7 +183,7 @@ implements InventoryHolder {
                         String cat = this.findMaterialCategory(m);
                         items.add(new WorthItem(m, is, dn, price2, cat));
                     }
-                    catch (Throwable price2) { CoreLog.warn("WorthGUI", price2); }
+                    catch (Throwable priceError) { CoreLog.warn("WorthGUI", priceError); }
                 }
                 try {
                     Map<String, Double> ench = this.priceManager.getEnchantedBookPrices();
@@ -332,7 +332,7 @@ implements InventoryHolder {
                 break;
             }
             case 3: {
-                list.sort(Comparator.comparing(a -> a.getDisplayName().toLowerCase()).reversed());
+                list.sort(Comparator.comparing((WorthItem a) -> a.getDisplayName().toLowerCase()).reversed());
             }
         }
     }
@@ -800,7 +800,7 @@ implements InventoryHolder {
                     cfg.set("worth.navigation.filter.displayname", (Object)"&#04fc84\ua730\u026a\u029f\u1d1b\u1d07\u0280");
                     cfg.set("worth.navigation.filter.lore-inactive", Arrays.asList("&f\u23fa \u1d00\u029f\u029f", "&f\u23fa \u0299\u029f\u1d0f\u1d04\u1d0b\ua731", "&f\u23fa \u0299\u1d0f\u1d0f\u1d0b\ua731", "&f\u23fa \u1d04\u0280\u1d0f\u1d18\ua731", "&f\u23fa \ua730\u026a\ua731\u029c", "&f\u23fa \u1d0d\u1d0f\u0299\ua731", "&f\u23fa \u0274\u1d00\u1d1b\u1d1c\u0280\u1d00\u029f", "&f\u23fa \u1d0f\u0280\u1d07\ua731", "&f\u23fa \u1d18\u1d0f\u1d1b\u026a\u1d0f\u0274\ua731", "&f\u23fa \u1d1b\u1d0f\u1d0f\u029f\ua731"));
                     cfg.set("worth.navigation.filter.lore-active", Arrays.asList("&#04fc84\u23fa \u1d00\u029f\u029f", "&#04fc84\u23fa \u0299\u029f\u1d0f\u1d04\u1d0b\ua731", "&#04fc84\u23fa \u0299\u1d0f\u1d0f\u1d0b\ua731", "&#04fc84\u23fa \u1d04\u0280\u1d0f\u1d18\ua731", "&#04fc84\u23fa \ua730\u026a\ua731\u029c", "&#04fc84\u23fa \u1d0d\u1d0f\u0299\ua731", "&#04fc84\u23fa \u0274\u1d00\u1d1b\u1d1c\u0280\u1d00\u029f", "&#04fc84\u23fa \u1d0f\u0280\u1d07\ua731", "&#04fc84\u23fa \u1d18\u1d0f\u1d1b\u026a\u1d0f\u0274\ua731", "&#04fc84\u23fa \u1d1b\u1d0f\u1d0f\u029f\ua731"));
-                    cfg.set("worth.navigation.close-button.slot", (Object)-1);
+                    cfg.set("worth.navigation.close-button.slot", (Object)Integer.valueOf(-1));
                     cfg.set("worth.item.displayname", (Object)"&f%item-name%");
                     cfg.set("worth.item.lore", Arrays.asList("&fPrice: &#0bf52b%price%"));
                     cfg.save(configFile);

@@ -572,7 +572,7 @@ implements Listener {
             if (meta == null) {
                 return;
             }
-            ArrayList<String> lore = meta.getLore();
+            List<String> lore = meta.getLore();
             if (lore == null) {
                 lore = new ArrayList<String>(1);
             }
@@ -626,7 +626,7 @@ implements Listener {
                     totalValue += price * (double)item.getAmount();
                     itemCount += item.getAmount();
                 }
-                ArrayList<String> lore = meta.getLore();
+                List<String> lore = meta.getLore();
                 if (lore == null) {
                     lore = new ArrayList<String>();
                 } else {

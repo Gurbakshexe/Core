@@ -198,7 +198,7 @@ public class LevelManager {
             if (!entry.getValue().hasPrice(material)) continue;
             return entry.getKey().toLowerCase();
         }
-        for (Map.Entry<String, Object> entry : this.categoryMaterials.entrySet()) {
+        for (Map.Entry<String, Set<String>> entry : this.categoryMaterials.entrySet()) {
             if (!((Set)entry.getValue()).contains(material.name())) continue;
             return entry.getKey();
         }

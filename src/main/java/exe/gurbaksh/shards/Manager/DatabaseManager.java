@@ -275,7 +275,7 @@ public class DatabaseManager {
             if (pc.name == null) continue;
             topPlayers.put(pc.name, pc.gems);
         }
-        return topPlayers.entrySet().stream().sorted(Map.Entry.comparingByValue().reversed()).limit(limit).collect(Collectors.toList());
+        return topPlayers.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(limit).collect(Collectors.toList());
     }
 
     public List<Map.Entry<String, Integer>> getTopPlayersByLevel(int limit) {
@@ -284,7 +284,7 @@ public class DatabaseManager {
             if (pc.name == null) continue;
             topPlayers.put(pc.name, pc.level);
         }
-        return topPlayers.entrySet().stream().sorted(Map.Entry.comparingByValue().reversed()).limit(limit).collect(Collectors.toList());
+        return topPlayers.entrySet().stream().sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(limit).collect(Collectors.toList());
     }
 
     private void initializeBackupDatabaseSchema() {

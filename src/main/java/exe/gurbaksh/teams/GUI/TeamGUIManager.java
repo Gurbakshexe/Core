@@ -146,7 +146,7 @@ public class TeamGUIManager {
         if (this.plugin.isFolia()) {
             this.plugin.runTaskTimer(() -> loadRunnable.run(), 1L, 5L);
         } else {
-            BukkitRunnable bukkitTask = new BukkitRunnable(this){
+            BukkitRunnable bukkitTask = new BukkitRunnable(){
 
                 public void run() {
                     loadRunnable.run();

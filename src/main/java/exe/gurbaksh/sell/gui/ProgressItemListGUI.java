@@ -83,7 +83,7 @@ implements InventoryHolder {
                     break;
                 }
                 if (targetModel != null) {
-                    for (Map.Entry<String, Object> entry : targetModel.getAllPrices().entrySet()) {
+                    for (Map.Entry<Material, Double> entry : targetModel.getAllPrices().entrySet()) {
                         Material material = (Material)entry.getKey();
                         Double price2 = (Double)entry.getValue();
                         if (price2 == null || !(price2 > 0.0) || !material.isItem() || material.name().startsWith("POTTED_")) continue;

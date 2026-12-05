@@ -39,15 +39,15 @@ public final class SpawnerItemPresentation {
             genericDeclaration = Class.forName("net.kyori.adventure.text.Component");
             Class<?> clazz = Class.forName("net.kyori.adventure.text.format.TextDecoration");
             Object object5 = ((Class)genericDeclaration).getMethod("text", String.class).invoke(null, object3);
-            Object obj = Enum.valueOf(clazz, "ITALIC");
+            Object obj = Enum.valueOf((Class)clazz, "ITALIC");
             object5 = object5.getClass().getMethod("decoration", clazz, Boolean.TYPE).invoke(object5, obj, false);
             try {
-                object.getClass().getMethod("itemName", new Class[]{genericDeclaration}).invoke(object, object5);
+                object.getClass().getMethod("itemName", new Class[]{(Class)genericDeclaration}).invoke(object, object5);
                 bl = true;
             }
             catch (NoSuchMethodException noSuchMethodException) {
                 try {
-                    object.getClass().getMethod("displayName", new Class[]{genericDeclaration}).invoke(object, object5);
+                    object.getClass().getMethod("displayName", new Class[]{(Class)genericDeclaration}).invoke(object, object5);
                     bl = true;
                 }
                 catch (NoSuchMethodException noSuchMethodException2) { CoreLog.debug("SpawnerItemPresentation", noSuchMethodException2); }

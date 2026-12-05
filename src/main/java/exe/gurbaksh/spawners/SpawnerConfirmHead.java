@@ -17,7 +17,7 @@ public final class SpawnerConfirmHead {
         try {
             Object object42;
             Class<?> clazz = Class.forName("org.bukkit.Material");
-            Object obj = Enum.valueOf(clazz, "PLAYER_HEAD");
+            Object obj = Enum.valueOf((Class)clazz, "PLAYER_HEAD");
             Class<?> clazz2 = Class.forName("org.bukkit.inventory.ItemStack");
             Object obj2 = clazz2.getConstructor(clazz, Integer.TYPE).newInstance(obj, Math.max(1, Math.min(64, n)));
             Object object5 = clazz2.getMethod("getItemMeta", new Class[0]).invoke(obj2, new Object[0]);
@@ -30,9 +30,9 @@ public final class SpawnerConfirmHead {
             catch (Throwable throwable) { CoreLog.warn("SpawnerConfirmHead", throwable); }
             ArrayList<String> arrayList = new ArrayList<String>();
             if (list != null) {
-                for (Object object42 : list) {
-                    if (object42 == null) continue;
-                    arrayList.add(SpawnerConfirmHead.color(String.valueOf(object42)));
+                for (Object loreEntry : list) {
+                    if (loreEntry == null) continue;
+                    arrayList.add(SpawnerConfirmHead.color(String.valueOf(loreEntry)));
                 }
             }
             try {

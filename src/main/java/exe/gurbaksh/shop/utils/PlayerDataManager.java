@@ -42,7 +42,7 @@ public class PlayerDataManager {
             int currentTotalItems = config.getInt("totalItems", 0);
             config.set("totalbuy", (Object)(currentTotalBuy + price));
             config.set("totalItems", (Object)(currentTotalItems + amount));
-            HashMap logs = config.getConfigurationSection("logs") != null ? config.getConfigurationSection("logs").getValues(false) : new HashMap();
+            Map<String, Object> logs = config.getConfigurationSection("logs") != null ? config.getConfigurationSection("logs").getValues(false) : new HashMap<String, Object>();
             String timestampKey = String.valueOf(System.currentTimeMillis());
             HashMap<String, Object> logEntry = new HashMap<String, Object>();
             logEntry.put("timestamp", this.dateFormat.format(new Date()));

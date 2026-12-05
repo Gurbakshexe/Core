@@ -2267,7 +2267,7 @@ implements Listener {
             return false;
         }
         List existingLore = existingMeta.hasLore() ? existingMeta.getLore() : new ArrayList();
-        ArrayList newLore = newItem.getLore() != null ? newItem.getLore() : new ArrayList();
+        List<String> newLore = newItem.getLore() != null ? newItem.getLore() : new ArrayList<String>();
         return existingLore.equals(newLore);
     }
 

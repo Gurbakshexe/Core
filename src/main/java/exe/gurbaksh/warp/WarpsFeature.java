@@ -203,12 +203,12 @@ implements Listener {
                 this.completeTeleport(player, location, string2);
                 return;
             }
-            String string2 = this.msg("teleport_countdown").replace("%seconds%", String.valueOf(nArray[0]));
+            String countdownMessage = this.msg("teleport_countdown").replace("%seconds%", String.valueOf(nArray[0]));
             if (this.getConfig().getBoolean("messages-chat", false)) {
-                player.sendMessage(string2);
+                player.sendMessage(countdownMessage);
             }
             if (this.getConfig().getBoolean("messages-action-bar", true)) {
-                player.sendActionBar(string2);
+                player.sendActionBar(countdownMessage);
             }
             nArray[0] = nArray[0] - 1;
         }, 0L, 20L);

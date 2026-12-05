@@ -543,7 +543,7 @@ implements Listener {
             }
             sb.append(entry.getKey()).append(":").append(entry.getValue());
         }
-        for (Map.Entry<String, Object> entry : shulkerContents.entrySet()) {
+        for (Map.Entry<String, Map<String, Integer>> entry : shulkerContents.entrySet()) {
             for (Map.Entry contentEntry : (Iterable<Map.Entry>)(Iterable<?>)((Map)entry.getValue()).entrySet()) {
                 if (sb.length() > 0) {
                     sb.append(", ");

@@ -732,7 +732,7 @@ Listener {
                             if (!command.getName().equalsIgnoreCase("sell") || args.length != 2 || !args[0].equalsIgnoreCase("reset")) break block20;
                             String input = args[1].toLowerCase();
                             if (!sender.hasPermission("sell.reset")) break block19;
-                            for (Object player : Bukkit.getOnlinePlayers()) {
+                            for (Player player : Bukkit.getOnlinePlayers()) {
                                 if (!player.getName().toLowerCase().startsWith(input)) continue;
                                 completions.add(player.getName());
                             }

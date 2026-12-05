@@ -622,7 +622,7 @@ implements Listener {
             if (item != null && gui.isInfoSlot(slot) || item == null || item.getType() == Material.AIR || this.isGUIBackgroundItem(item)) continue;
             if (this.shulkerSupportEnabled && this.isShulkerBox(item)) {
                 boolean hasUnsoldItems;
-                Object shulkerInventory;
+                Inventory shulkerInventory;
                 double contentValue = 0.0;
                 int contentItemCount = 0;
                 double boxValue = 0.0;
@@ -673,9 +673,9 @@ implements Listener {
                     if (hasContentToSell) {
                         totalMoney += contentValue;
                         totalItems += contentItemCount;
-                        shulkerInventory = boxCategoryEarnings.entrySet().iterator();
-                        while (shulkerInventory.hasNext()) {
-                            Map.Entry entry = (Map.Entry)shulkerInventory.next();
+                        java.util.Iterator<Map.Entry<String, Double>> boxEarningsIterator = boxCategoryEarnings.entrySet().iterator();
+                        while (boxEarningsIterator.hasNext()) {
+                            Map.Entry<String, Double> entry = boxEarningsIterator.next();
                             categoryEarnings.merge((String)entry.getKey(), (Double)entry.getValue(), Double::sum);
                         }
                         if (!boxContents.isEmpty()) {
@@ -800,7 +800,7 @@ implements Listener {
             }
             sb.append(entry.getKey()).append(":").append(entry.getValue());
         }
-        for (Map.Entry<String, Object> entry : shulkerContents.entrySet()) {
+        for (Map.Entry<String, Map<String, Integer>> entry : shulkerContents.entrySet()) {
             for (Map.Entry contentEntry : (Iterable<Map.Entry>)(Iterable<?>)((Map)entry.getValue()).entrySet()) {
                 if (sb.length() > 0) {
                     sb.append(", ");

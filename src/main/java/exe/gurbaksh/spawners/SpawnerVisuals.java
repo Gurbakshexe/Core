@@ -14,7 +14,7 @@ public final class SpawnerVisuals {
 
     private static Object entityType(String string) throws Exception {
         Class<?> clazz = Class.forName("org.bukkit.entity.EntityType");
-        return Enum.valueOf(clazz, SpawnerVisuals.normalize(string));
+        return Enum.valueOf((Class)clazz, SpawnerVisuals.normalize(string));
     }
 
     public static void decorateItem(Object object, String string) {

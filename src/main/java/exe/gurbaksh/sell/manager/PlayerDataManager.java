@@ -173,7 +173,7 @@ public class PlayerDataManager {
     }
 
     private void limitLogSize(UUID uuid) {
-        Map logs;
+        Map<String, Object> logs;
         FileConfiguration config;
         if (!this.useMySQL && (config = this.playerConfigs.get(uuid)).contains("logs") && (logs = config.getConfigurationSection("logs").getValues(false)).size() > 1000) {
             logs.entrySet().stream().sorted((e1, e2) -> Long.compare(Long.parseLong((String)e1.getKey()), Long.parseLong((String)e2.getKey()))).limit(logs.size() - 1000).forEach(entry -> config.set("logs." + (String)entry.getKey(), null));
@@ -344,7 +344,7 @@ public class PlayerDataManager {
                 this.savePlayerConfig(uuid);
             }
         } else {
-            YamlConfiguration config;
+            FileConfiguration config;
             File playerFile = new File(this.playerDataFolder, playerName + ".yml");
             if (playerFile.exists()) {
                 config = YamlConfiguration.loadConfiguration((File)playerFile);

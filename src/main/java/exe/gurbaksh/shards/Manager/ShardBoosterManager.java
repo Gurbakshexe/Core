@@ -128,9 +128,9 @@ implements Listener {
             material = Material.GLASS_BOTTLE;
         }
         String name = this.boosterConfig.getString("shards-booster.name", "&#A20AD6\ua731\u029c\u1d00\u0280\u1d05 \u0299\u1d0f\u1d0f\ua731\u1d1b\u1d07\u0280");
-        List lore = this.boosterConfig.getStringList("shards-booster.lore");
+        List<String> lore = this.boosterConfig.getStringList("shards-booster.lore");
         name = name.replace("%amount%", String.valueOf(amount)).replace("%time%", String.valueOf(durationHours));
-        List formattedLore = lore.stream().map(line -> line.replace("%amount%", String.valueOf(amount)).replace("%time%", String.valueOf(durationHours))).map(ColorUtils::color).collect(Collectors.toList());
+        List<String> formattedLore = lore.stream().map(line -> line.replace("%amount%", String.valueOf(amount)).replace("%time%", String.valueOf(durationHours))).map(ColorUtils::color).collect(Collectors.toList());
         ItemStack item = new ItemStack(material, 1);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
