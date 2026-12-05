@@ -1,0 +1,61 @@
+#permissions
+#sell.reload - Permission to reload the plugin
+#sell.use - Permission to use the /sell command
+#sell.sellaxe - Permission to use the /sellaxe command
+#sell.setworth - Permission to use the /setworth command
+
+#Plugin Placeholders
+#%sell_total_items%
+#%sell_total_sold%
+#%sell_formatted_total%
+#%sell_potions_money_me%
+#%sell_potion_potions_items_me%
+#%sell_sold_items_1-100%
+#%sell_sold_money_1-100%
+#%sell_sold_money_value_1-100%
+#%sell_sold_money_name_1-100%
+#%sell_sold_items_value_1-100%
+#%sell_sold_items_name_1-100%
+
+#Here you can disable the sell multi system
+sell-multi: true
+
+#The main command Sell will always be registered
+command-aliases:
+  - sellgui
+
+worth-lore:
+  enabled: true
+  lore-format: "&7Worth: &#0bf52b%price%"
+
+shulker-support:
+  enabled: true
+
+don-t-show-gui: #Here you can disable worth lore in guis
+  - "&8ʙᴜʏ"
+
+economy:
+  provider: VAULT
+  currency-format: "#,##0.##"
+  abbreviations:
+    enabled: true #Accept 100k, 10k, 1m, etc... in the sign of price.
+    formats:
+      - 'K'
+      - 'M'
+      - 'B'
+      - 'T'
+
+progress-bar:
+  loading-color: '&f'
+  complete-loading-color: '&#20f706'
+  bar-length: 21
+  bar-symbol: '&m '
+
+#This Plugin supports custom sounds, you can change them here
+sounds:
+  sell-success: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  no-sellable-items: "ENTITY_VILLAGER_NO"
+  plugin-reloaded: "ENTITY_PLAYER_LEVELUP"
+  click-sound: "UI_BUTTON_CLICK"
+  setworth-success: "ENTITY_PLAYER_LEVELUP"
+  setworth-error: "ENTITY_VILLAGER_NO"

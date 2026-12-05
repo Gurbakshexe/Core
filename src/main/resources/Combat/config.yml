@@ -1,0 +1,37 @@
+#permissions
+#combat.reload: Allows you to reload the plugin
+#combat.bypass: Allows you to bypass combat
+
+#Placeholders
+#%combat_time_left% - shows the time left in combat
+#%combat_status% - shows if you are in combat or not
+
+#Here you can change how long a player is in combat after attacking or being attacked, the time is in seconds.
+combat-time: 20
+
+block-commands:
+    - home
+    - spawn
+    - warp
+    - tpa
+    - shop
+    - rtp
+
+blocked-items:
+  - ROCKET
+  - FIREWORK_ROCKET
+  - TRIDENT
+
+sounds:
+  reload: ENTITY_PLAYER_LEVELUP
+  command-blocked: ENTITY_VILLAGER_NO
+
+#In this regions you can´t get in combat
+blacklist-world-guard:
+  - "spawn"
+
+#Regions where combat is possible (whitelist)
+combat-world-guard: []
+
+block-world-guard:
+  - "region_example"

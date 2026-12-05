@@ -1,0 +1,24 @@
+enabled: false
+url: "discord webhook here"
+username: "DeathMessages"
+avatar-url: ""
+
+events:
+  player-killed: true
+  player-death: true
+
+messages:
+  killed-color: 5814783
+  death-color: 16755200
+  embed-title-killed: "⚔️ Player %killer% killed %victim%"
+  embed-title-death: "💀 Player %victim% died"
+  webhook-killed:
+    - "**Killer:** %killer%"
+    - "**Victim:** %victim%"
+    - "**Item:** %item%"
+    - "**Killer Hearts:** %hearts% ❤"
+    - "**Time:** %time%"
+  webhook-death:
+    - "**Victim:** %victim%"
+    - "**Cause:** %cause%"
+    - "**Time:** %time%"

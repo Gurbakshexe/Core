@@ -1,0 +1,25 @@
+key-cooldown: 1
+
+sounds:
+  click-sound: UI_BUTTON_CLICK
+  confirm-sound: BLOCK_NOTE_BLOCK_PLING
+  denied-sound: BLOCK_NOTE_BLOCK_BASS
+
+broadcast:
+  module:
+    chat:
+      enabled: true
+      message:
+        - "&f%player% &fopened a &a%crate% &fcrate and received &a%reward%&f!"
+    actionbar:
+      enabled: false
+      message:
+        - ""
+    title:
+      enabled: false
+      message:
+        - ""
+    subtitle:
+      enabled: false
+      message:
+        - ""

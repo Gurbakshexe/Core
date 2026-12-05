@@ -1,0 +1,47 @@
+gui:
+  title: "&8ꜱʜᴀʀᴅ"
+  rows: 4
+  enabled: true
+
+background:
+  fill: false
+  material: "GRAY_STAINED_GLASS_PANE"
+  name: ""
+  lore: []
+  slots: 0-8
+
+items:
+  gems-balance:
+    material: "AMETHYST_SHARD"
+    name: "&#A303F9ꜱʜᴀʀᴅ"
+    lore:
+      - "&fClick to pay"
+    slot: 13
+
+  close:
+    material: "RED_STAINED_GLASS_PANE"
+    name: "&#FF0000ᴄʟᴏꜱᴇ"
+    lore:
+      - "&fClick to return"
+    slot: 27
+  back-page:
+    material: "ARROW"
+    name: "&#00fc88ᴘʀᴇᴠɪᴏᴜꜱ"
+    lore:
+      - "&fClick to go to the previous page"
+    slot: 30
+
+  refresh:
+    material: "ANVIL"
+    name: "&#A303F9ꜱʜᴀʀᴅ"
+    lore:
+      - "&fClick to refresh"
+    slot: 31
+
+  next-page:
+    material: "ARROW"
+    name: "&#00fc88ɴᴇxᴛ"
+    lore:
+      - "&fClick to go to the next page"
+    slot: 32
+

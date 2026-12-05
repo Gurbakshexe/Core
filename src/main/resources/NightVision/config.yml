@@ -1,0 +1,28 @@
+# NightVision feature settings
+# Use /nv to toggle permanent night vision.
+# Use /nv reload to reload this file.
+
+enabled: true
+
+permissions:
+  use: "core.nightvision.use"
+  reload: "core.nightvision.reload"
+
+effect:
+  # 0 = Night Vision I
+  amplifier: 0
+  ambient: false
+  particles: false
+  icon: true
+
+messages:
+  enabled: "&aNight vision enabled."
+  disabled: "&cNight vision disabled."
+  reloaded: "&aNightVision configuration reloaded."
+  no-permission: "&cYou do not have permission."
+  players-only: "&cOnly players can use this command."
+  feature-disabled: "&cNightVision is currently disabled."
+
+# Players who currently have persistent NightVision enabled.
+# This is maintained automatically by /nv.
+enabled-players: []

@@ -1,0 +1,68 @@
+License-key: "NONE"
+
+silk_break: true
+sell_confirm_gui: true
+
+action-bar-messages: true
+chat-messages: true
+
+AntiESP: true
+
+#Set this setting to “true” so that spawners are instantly added to your inventory when broken
+inv-break: false
+
+
+sell_message: "&7You sold items for %value%"
+
+nothing-to-sell_message: "&cSpawner has no loot"
+
+spawners-added_message: "&4You just added another spawner! There are now %amount% spawners in the stack."
+
+another-player-gui_message: "&c%player% is in this spawners menu right now. Please wait!"
+
+no-pickaxe_message: "&cYou need a pickaxe to break this spawner!"
+
+no-silk-touch_message: "&cYou need silk touch to break this spawner!"
+
+
+
+
+#Confirm GUI
+
+Title: "#545657ᴄᴏɴғɪʀᴍ sᴇʟʟ"
+size: 27
+
+Cancel:
+  slot: 11
+  Name: "#ff0000ᴄᴀɴᴄᴇʟ"
+  Lore:
+    - "&fClick to cancel"
+  Material: RED_STAINED_GLASS_PANE
+
+Info:
+  slot: 13
+  Name: "#00fc88ʟᴏᴏᴛ"
+  Lore:
+    - "%storagelist%"
+  Material_blaze: "https://textures.minecraft.net/texture/b20657e24b56e1b2f8fc219da1de788c0c24f36388b1a409d0cd2d8dba44aa3b"
+  Material_skeleton: "https://textures.minecraft.net/texture/ae0fead732571db5d50488c5b50d4da791590861a212de3a824e44015b7f3cc8"
+  Material_creeper: "https://textures.minecraft.net/texture/1ff8f6d00d5b07387584f117c66d698c90c69cedb01a6e69dbb02771c7302d16"
+  Material_cow: "https://textures.minecraft.net/texture/d6551840955f524367580f11b35228938b6786397a8f2e8c8cc6b0eb01b5db3d"
+  Material_pig: "https://textures.minecraft.net/texture/bee8514892f3d78a32e8456fcbb8c6081e21b246d82f398bd969fec19d3c27b3"
+  Material_iron_golem: "https://textures.minecraft.net/texture/e13f34227283796bc017244cb46557d64bd562fa9dab0e12af5d23ad699cf697"
+  Material_spider: "https://textures.minecraft.net/texture/eec5574603f3048f21ad5a3c94d97115706011fe6ba67781091b8a9ac10af54f"
+  Material_zombified_piglin: "https://textures.minecraft.net/texture/8954d0d1c286c1b34fb091841c06aed741a1bf9b65b9a430e4e5ca1d1c4b9f6f"
+  Material_zombie: "https://textures.minecraft.net/texture/81e504a787730b297d1004bb8796e29edc28496e4297c4b3f27343126cfd9acd"
+
+
+Storage_list: "#00fc88%amount% &f%item%"
+
+Confirm:
+  slot: 15
+  Name: "#00fc88ᴄᴏɴғɪʀᴍ"
+  Lore:
+    - "&fClick to sell all items"
+    - "&8(%value%)"
+  Material: GREEN_STAINED_GLASS_PANE
+
+

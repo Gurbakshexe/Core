@@ -1,0 +1,31 @@
+preset-change-interval: 1h
+cooldown: 300 #Seconds
+
+presets:
+  1:
+    trade-item: PISTON
+    amount: 64 #Amount of the trade item you will get
+    required-items:
+      - 1 NETHERITE_INGOT
+
+
+messages:
+  no-required-items: '&cYou dont have the required items to trade!'
+  inventory-full: '&cYour inventory is full!'
+  trade-success: "&fYou have successfully traded your items for &#7afc00%trade_item%&f!"
+  cooldown: '&cPlease wait %time% seconds!'
+  reload: "&aBillford Plugin Reloaded!"
+  no-permission: "&cYou don't have permission to do this!"
+  not-a-player: "Only players can do this!"
+  usage: "&cUsage: %usage%"
+  preset-changed: "&fThe preset has been changed to &#7afc00%preset%&f!"
+
+sounds:
+  click:
+    sound: ui.button.click
+  reload:
+    sound: block.note_block.pling
+  trade-success:
+    sound: entity.player.levelup
+  error:
+    sound: entity.villager.no

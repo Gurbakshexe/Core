@@ -1,0 +1,47 @@
+#permissions
+#deathmessages.toggle - Allows toggling death messages for yourself
+#deathmessages.admin - Allows reloading the config
+
+#Plugin Placeholders
+#%victim% - The player who died
+#%attacker% - The player who killed
+#%item% - The item used to kill (for item_kill)
+#%hearts% - The attacker's remaining hearts (1-10)
+#%deathmessages_visible% - true/false if the receiver sees death messages
+
+#Options for the DeathMessages
+death-messages-enabled: true
+
+messages:
+  only-players: "&#FF0000Only Players can use this command!"
+  no-permission: "&#FF0000You don't have permission for that!"
+  reload-success: "&#00FF00Plugin reloaded!"
+  toggle-enabled: "&#00FF00Death messages are now enabled for you! &8(Visible: %deathmessages_visible%)"
+  toggle-disabled: "&#FF0000Death messages are now disabled for you! &8(Visible: %deathmessages_visible%)"
+  current-enabled: "&#00FF00Death messages are currently enabled for you! &8(Visible: %deathmessages_visible%)"
+  current-disabled: "&#FF0000Death messages are currently disabled for you! &8(Visible: %deathmessages_visible%)"
+  killed: "&7» &#FF0000☠ %victim% &fwas killed by &#ff1313🗡 %attacker% &8[❤ %hearts%]"
+  died: "&7» &#FF0000☠ %victim% &fhas died!"
+  void: "&7» &#FF0000☠ %victim% &ffell into the void &8(or got sucked up by a black hole)"
+  drown: "&7» &#FF0000☠ %victim% &fdrowned &8(or couldn't swim)"
+  lava: "&7» &#FF0000☠ %victim% &ftook a bath in lava"
+  fall: "&7» &#FF0000☠ %victim% &fdidn't know that the hill was this high"
+  magic_death: "&7» &#FF0000☠ %victim% &fsuccumbed to magic"
+  wither: "&7» &#FF0000☠ %victim% &fwithered away"
+  dragon: "&7» &#FF0000☠ %victim% &fwas consumed by dragon breath"
+  cactus: "&7» &#FF0000☠ %victim% &fhugged a cactus &8(very pointy)"
+  lightning: "&7» &#FF0000☠ %victim% &fwas struck by lightning"
+  suicide: "&7» &#FF0000☠ %victim% &fcommitted suicide"
+  suffocate: "&7» &#FF0000☠ %victim% &fsuffocated"
+  starve: "&7» &#FF0000☠ %victim% &fstarved to death"
+  void_player: "&7» &#FF0000☠ %victim% &fwas thrown into the void by &#ff1313🗡 %attacker%"
+  shoot: "&7» &#FF0000☠ %victim% &fwas shot by &#ff1313🗡 %attacker% &8[❤ %hearts%]"
+  drown_player: "&7» &#FF0000☠ %victim% &fwas held underwater by &#ff1313🗡 %attacker%"
+  lava_player: "&7» &#FF0000☠ %victim% &fwas dipped in lava by &#ff1313🗡 %attacker% &8[❤ %hearts%]"
+  fall_player: "&7» &#FF0000☠ %victim% &fwas pushed off a cliff by &#ff1313🗡 %attacker% &8[❤ %hearts%]"
+  magic: "&7» &#FF0000☠ %victim% &fwas poisoned by &#ff1313🗡 %attacker% &8[❤ %hearts%]"
+  wither_player: "&7» &#FF0000☠ %victim% &fwas withered by &#ff1313🗡 %attacker% &8[❤ %hearts%]"
+  dragon_player: "&7» &#FF0000☠ %victim% &fwas burned by &#ff1313🗡 %attacker% &fwith dragon breath &8[❤ %hearts%]"
+  explosion_player: "&7» &#FF0000☠ %victim% &fwas blown up by &#ff1313🗡 %attacker% &8[❤ %hearts%]"
+  thorns: "&7» &#FF0000☠ %attacker% &fhurt themselves on &7%victim%&f's thorns"
+  item_kill: "&7» &#FF0000☠ %victim% &fwas killed by &#ff1313🗡 %attacker% &fusing: &7%item% &8[❤ %hearts%]"

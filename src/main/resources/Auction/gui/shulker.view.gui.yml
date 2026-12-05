@@ -1,0 +1,9 @@
+gui-settings:
+  rows: 4
+  titel: "&8ꜱʜᴜʟᴋᴇʀ ᴠɪᴇᴡ"
+back-button:
+  slot: 27
+  material: RED_STAINED_GLASS_PANE
+  displayname: "&#fc0404ʙᴀᴄᴋ"
+  lore:
+    - '&fClick to close'

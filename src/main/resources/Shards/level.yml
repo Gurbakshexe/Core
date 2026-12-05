@@ -1,0 +1,23 @@
+# =============================================================
+# Core - Shards Level System
+# =============================================================
+# Region, countdown, title and subtitle settings are in Shards/config.yml.
+
+currency: "VAULT"
+enabled: true
+max-level: 100
+
+announce_level_ups: true
+message:
+  - "&#A303F9🔥 &#A303F9&lSHARDSLEVEL &#A303F9🔥"
+  - ""
+  - "&#00FF00%player% &fnow has &#A303F9shards level %shards_level%&f!"
+  - ""
+  - "&fshardslevel ➟ &f&n/shards upgrade"
+
+level-settings:
+  level_up_message: "&#00FF00You upgraded your shards level to &#A303F9%shards_level%&#00FF00!"
+  more-shards-per-upgrade: 1
+  default-shards-per-minute: 1
+  base_cost: "100k"
+  cost_multiplier: "25%"

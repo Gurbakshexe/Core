@@ -1,0 +1,56 @@
+#Here you can change all the messages and actions bars of the plugin
+
+#Placeholder for the messages:
+#%player% - Player Name
+#%balance% - Amount of balance
+#%bal_send% - Amount of balance to send
+#%bal_given% - Amount of balance given
+#%bal_taken% - Amount of balance taken
+#%bal_received% - Amount of balance received
+#%bal_set% - Amount of balance set
+#%target_player% - Target Player Name
+
+#Here you can change the prefix of the plugin
+prefix-enable: false
+prefix: ""
+
+#General Messages
+no-permission: '&cYou have no permission to use this command!'
+player-only: 'Only players can use this command!'
+player-not-found: "&cPlayer not found!"
+reload-success: '&aPlugin successfully reloaded!'
+invalid-number: "&cInvalid number!"
+not-enough-money: "&cYou don't have enough money!"
+self-pay: "&cYou can't pay yourself!"
+transaction-failed:  "&cTransaction failed! Please try again."
+balance: "&7You have &#0bf52b%balance%"
+money_balance_other: "&#00A0FC%player% &7has &#0bf52b%balance%"
+send: "&7You paid &#0bf52b%bal_send% &7to &#00A0FC%player%"
+received: "&7You received &#0bf52b%bal_received% &7from &#00A0FC%target_player%"
+given: "&7You gave &#0bf52b%bal_given% &7to &#00A0FC%player%"
+taken: "&7You took &#0bf52b%bal_taken% &7from &#00A0FC%player%"
+set: "&7You set &#00A0FC%player%'s &7money to &#0bf52b%bal_set%"
+pay-toggle-enabled: "&cNow you can NOT receive payments!"
+pay-toggle-disabled: "&aNow you can receive payments!"
+pay-toggle-receiver-blocked: "&c%player% has disabled receiving payments!"
+pay-gui-toggle-enabled: "&aThe payment GUI has been enabled"
+pay-gui-toggle-disabled: "&cThe payment GUI has been disabled"
+clear-all-success: "&aAll balances have been cleared!"
+eco-give-all: "&7You gave &#0bf52b%bal_given% &7to all players!"
+eco-take-all: "&7You took &#0bf52b%bal_taken% &7from all players!"
+
+#Help Messages
+command-usage: |
+  &cPaycore
+  &c➤ &f/pay <player> <amount>
+  &c➤ &f/bal
+  &c➤ &f/paytoggle
+  &c➤ &f/payguitoggle
+
+#Admin help Messages
+command-usage-admin: |
+  &cPaycore Admin
+  &c➤ &f/pay reload
+  &c➤ &f/eco give <player> <amount>
+  &c➤ &f/eco take <player> <amount>
+  &c➤ &f/eco set <player> <amount>

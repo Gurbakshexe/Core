@@ -1,0 +1,26 @@
+inventory:
+  name: '&8ᴄᴏɴғɪʀᴍ'
+  rows: 3
+items:
+  1:
+    slot: 15
+    action: confirm
+    icon:
+      material: LIME_STAINED_GLASS_PANE
+      name: '&#04fc04ᴄᴏɴғɪʀᴍ'
+      lore:
+        - '&fClick to confirm your choice.'
+  2:
+    slot: 11
+    action: deny
+    icon:
+      material: RED_STAINED_GLASS_PANE
+      name: '&#fc0404ᴅᴇɴʏ'
+      lore:
+        - '&fClick to deny your choice.'
+  3:
+    slot: 13
+    action: display
+    icon:
+      material: '%item%'
+      name: '&f%item_name%'

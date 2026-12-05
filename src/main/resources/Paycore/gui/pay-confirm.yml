@@ -1,0 +1,22 @@
+pay-confirm-gui:
+  rows: 3
+  title: "&8ᴘᴀʏᴍᴇɴᴛ ᴄᴏɴꜰɪʀᴍ"
+  confirm-del:
+    slot: 15
+    material: LIME_STAINED_GLASS_PANE
+    displayname: '&#04fc04ᴄᴏɴғɪʀᴍ'
+    lore:
+      - "&fClick to confirm the payment"
+      - "&8(%money_amount%)"
+  info:
+    slot: 13
+    material: PLAYER_HEAD
+    displayname: '&#00A0FC%target_player%'
+    lore:
+        - "&7Amount: &#00A0FC%money_amount%"
+  decline-del:
+    displayname: '&#fc0404ᴄᴀɴᴄᴇʟ'
+    slot: 11
+    material: RED_STAINED_GLASS_PANE
+    lore:
+      - "&fClick to cancel the payment"

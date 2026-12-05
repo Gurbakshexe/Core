@@ -1,0 +1,33 @@
+#Placeholders
+#%price% - Price for next shardslevel
+#%shards_added% - Gems per minute added
+#%player% - Player Name
+#%shards_level% - Current shardslevel
+
+gui:
+  title: '&8ꜱʜᴀʀᴅꜱʟᴇᴠᴇʟ'
+  rows: 3
+
+background:
+  fill: false
+  material: "GRAY_STAINED_GLASS_PANE"
+  name: ""
+  lore: []
+  slots: 0-8
+
+items:
+  close:
+    material: "RED_STAINED_GLASS_PANE"
+    name: "&#FF0000ᴄʟᴏꜱᴇ"
+    lore:
+      - "&fClick to return"
+    slot: 18
+
+  upgrade:
+    material: "AMETHYST_SHARD"
+    name: '&#A303F9ꜱʜᴀʀᴅꜱʟᴇᴠᴇʟ'
+    lore:
+      - "&#A303F9&l⏺ &fPrice: &#A303F9%price%"
+      - ""
+      - "&fClick to level up"
+    slot: 13

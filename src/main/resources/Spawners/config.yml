@@ -1,0 +1,84 @@
+# Core - Spawners
+# Reload with: /spawner reload
+
+# Breaking behaviour for Core-managed spawners.
+breaking:
+  # Managed spawners require a pickaxe by design.
+  require-silk-touch: true
+
+  # true  = broken spawners are added directly to the player's inventory.
+  # false = broken spawners drop naturally on the ground.
+  to-inventory: false
+
+# Vanilla / naturally generated Minecraft spawners.
+natural-spawners:
+  # Master switch for all natural-spawner integration.
+  enabled: true
+
+  # Right-clicking a supported natural spawner converts it into a
+  # Core-managed GUI spawner while preserving its mob type.
+  convert-on-interact: true
+  open-gui-after-convert: true
+
+  breaking:
+    # Allows supported natural spawners to be harvested as Core spawner items.
+    enabled: true
+    require-pickaxe: true
+    require-silk-touch: true
+
+    # true = breaking a natural spawner gives the matching Core GUI spawner item.
+    # false = the natural spawner is simply removed when successfully broken.
+    drop-as-core-spawner: true
+
+# Messages used by the spawner feature.
+messages:
+  chat: true
+  sell: "&7You sold items for %value%"
+  nothing-to-sell: "&cSpawner has no loot"
+  spawner-stacked: "&4You just added another spawner! There are now %amount% spawners in the stack."
+  spawner-given: "&aGiven &f%amount%x %type% Spawner&a."
+  gui-in-use: "&c%player% is in this spawner's menu right now. Please wait!"
+  no-pickaxe: "&cYou need a pickaxe to break this spawner!"
+  no-silk-touch: "&cYou need Silk Touch to break this spawner!"
+  natural-converted: "&aConverted the natural %type% spawner into a Core spawner."
+
+# Sell confirmation menu.
+selling:
+  confirm-menu:
+    enabled: true
+    title: "#545657ᴄᴏɴғɪʀᴍ sᴇʟʟ"
+    size: 27
+
+    cancel:
+      slot: 11
+      name: "#ff0000ᴄᴀɴᴄᴇʟ"
+      lore:
+        - "&fClick to cancel"
+      material: RED_STAINED_GLASS_PANE
+
+    info:
+      slot: 13
+      name: "#00fc88ʟᴏᴏᴛ"
+      lore:
+        - "%storagelist%"
+      storage-line: "#00fc88%amount% &f%item%"
+
+      # Player-head textures used in the confirmation menu.
+      textures:
+        blaze: "https://textures.minecraft.net/texture/b20657e24b56e1b2f8fc219da1de788c0c24f36388b1a409d0cd2d8dba44aa3b"
+        skeleton: "https://textures.minecraft.net/texture/ae0fead732571db5d50488c5b50d4da791590861a212de3a824e44015b7f3cc8"
+        creeper: "https://textures.minecraft.net/texture/1ff8f6d00d5b07387584f117c66d698c90c69cedb01a6e69dbb02771c7302d16"
+        cow: "https://textures.minecraft.net/texture/d6551840955f524367580f11b35228938b6786397a8f2e8c8cc6b0eb01b5db3d"
+        pig: "https://textures.minecraft.net/texture/bee8514892f3d78a32e8456fcbb8c6081e21b246d82f398bd969fec19d3c27b3"
+        iron_golem: "https://textures.minecraft.net/texture/e13f34227283796bc017244cb46557d64bd562fa9dab0e12af5d23ad699cf697"
+        spider: "https://textures.minecraft.net/texture/eec5574603f3048f21ad5a3c94d97115706011fe6ba67781091b8a9ac10af54f"
+        zombified_piglin: "https://textures.minecraft.net/texture/8954d0d1c286c1b34fb091841c06aed741a1bf9b65b9a430e4e5ca1d1c4b9f6f"
+        zombie: "https://textures.minecraft.net/texture/81e504a787730b297d1004bb8796e29edc28496e4297c4b3f27343126cfd9acd"
+
+    confirm:
+      slot: 15
+      name: "#00fc88ᴄᴏɴғɪʀᴍ"
+      lore:
+        - "&fClick to sell all items"
+        - "&8(%value%)"
+      material: GREEN_STAINED_GLASS_PANE

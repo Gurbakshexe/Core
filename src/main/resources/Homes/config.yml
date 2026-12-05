@@ -1,0 +1,37 @@
+#permissions
+#home.reload - reloads the plugin
+#home.bypass - no cooldown
+#home.others - open the home gui of other players
+#home.limit.<number> - set a custom home limit for players with this permission (e.g. home-limit.5 for 5 homes)
+
+#Plugin Placeholders
+#none
+
+#Home options
+homes:
+  teleport-delay: 5
+  teleport-distance: 0.3
+  default-max-homes: 3
+
+Sounds:
+  teleport-cooldown: "block.note_block.pling"
+  teleport-complete: "entity.enderman.teleport"
+  teleport-cancel: "entity.villager.no"
+  no-permission: "entity.villager.no"
+  reload-success: "entity.player.levelup"
+  click-sound: "ui.button.click"
+
+block-world:
+  - "world_example"
+block-world-guard:
+  - "region_example"
+
+chat-input:
+  SignAPI: true
+  ChatAPI: false
+sign-gui:
+  - ''
+  - ↑↑↑↑↑↑↑↑↑↑↑↑↑
+  - '    Name    '
+  - '             '
+

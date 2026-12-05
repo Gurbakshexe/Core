@@ -1,0 +1,26 @@
+my-items-gui:
+  my-items-slots: [1-25]
+  title: '&8Your Items'
+  size: 27
+
+#Update interval for the GUI in ticks (20 ticks = 1 second)
+auto-update-ticks: 20
+
+items:
+  info:
+    material: PAPER
+    slot: 0
+    name: "&#00fc88Sell Item"
+    lore:
+     - "&8Hold an item and type"
+     - "&8/ah sell <price>"
+
+  transactions:
+    material: WRITABLE_BOOK
+    slot: 26
+    name: "&#00fc88ᴛʀᴀɴꜱᴀᴄᴛɪᴏɴꜱ"
+    lore:
+     - "&fClick to see your purchases and sales"
+
+
+

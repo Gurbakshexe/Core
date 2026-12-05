@@ -1,0 +1,15 @@
+gui:
+  enable: false
+  rows: 3
+  title: "&8ᴅɪꜱᴄᴏʀᴅ"
+
+items:
+  material: LIGHT_BLUE_CANDLE
+  slot: 13
+  name: "&#03a3f9&lDISCORD SERVER"
+  lore:
+    - ""
+    - "&fJoin the Discord Server"
+    - "&fto don't miss anything!"
+    - ""
+    - "&#E0E319&l➟ &#E0E319&l&nCLICK&#E0E319 to get the link"

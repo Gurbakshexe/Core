@@ -1,0 +1,14 @@
+#permissions
+#stats.reload - Permission to reload the plugin
+#stats.use - Permission to open the stats GUI
+
+messages:
+  only-player: "Only players can use this command."
+  no-permission: "&cYou don't have permission to do this."
+  reload: "&aStats reloaded successfully."
+  player-not-found: "&cPlayer %player% not found."
+
+sounds:
+  plugin-reloaded: "ENTITY_PLAYER_LEVELUP"
+  click-sound: "UI_BUTTON_CLICK"
+  no-permission: "ENTITY_VILLAGER_NO"

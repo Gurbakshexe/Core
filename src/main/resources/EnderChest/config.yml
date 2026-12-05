@@ -1,0 +1,21 @@
+# Core EnderChest
+
+commands:
+  enderchest:
+    aliases:
+      - ec
+      - echest
+
+menu:
+  # %player% = owner of the EnderChest being viewed.
+  title: "&0ᴇɴᴅᴇʀᴄʜᴇѕᴛ"
+
+  # Must be a multiple of 9. Values are automatically clamped to 9-54.
+  size: 54
+
+messages:
+  no-permission: "&cYou do not have permission to use this command."
+  players-only: "&cThis command can only be used by a player."
+  player-not-found: "&cThat player could not be found."
+  endersee-usage: "&cUsage: /endersee <player>"
+  reloaded: "&aEnderChest configuration reloaded."

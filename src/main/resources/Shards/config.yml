@@ -1,0 +1,54 @@
+# =============================================================
+# Core - Shards
+# =============================================================
+# Permissions:
+#   shards.use   - Use the Shards feature
+#   shards.admin - Administrative shard commands
+#   shards.vip   - Use the VIP earning rate
+
+command-aliases:
+  - shards
+  - shard
+
+# If enabled-regions contains one or more WorldGuard region IDs, those
+# regions become the shard earning/AFK areas. If this list is empty,
+# enabled-worlds is used instead.
+enabled-worlds:
+  - world
+
+enabled-regions:
+  - afk
+
+# VIP changes the earning rate only. It does not bypass region checks.
+vip-perm:
+  enabled: true
+  shards-per-minute: 2
+
+# Persistent countdown while inside a shard earning area.
+next:
+  next-message: true
+  next-shard-in: "&7Next shard in &#A303F9%shards_next_shard%"
+
+# Messages shown once when entering a configured earning region.
+area-join:
+  module:
+    chat:
+      enabled: false
+      message: []
+    actionbar:
+      enabled: false
+      message: []
+    title:
+      enabled: true
+      message:
+        - "&#A303F9ᴀꜰᴋ"
+    subtitle:
+      enabled: true
+      message:
+        - "&fEarn one shard per minute"
+
+Sounds:
+  click-sound: UI_BUTTON_CLICK
+  plugin-reloaded: ENTITY_PLAYER_LEVELUP
+  level-up: ENTITY_PLAYER_LEVELUP
+  booster-activate: ENTITY_PLAYER_LEVELUP

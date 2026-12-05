@@ -1,0 +1,70 @@
+#Here you can change all the messages and actions bars of the plugin
+
+#placeholders
+#%count% - Number of seconds until teleportation
+#%name% - Name of the spawn/afk area
+#%max% - Maximum number of players for the spawn/afk area
+#%current% - Current number of players in the spawn/afk area
+
+#Here you can change the prefix of the plugin
+prefix-enable: false
+prefix: "&#00A0FC&lSPAWN &7»"
+
+
+messages:
+  teleport-started: "&fTeleport in &#00A4FC%count% &fseconds"
+  teleport-cancelled: "&cTeleport cancelled!"
+  teleport-completed: "&aYou have been teleported to Spawn %name%!"
+  already-teleporting: "&cYou are already teleporting!"
+  spawn-full: "&cThis spawn is already full!"
+  no-spawns: "&cNo spawns have been set yet!"
+  all-full: "&cAll spawns are currently full!"
+  delspawn-success: "&aSpawn %name% has been deleted!"
+  reload-success: "&aConfiguration reloaded!"
+  invalid-number: "&cPlease provide a valid number for max players!"
+  invalid-max: "&cMax players must be at least 1 or -1 for unlimited!"
+  no-permission: "&cYou don't have permission to do that!"
+  player-only: "&cOnly players can use this command!"
+  spawn-not-found: "&cSpawn not found!"
+  afk-teleport-started: "&fTeleport to AFK area in &#00A4FC%count% &fseconds"
+  afk-teleport-cancelled: "&cAFK teleport cancelled!"
+  afk-teleport-completed: "&aYou have been teleported to AFK area %name%!"
+  afk-full: "&cThis AFK area is already full!"
+  no-afk-areas: "&cNo AFK areas have been set yet!"
+  all-afk-full: "&cAll AFK areas are currently full!"
+  setafk-success: "&aAFK area %name% has been set with %max% max players!"
+  delafk-success: "&aAFK area %name% has been deleted!"
+  afk-not-found: "&cAFK area not found!"
+  already-in-afk: "&cYou are already in an AFK area!"
+  afk-usage: "&cUsage: /delafk <name>"
+  no-permission-spawn: "&cYou don't have permission to use this spawn!"
+  no-available-spawns: "&cNo spawns available for teleportation!"
+  setspawn-success: "&aSpawn &#00A4FC%name% &ahas been created! (Max: %max%, Permission: %permission%)"
+
+action-bars:
+  teleport-started: "&fTeleport in &#00A4FC%count% &fseconds"
+  teleport-cancelled: "&cTeleport cancelled!"
+  teleport-completed: "&aYou have been teleported to Spawn %name%!"
+  already-teleporting: "&cYou are already teleporting!"
+  reload-success: "&aConfiguration reloaded!"
+  spawn-full: "&cThis spawn is already full!"
+  afk-teleport-started: "&fTeleport to AFK area in &#00A4FC%count% &fseconds"
+  afk-teleport-cancelled: "&cAFK teleport cancelled!"
+  afk-teleport-completed: "&aYou have been teleported to AFK area %name%!"
+  afk-full: "&cThis AFK area is already full!"
+  already-teleporting-afk: "&cYou are already teleporting to an AFK area!"
+
+command-usage: |
+  &#00A0FC&lSPAWN
+  &#00A0FC➤ &f/spawn <name>
+  &#00A0FC➤ &f/afk <name>
+  &#00A0FC➤ &f/spawns
+  &#00A0FC➤ &f/afks
+
+command-usage-admin: |
+  &#00A0FC&lSPAWN ADMIN
+  &#00A0FC➤ &f/setspawn <name> <Players>
+  &#00A0FC➤ &f/delspawn <name>
+  &#00A0FC➤ &f/setafk <name> <Players>
+  &#00A0FC➤ &f/delafk <name>
+  &#00A0FC➤ &f/spawnreload

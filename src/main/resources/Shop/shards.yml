@@ -1,0 +1,157 @@
+#Here you can customize the Gui and the items in it
+
+shards-enabled: true
+
+main-menu:
+  slot: 15
+  material: AMETHYST_SHARD
+  displayname: '&#A303F9ꜱʜᴀʀᴅ ꜱʜᴏᴘ'
+  lore:
+    - '&fClick to view the shard shop'
+
+shard-shop:
+  gui-title: '&8ѕʜᴏᴘ - ꜱʜᴀʀᴅ ꜱʜᴏᴘ'
+  rows: 3
+  back-button-slot: 18
+
+items:
+  common-key:
+    displayname: '&2ᴄᴏᴍᴍᴏɴ ᴋᴇʏ'
+    material: TRIPWIRE_HOOK
+    take-command: shards take %player% %price%
+    give-command: crate givekey %player% common virtual 1
+    price: 200
+    slot: 3
+    amount: 1
+    lore:
+      - '&fBuy Price: &#A303F9200x &#A303F9&lShards'
+
+  crimson-key:
+    displayname: '&4ᴄʀɪᴍꜱᴏɴ ᴋᴇʏ'
+    material: TRIPWIRE_HOOK
+    take-command: shards take %player% %price%
+    give-command: crate givekey %player% crimson virtual 1
+    price: 2500
+    slot: 4
+    amount: 1
+    lore:
+      - '&fBuy Price: &#A303F92500x &#A303F9&lShards'
+
+  prime-key:
+    displayname: '&3ᴘʀɪᴍᴇ ᴋᴇʏ'
+    material: TRIPWIRE_HOOK
+    take-command: shards take %player% %price%
+    give-command: crate givekey %player% prime virtual 1
+    price: 2000
+    slot: 5
+    amount: 1
+    lore:
+      - '&fBuy Price: &#A303F92000x &#A303F9&lShards'
+
+  pig-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give pig 1
+    price: 1500
+    slot: 9
+    amount: 1
+    lore:
+      - "&ePig"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  cow-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give cow 1
+    price: 1500
+    slot: 10
+    amount: 1
+    lore:
+      - "&eCow"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  zombie-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give zombie 1
+    price: 1500
+    slot: 11
+    amount: 1
+    lore:
+      - "&eZombie"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  spider-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give spider 1
+    price: 1500
+    slot: 12
+    amount: 1
+    lore:
+      - "&eSpider"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  skeleton-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give skeleton 1
+    price: 1500
+    slot: 13
+    amount: 1
+    lore:
+      - "&eSkeleton"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  creeper-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give creeper 1
+    price: 1500
+    slot: 14
+    amount: 1
+    lore:
+      - "&eCreeper"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  zombified-piglin-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give zombified_piglin 1
+    price: 1500
+    slot: 15
+    amount: 1
+    lore:
+      - "&eZombified Piglin"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  blaze-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give blaze 1
+    price: 1500
+    slot: 16
+    amount: 1
+    lore:
+      - "&eBlaze"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'
+
+  iron_golem-spawner:
+    displayname: '&dSpawner'
+    material: SPAWNER
+    take-command: shards take %player% %price%
+    give-command: spawner give iron_golem 1
+    price: 1500
+    slot: 17
+    amount: 1
+    lore:
+      - "&eIron Golem"
+      - '&fBuy Price: &#A303F91500x &#A303F9&lShards'

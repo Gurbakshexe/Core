@@ -1,0 +1,61 @@
+#Here you can change all the messages and actions bars of the plugin
+
+prefix-enabled: false
+prefix: '&#7afc00&lCRATES &7» '
+
+messages:
+  no-permission: "&cYou don't have permission to do this!"
+  player-only: "Only players can execute this command!"
+  reloaded: "&aCrates has been reloaded!"
+  invalid-usage: "&cUsage: %usage%"
+  crate-not-found: "&cCrate %crate% does not exist!"
+  invalid-amount: "&cInvalid amount!"
+  player-not-found: "&cPlayer not found!"
+  bind: "&cCrate bind to the block you are looking at!"
+  unbind: "&cCrate unbind from the block you are looking at!"
+  no-crate-bind: "&cNo crate is bind to this block!"
+  no-block: "&cYou must be looking at a block!"
+  effect-set: "&fEffect &a%effect% &fhas been set for crate &a%crate%&f!"
+  effect-removed: "&fEffect for crate &a%crate% &fhas been removed!"
+  invalid-effect: "&cInvalid effect!"
+  no-key: "&cYou don't have a key for this crate!"
+  received-keys: "&fYou received &a%amount%x %crate% &fkeys!"
+  given-keys: "&a%amount%x %crate% &fkeys have been given to &a%target%&f!"
+  removed-keys: "&a%amount% %crate% &fkeys have been removed!"
+  removed-all-keys: "&aAll %crate% &fkeys have been removed!"
+  inventory-full: "&cYour inventory is full!"
+  no-rewards: "&cThis crate has no rewards!"
+  reward-received: "&fYou received &a%reward%&f!"
+  no-players-online: "&cNo players are currently online!"
+  invalid-type: "&cInvalid type!"
+  keyall-success: "&fSuccessfully gave &a%amount% %crate% keys &7(%type%)&f to all online players!"
+  effect-not-found: "&cEffect %effect% does not exist! Check effects folder."
+  crate-already-exists: "&cCrate %crate% already exists!"
+  crate-created: "&aCrate %crate% and its key have been created successfully!"
+  crate-create-failed: "&cFailed to create crate %crate%!"
+  crate-removed: "&aCrate %crate% and its key have been removed successfully!"
+  crate-remove-partial: "&eCrate %crate% was partially removed. Some files could not be deleted."
+  crate-delete-failed: "&cFailed to delete crate file for %crate%!"
+  key-create-failed: "&cFailed to create key file for %crate%!"
+  key-delete-failed: "&cFailed to delete key file for %crate%!"
+
+list-crates: |
+  &#7afc00&lCRATES
+  &#7afc00➤ &f%crates%
+
+command-usage: |
+  &#7afc00&lCRATES
+  &#7afc00➤ &f/crate reload
+  &#7afc00➤ &f/crate help
+  &#7afc00➤ &f/crate bind <crate>
+  &#7afc00➤ &f/crate unbind
+  &#7afc00➤ &f/crate givekey <player> <crate> <type> <amount>
+  &#7afc00➤ &f/crate takekey <player> <crate> <type> <amount>
+  &#7afc00➤ &f/crate keyclear <player> <crate> <type>
+  &#7afc00➤ &f/crate keyall <crate> <type> <amount>
+  &#7afc00➤ &f/crate seteffect <crate> <effect>
+  &#7afc00➤ &f/crate removeeffect <crate> <effect>
+  &#7afc00➤ &f/crate editor <crate>
+  &#7afc00➤ &f/crate list
+  &#7afc00➤ &f/crate create <crate>
+  &#7afc00➤ &f/crate remove <crate>

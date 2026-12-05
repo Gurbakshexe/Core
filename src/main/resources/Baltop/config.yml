@@ -1,0 +1,31 @@
+#permissions
+#baltop.use
+#baltop.reload
+
+economy:
+  provider: VAULT
+  currency-format: "#,##0.##"
+  abbreviations:
+    enabled: true #Accept 100k, 10k, 1m, etc... in the sign of price.
+    formats:
+      - 'K'
+      - 'M'
+      - 'B'
+      - 'T'
+
+max-pages: 10
+max-reload-per-second: 50 #This option is how many player refresh after a page refresh
+
+chat-input:
+  SignAPI: true
+  ChatAPI: false
+
+sign-gui:
+  - ""
+  - "↑↑↑↑↑↑↑↑↑↑↑↑↑"
+  - "   Player    "
+  - "             "
+
+sounds:
+  plugin-reloaded: "ENTITY_PLAYER_LEVELUP"
+  click-sound: "UI_BUTTON_CLICK"

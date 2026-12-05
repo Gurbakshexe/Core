@@ -1,0 +1,15 @@
+gui:
+  enable: false
+  rows: 3
+  title: "&8ꜱᴛᴏʀᴇ"
+
+items:
+  material: YELLOW_CANDLE
+  slot: 13
+  name: "&#E0E319&lSTORE"
+  lore:
+    - ""
+    - "&fVisit our store to"
+    - "&fbuy anything you want!"
+    - ""
+    - "&#E0E319&l➟ &#E0E319&l&nCLICK&#E0E319 to get the link"

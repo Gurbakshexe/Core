@@ -1,0 +1,56 @@
+#permissions
+#keyall.admin - allows to use admin commands
+
+#Placeholders
+#%d% - Days
+#%h% - Hours
+#%m% - Minutes
+#%s% - Seconds
+time-format: "%m%m %s%s"
+time-format-zero: "0"
+
+messages:
+  reload: "&#00FF00Keyall successfull reloaded!"
+  perm: "&cYou have no permission for that!"
+  actionbar: false
+  chat: false
+  title: true
+
+weekly_sunday:
+  enable: false
+  schedule:
+    type: "weekly"  #weekly, daily,
+    day: "SUNDAY"   #MONDAY, TUESDAY, etc.
+    time: "12:00"   #set the time in 24h format
+  commands:
+    - "crate keyall common virtual 1"
+  message: "&2ᴄᴏᴍᴍᴏɴ ᴋᴇʏ"
+  sub-title: "&f+1"
+  sound: "ENTITY_FIREWORK_ROCKET_TWINKLE"
+
+common:
+  enable: true
+  message: "&2ᴄᴏᴍᴍᴏɴ ᴋᴇʏ"
+  sub-title: "&f+1"
+  duration: 30
+  sound: "ENTITY_FIREWORK_ROCKET_TWINKLE"
+  commands:
+    - "crate keyall common virtual 1"
+
+crimson:
+  enable: false
+  message: "&4ᴄʀɪᴍꜱᴏɴ ᴋᴇʏ"
+  sub-title: "&f+1"
+  duration: 60
+  sound: "ENTITY_FIREWORK_ROCKET_TWINKLE"
+  commands:
+    - "crate keyall crimson virtual 1"
+
+prime:
+  enable: false
+  message: "&3ᴘʀɪᴍᴇ ᴋᴇʏ"
+  sub-title: "&f+1"
+  duration: 60
+  sound: "ENTITY_FIREWORK_ROCKET_TWINKLE"
+  commands:
+    - "crate keyall prime virtual 1"

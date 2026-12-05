@@ -1,0 +1,60 @@
+#permissions
+#rules.reload
+
+title: "&8ʀᴜʟᴇꜱ"
+rows: "3"
+gui-settings:
+  rules_1:
+    item: "KNOWLEDGE_BOOK"
+    slot: "12"
+    command-on-click: "discord"
+    name: "&#12B5F5Server Rules"
+    lore:
+      - "&#12B5F5⏺ &fNo Hacked Clients"
+      - "&#12B5F5⏺ &fNo Movement Mods"
+      - "&#12B5F5⏺ &fNo Inventory Mods"
+      - "&#12B5F5⏺ &fNo Health Indicators"
+      - "&#12B5F5⏺ &fNo Radar"
+      - "&#12B5F5⏺ &fNo Freecam"
+      - "&#12B5F5⏺ &fNo Auto Place"
+      - "&#12B5F5⏺ &fNo Easy Place"
+      - "&#12B5F5⏺ &fNo Macros or Scripts"
+      - "&#12B5F5⏺ &fNo Abusing bugs"
+      - "&#12B5F5⏺ &fNo Using abuse methods"
+      - "&#12B5F5⏺ &fNo Irl trading"
+      - "&#12B5F5⏺ &fNo Invite Rewards"
+      - "&#12B5F5⏺ &fNo Cross Server Trading"
+      - "&#12B5F5⏺ &fNo Finding or Using the seed"
+      - "&#12B5F5⏺ &fNo Using More Than 5 Accounts"
+      - "&#12B5F5⏺ &fNo Mouse Tweaks / Scrollers"
+      - "&#12B5F5⏺ &fNo Nitro Boost Rewards"
+      - "&#12B5F5⏺ &fNo Crafting Modifications"
+
+
+  rules_2:
+    item: "KNOWLEDGE_BOOK"
+    slot: "14"
+    command-on-click: "discord"
+    name: "&#12B5F5Chat Rules"
+    lore:
+      - "&#12B5F5⏺ &fNo Spamming or getting others to spam"
+      - "&#12B5F5⏺ &fNo Harassing"
+      - "&#12B5F5⏺ &fNo Advertising or Promotion"
+      - "&#12B5F5⏺ &fNo Discrimination or Hate Speech"
+      - "&#12B5F5⏺ &fNo Death Threats"
+      - "&#12B5F5⏺ &fNo Sharing Others Private Information"
+      - "&#12B5F5⏺ &fNo Pretending to be someone else"
+      - "&#12B5F5⏺ &fNo Ban Evasion"
+      - "&#12B5F5⏺ &fNo Lying to Staff Members"
+      - "&#12B5F5⏺ &fReport All Bugs, Glitches, and Cheaters"
+
+
+messages:
+  reload: "&aConfig reloaded!"
+  no-permission: "&cYou do not have permission to use this command."
+
+sounds:
+  reload: "entity.experience_orb.pickup"
+  click: "ui.button.click"
+  no-permission: "entity.villager.no"
+

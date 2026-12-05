@@ -1,0 +1,49 @@
+transactions-gui:
+  transactions-slots: [0-44]
+  title: '&8ᴛʀᴀɴꜱᴀᴄᴛɪᴏɴꜱ (Page %current_page%)'
+  size: 54
+  auto-update-ticks: 20 #Update interval for the GUI in ticks (20 ticks = 1 second)
+
+items:
+  stats:
+    material: BOOK
+    slot: 48
+    name: "&#00fc88ꜱᴛᴀᴛꜱ"
+    lore:
+      - "&fTotal Spent: &#00fc88$%total_spent%"
+      - "&fTotal Made: &#00fc88$%total_made%"
+
+  refresh:
+    material: WRITABLE_BOOK
+    slot: 49
+    name: '&#00fc88ᴛʀᴀɴꜱᴀᴄᴛɪᴏɴꜱ'
+    lore:
+      - '&fClick to refresh'
+
+  search:
+    material: OAK_SIGN
+    slot: 50
+    name: "&#00fc88ꜱᴇᴀʀᴄʜ"
+    lore:
+      - "&fClick to search"
+
+  source-item:
+    material: "%item_material%"
+    name: "&f%item_name%"
+    lore:
+      - "&f%action% &#00fc88%player_name%'s &f%amount% %item_name% &ffor &#00fc88$%price%"
+      - "&#00fc88%time_ago% ago"
+
+  next-page:
+    slot: 53
+    material: ARROW
+    name: '&#00fc88ɴᴇxᴛ'
+    lore:
+      - '&fClick to go to the next page'
+
+  previous-page:
+    slot: 45
+    material: ARROW
+    name: '&#00fc88ᴘʀᴇᴠɪᴏᴜꜱ'
+    lore:
+      - '&fClick to go to the previous page'

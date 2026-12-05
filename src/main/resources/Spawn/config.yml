@@ -1,0 +1,53 @@
+#permissions
+#spawn.admin - All permissions for the plugin (with bypass and admin commands)
+#spawn.use - Permission to use the /spawn and /spawns command
+#spawn.bypass - Bypass the max player limit for spawns and no teleportation delay
+#afk.admin - All permissions for AFK areas (with bypass and admin commands)
+#afk.use - Permission to use the /afk and /afks command
+#afk.bypass - Bypass the max player limit for AFK areas and no teleportation delay
+
+#Plugin Placeholders
+#%name% - Name of the spawn/afk area
+#%max% - Maximum number of players for the spawn/afk area
+#%current% - Current number of players in the spawn/afk area
+#%count% - Number of seconds until teleportation
+
+#Spawn options
+spawn-gui: true
+spawn-delay: 5
+cancel-on-move: true
+
+#AFK options
+afk-gui: true
+afk-delay: 5
+afk-cancel-on-move: true
+
+#If enabled, players will be teleported to the spawn when they join the server for the first time or if they don't have a bed spawn set.
+#You can choose which spawn they will be teleported to.
+join:
+  enable: true
+  spawn-name: "spawn1"
+
+#If enabled, players will be teleported to the spawn when they join the server for the first time. This is independent of whether they have a bed spawn set or not.
+#You can choose which spawn they will be teleported to.
+first-join:
+  enabled: true
+  spawn-name: "first-join"
+
+#Respawn Settings
+#If enabled, players will respawn at the spawn location instead of their bed/world spawn
+teleport-on-respawn: true
+#Default spawn for death and respawn teleportation
+default-spawn: "spawn1"
+
+Sounds:
+  teleport-cooldown: "block.note_block.pling"
+  teleport-complete: "entity.enderman.teleport"
+  teleport-cancel: "entity.villager.no"
+  no-permission: "entity.villager.no"
+  reload-success: "entity.player.levelup"
+  click-sound: "ui.button.click"
+  afk-teleport-cooldown: "block.note_block.pling"
+  afk-teleport-complete: "entity.enderman.teleport"
+  afk-teleport-cancel: "entity.villager.no"
+  afk-no-permission: "entity.villager.no"

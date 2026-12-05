@@ -1,0 +1,290 @@
+name: Core
+version: '${project.version}'
+main: exe.gurbaksh.core.CoreManaged
+api-version: '1.21'
+author: Gurbaksh
+folia-supported: true
+provides:
+- Vault
+depend:
+- PlaceholderAPI
+softdepend:
+- LuckPerms
+- WorldGuard
+commands:
+  ah:
+    aliases:
+    - auction
+  ahfastbuytoggle:
+    aliases:
+    - auctionfastbuytoggle
+  ahfastselltoggle:
+    aliases:
+    - auctionfastselltoggle
+  baltop: null
+  billford: null
+  bounty: null
+  combat: null
+  crate:
+    aliases:
+    - crates
+  deathmessages: null
+  chathover:
+    description: Reloads the ChatHover feature configuration
+    usage: /chathover reload
+  discord: {}
+  home:
+    aliases:
+    - homes
+  sethome: null
+  delhome: null
+  keyall: null
+  killreward: null
+  leaderboards:
+    aliases:
+    - leaderboard
+  msg:
+    aliases:
+    - tell
+    - whisper
+    - w
+  reply:
+    aliases:
+    - r
+  msgblock: null
+  msgunblock: null
+  msgtoggle: null
+  media:
+    description: Opens the media rank GUI
+    usage: /media
+    permission: media.use
+  pay: null
+  money:
+    aliases:
+    - bal
+    - balance
+  eco: null
+  paytoggle: null
+  payguitoggle: null
+  rtp: null
+  rtpqueue:
+    aliases:
+    - rtpq
+  rules: null
+  sell: null
+  worth: null
+  sellaxe: null
+  worthtoggle: null
+  sellhistory: null
+  setworth: null
+  settings: null
+  shop:
+    permission: shop.use
+  spawn: null
+  setspawn:
+    permission: spawn.admin
+  delspawn:
+    permission: spawn.admin
+  spawns:
+    permission: spawn.use
+  afk: null
+  setafk:
+    permission: afk.admin
+  delafk:
+    permission: afk.admin
+  afks:
+    permission: afk.use
+  stats: null
+  store: null
+  tpa: null
+  tpahere: null
+  tpaccept: null
+  tpadeny: null
+  tpacancel: null
+  tpatoggle: null
+  tpaheretoggle: null
+  tpagui: null
+  tpaheregui: null
+  tpauto: null
+  team:
+    aliases:
+    - teams
+  tool:
+    aliases:
+    - tools
+    permission: tools.admin
+  help:
+    aliases:
+    - guide
+    permission: help.use
+  nv:
+    description: Toggle persistent NightVision or reload its config
+    usage: /nv [reload]
+  setwarp:
+    usage: /setwarp <name>
+  delwarp:
+    usage: /delwarp <name>
+  warp:
+    usage: /warp <name>
+    aliases:
+    - warps
+
+  spawner:
+    permission: spawner.admin
+    usage: /spawner give <spawner> [amount]
+  enderchest:
+    aliases:
+    - ec
+    - echest
+    usage: /enderchest [reload]
+  endersee:
+    usage: /endersee <player>
+permissions:
+  enderchest.use:
+    default: true
+  enderchest.admin:
+    default: op
+  enderchest.reload:
+    default: op
+  help.use:
+    default: true
+  help.reload:
+    default: op
+  core.warps.admin:
+    default: op
+  core.warps.use:
+    default: true
+  core.warps.bypasscountdown:
+    default: op
+  core.nightvision.use:
+    default: true
+  core.nightvision.reload:
+    default: op
+  core.chathover.reload:
+    default: op
+  auction.admin:
+    default: op
+  auction.fastbuy:
+    default: false
+  auction.fastsell:
+    default: false
+  baltop.use:
+    default: true
+  billford.use:
+    default: true
+  billford.admin:
+    default: op
+  billford.bypass:
+    default: false
+  bounty.use:
+    default: true
+  combat.bypass:
+    default: false
+  crates.admin:
+    default: op
+  crates.use:
+    default: true
+  crates.view:
+    default: false
+  deathmessages.toggle:
+    default: true
+  deathmessages.admin:
+    default: op
+  home.bypass:
+    default: op
+  home.others:
+    default: op
+  keyall.admin:
+    default: op
+  leaderboards.use:
+    default: true
+  leaderboards.reload:
+    default: op
+  msg.use:
+    default: true
+  media.use:
+    default: true
+  order.use:
+    default: true
+  order.admin:
+    default: op
+    children:
+      order.use: true
+  paycore.admin:
+    default: op
+  paycore.bal.other:
+    default: op
+  paycore.paytoggle:
+    default: true
+  paycore.payguitoggle:
+    default: true
+  rtp.use:
+    default: true
+  rtp.admin:
+    default: op
+  rtp.bypass:
+    default: op
+  sell.use:
+    default: true
+  sell.sellaxe:
+    default: op
+  sell.setworth:
+    default: op
+  sell.vip:
+    default: false
+  sell.history.other:
+    default: op
+  sell.reset:
+    default: op
+  sell.admin:
+    default: op
+    children:
+      sell.sellaxe: true
+      sell.use: true
+      sell.setworth: true
+      sell.history.other: true
+      sell.reset: true
+  shards.admin:
+    default: op
+  shards.use:
+    default: true
+  shards.vip:
+    default: false
+  shop.admin:
+    default: op
+    children:
+      shop.add: true
+      shop.remove: true
+      shop.addshop: true
+      shop.removeshop: true
+      shop.use: true
+  shop.use:
+    default: true
+  shop.add:
+    default: op
+  shop.remove:
+    default: op
+  shop.addshop:
+    default: op
+  shop.removeshop:
+    default: op
+  spawn.use:
+    default: true
+  spawn.admin:
+    default: op
+  spawn.bypass:
+    default: false
+  afk.use:
+    default: true
+  afk.admin:
+    default: op
+  afk.bypass:
+    default: false
+  stats.use:
+    default: true
+  tpa.admin:
+    default: op
+  team.admin:
+    default: op
+  team.home.bypass:
+    default: false

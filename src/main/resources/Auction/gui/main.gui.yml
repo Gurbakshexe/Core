@@ -1,0 +1,96 @@
+main-gui:
+  auction-slots: [0-44]
+  title: "&8ᴀᴜᴄᴛɪᴏɴ (Page %current_page%)"
+  size: 54
+
+#Update interval for the GUI in ticks (20 ticks = 1 second)
+auto-update-ticks: 1200
+
+previous-page:
+  slot: 45
+  material: ARROW
+  name: '&#00fc88ᴘʀᴇᴠɪᴏᴜꜱ'
+  lore:
+    - '&fClick to go to the previous page'
+
+refresh:
+  slot: 49
+  material: ANVIL
+  name: '&#00fc88ᴀᴜᴄᴛɪᴏɴ'
+  lore:
+    - '&fClick to refresh'
+
+next-page:
+  slot: 53
+  material: ARROW
+  name: '&#00fc88ɴᴇxᴛ'
+  lore:
+    - '&fClick to go to the next page'
+
+sort:
+    material: CAULDRON
+    slot: 47
+    name: "&#00fc88ꜱᴏʀᴛ"
+    lore:
+      - "&fClick to change the sorting"
+    active_prefix: "&#00fc88● "
+    inactive_prefix: "&f● "
+    keys:
+       - "highest_price"
+       - "lowest_price"
+       - "last_listed"
+       - "recently_listed"
+    options:
+      - "Highest Price"
+      - "Lowest Price"
+      - "Last Listed"
+      - "Recently Listed"
+
+filter:
+  material: HOPPER
+  slot: 48
+  name: "&#00fc88ꜰɪʟᴛᴇʀ"
+  lore:
+    - "&fClick to change the filter"
+  active_prefix: "&#00fc88● "
+  inactive_prefix: "&f● "
+  keys:
+    - "all"
+    - "blocks"
+    - "tools"
+    - "food"
+    - "combat"
+    - "potions"
+    - "books"
+    - "ingredients"
+    - "utilities"
+  options:
+    - "All"
+    - "Blocks"
+    - "Tools"
+    - "Food"
+    - "Combat"
+    - "Potions"
+    - "Books"
+    - "Ingredients"
+    - "Utilities"
+
+my-items:
+  slot: 51
+  material: CHEST
+  name: '&#00fc88ʏᴏᴜʀ ɪᴛᴇᴍꜱ'
+  lore:
+    - '&fClick to view the items you have listed'
+
+search:
+   material: OAK_SIGN
+   slot: 50
+   name: "&#00fc88sᴇᴀʀᴄʜ"
+   lore:
+     - "&fClick to search"
+
+#Item-Lore for each auction item
+auction-item-lore:
+  - '&fPrice: &#00fc88$%price%'
+  - '&fSeller: &#00fc88%seller%'
+  - '&fTime left: &#00fc88%expires%'

@@ -1,0 +1,50 @@
+#permissions
+#auction.admin - Admin permission for the Auction House
+#auction.fastbuy - Permission to use the fast buy mode
+#auction.fastsell - Permission to use the fast sell mode
+#auction.limit.1-44 - Permission how many auctions a player can create
+
+#Economy Settings
+economy:
+  provider: VAULT
+  currency-format: '#,##0.##'
+  abbreviations:
+    enabled: true #Accept 100k, 10k, 1m, etc... in the sign of price.
+    formats:
+      - K
+      - M
+      - B
+      - T
+
+auction:
+  #Time duration for each auction in hours
+  duration-hours: 24
+  #Taxe percentage on each sale
+  fee-percentage: 0
+  #lowest auction price
+  minimum-price: 1.0
+  #highest auction price
+  maximum-price: 1.0E9
+  #Auction expire check interval in seconds
+  expire-check-interval: 60
+
+blacklist-items:
+  - BEDROCK
+
+chat-input:
+  SignAPI: true
+  ChatAPI: false
+
+sign-gui:
+  - ''
+  - ↑↑↑↑↑↑↑↑↑↑↑↑↑
+  - '   Item    '
+  - '             '
+
+sounds:
+  click-sound: ui.button.click
+  inventory-full-sound: entity.villager.no
+  reload-sound: entity.player.levelup
+  item-sold-sound: entity.player.levelup
+  item-bought-sound: entity.player.levelup
+  blacklisted-sound: block.anvil.destroy

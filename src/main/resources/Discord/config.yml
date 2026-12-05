@@ -1,0 +1,17 @@
+#permissions
+#discord.reload - Allows the player to reload the config with /discord reload
+
+message:
+  reload:
+    - "&aReloaded the config"
+  discord:
+    - "&#00A4FCᴊᴏɪɴ ᴛʜᴇ ꜱᴍᴘ ᴄᴏᴍᴍᴜɴɪᴛʏ"
+    - "&#00A4FC• &f&n%link%"
+  link: "https://discord.gg/yourserver"
+
+sounds:
+  pling:
+    enabled: true
+    sound: "minecraft:block.note_block.pling"
+    volume: 0.5
+    pitch: 1.0

@@ -1,0 +1,74 @@
+gui:
+  rows: 4
+  title: "&8ᴍʏ sᴛᴀᴛs"
+  title-other: "%player_name% &8sᴛᴀᴛs"
+items:
+  money:
+    material: EMERALD
+    name: "&#00fc88ᴍᴏɴᴇʏ"
+    slot: 10
+    lore:
+      - "&7%holorams_balance_me_formatted%"
+
+  shards:
+    material: AMETHYST_SHARD
+    name: "&#00fc88ꜱʜᴀʀᴅꜱ"
+    slot: 11
+    lore:
+      - "&7%shards_short%"
+
+  kills:
+    material: DIAMOND_SWORD
+    name: "&#00fc88ᴋɪʟʟꜱ"
+    slot: 12
+    lore:
+      - "&7%holorams_kills_me_formatted%"
+
+  deaths:
+    material: SKELETON_SKULL
+    name: "&#00fc88ᴅᴇᴀᴛʜꜱ"
+    slot: 13
+    lore:
+      - "&7%holorams_deaths_me_formatted%"
+
+  playtime:
+    material: CLOCK
+    name: "&#00fc88ᴘʟᴀʏᴛɪᴍᴇ"
+    slot: 14
+    lore:
+      - "&7%holorams_playtime_me_formatted%"
+
+  blocks_placed:
+    material: STONE
+    name: "&#00fc88ʙʟᴏᴄᴋꜱ ᴘʟᴀᴄᴇᴅ"
+    slot: 15
+    lore:
+      - "&7%holorams_blocks_placed_me_formatted%"
+
+  blocks_broken:
+    material: COBBLESTONE
+    name: "&#00fc88ʙʟᴏᴄᴋꜱ ʙʀᴏᴋᴇɴ"
+    slot: 16
+    lore:
+      - "&7%holorams_blocks_broken_me_formatted%"
+
+  mobs_killed:
+    material: ZOMBIE_HEAD
+    name: "&#00fc88ᴍᴏʙꜱ ᴋɪʟʟᴇᴅ"
+    slot: 19
+    lore:
+      - "&7%holorams_mobs_killed_me_formatted%"
+
+  money_spent_on_shop:
+    material: gold_nugget
+    name: "&#00fc88ᴍᴏɴᴇʏ ꜱᴘᴇɴᴛ ᴏɴ sʜᴏᴘ"
+    slot: 20
+    lore:
+      - "&7%shop_formatted_total%"
+
+  money_made_on_sell:
+    material: iron_nugget
+    name: "&#00fc88ᴍᴏɴᴇʏ ᴍᴀᴅᴇ ᴏɴ /sᴇʟʟ"
+    slot: 21
+    lore:
+      - "&7%sell_formatted_total%"

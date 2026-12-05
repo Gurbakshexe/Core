@@ -1,0 +1,29 @@
+#permissions
+#msg.reload
+#msg.use
+
+#Plugin Placeholders
+#None
+
+messages:
+  no-permission: "&cYou do not have permission to perform this action"
+  plugin-reloaded: "&#0bf52bDonutMSG has been reloaded!"
+  blocked: "&fYou have blocked &#00a3fb%player% &ffrom texting you"
+  unblocked: "&fYou have unblocked &#00a3fb%player% &ffrom texting you"
+  msg-normal: "&#00a3fb%sender% &8&l-> &#00a3fb%receiver%: &f%message%"
+  msg-blocked: "&fYou cant send messages to &#00a3fb%player% &fbecause they have &cblocked &fyou"
+  msg-toggle-on: "&fYou have &#00a3fbenabled &ftext Private Messages"
+  msg-toggle-off: "&fYou have &#00a3fbdisabled &ftext Private Messages"
+  msg-toggle-player: "&#00a3fb%player% &fhas &#00a3fbPrivate Messages disabled. &fTry again later"
+  usage-msg: "&cUsage: /msg <player> <message>"
+  usage-msgblock: "&cUsage: /msgblock <player>"
+  usage-msgunblock: "&cUsage: /msgunblock <player>"
+  self-message: "&cYou cannot message yourself"
+  self-block: "&cYou cannot block yourself"
+  no-target: "&cPlayer not found"
+
+tab-suggestions:
+  msg:
+    - "<message>"
+  reply:
+    - "<message>"

@@ -1,0 +1,55 @@
+#Here you can change all the messages and actions bars of the plugin
+
+#Placeholder for the messages:
+#%player% - Player Name
+#%shards% - Amount of shards
+#%shards_send% - Amount of shards to send
+#%shards_given% - Amount of shards given
+#%shards_taken% - Amount of shards taken
+#%shards_received% - Amount of shards received
+#%shards_set% - Amount of shards set
+#%target_player% - Target Player Name
+
+#Here you can change the prefix of the plugin
+prefix-enable: true
+prefix: "&#A303F9ꜱʜᴀʀᴅꜱ &7» "
+
+#General Messages
+no-permission: '&c&cYou have no permission for that!'
+player-only: 'Only Players can use this command!'
+player-not-found: "&cPlayer not found"
+reload-success: '&#00FF00Shards reloaded success!'
+invalid-number: "&cInvaild number!"
+not-enough-shards: "&cThat player does not have enough shards!"
+not-enough-money: "&cYou have not enough money!"
+max-level-reached: "&cYou reached the max shards level!"
+self-pay: "&cYou can´t give ur self shards!"
+economy-not-available: "&cThe economy system is not available!"
+
+#Booster Messages
+booster-item-received: "&fYou received a &#A303F9%amount%x &fShards Booster for &#A303F9%time% &fhours!"
+booster-expired: "&cYour Shards Booster has expired!"
+booster-activated: "&fYour Shards Booster is now active for &#A303F9%time%&f hours!"
+booster-remaining: "&fYour Shards Booster is active for another &#A303F9%time%&f!"
+
+#Payment Messages
+shard-recieved: "&7You received &#A303F9+%shards_added% shards!"
+shards-balance: "&fBalance: &#A303F9%shards_short%"
+shards-given: "&fYou gave &#A303F9%shards_given% shards &fto &#00FF00%player%!"
+shards-taken: "&fYou took &#A303F9%shards_taken% shards &ffrom &#00FF00%player%!"
+shards-set: "&fYou set the shards of &#00FF00%player% &fto &#A303F9%shards_set%&f!"
+clear-all-success: "&aSuccessfully cleared all shards and levels from all players!"
+
+#Command Messages
+command-usage: |
+  &#A303F9&lSHARDS
+  &#A303F9➤ &f/shards
+
+#Admin help Messages
+command-usage-admin: |
+  &#FF0000&lSHARDS ADMIN
+  &#FF0000➤ &f/shards reload
+  &#FF0000➤ &f/shards give <player> <amount>
+  &#FF0000➤ &f/shards take <player> <amount>
+  &#FF0000➤ &f/shards set <player> <amount>
+  &#FF0000➤ &f/shards booster <player> <time> <amount>

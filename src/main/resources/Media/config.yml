@@ -1,0 +1,74 @@
+#permissions
+#media.use - Permission to use /media
+#media.reload - Permission to use /media reload
+
+# Media GUI settings
+
+gui:
+  title: "ᴍᴇᴅɪᴀ ʀᴀɴᴋ"
+  rows: 3
+
+# Optional GUI filler
+
+fill:
+  enabled: false
+  material: "BLACK_STAINED_GLASS_PANE"
+  name: " "
+
+# You can add as many media rank items as you want.
+
+# Copy one section, give it a different key, and choose another slot.
+
+# Hex colors are supported with the format &#RRGGBB.
+
+media-ranks:
+  media:
+    enabled: true
+    slot: 13
+    material: "LEATHER_HELMET"
+    leather-color: "#FF69B4"
+    name: "&#FF55FF📹 ᴍᴇᴅɪᴀ ʀᴀɴᴋ"
+    click-command: "/discord"
+    lore:
+      - "&#FF55FFRequirements: &d(only one needed)"
+      - "&f- 25 average viewers on a Stream"
+      - "&f- 5k Views on a YouTube Video"
+      - "&f- 25k views on a TikTok"
+      - "&f- 50k views on a YouTube Short"
+      - ""
+      - "&#FF55FFReminders:"
+      - "&7- Must have the IP on screen"
+      - "&7- Must be from the new season"
+      - "&7- Create ticket in discord for the rank"
+      - "&7- It lasts 90 days and has all top rank perks"
+
+# Example second rank - remove the # characters and edit it if needed.
+
+# creator:
+
+# enabled: true
+
+# slot: 15
+
+# material: "LEATHER_HELMET"
+
+# leather-color: "#55FFFF"
+
+# name: "&#55FFFF&lCREATOR RANK"
+
+# click-command: "ticket create creator"
+
+# lore:
+
+# - "&fPut your requirements here."
+
+messages:
+  reload: "&aConfig reloaded"
+  no-permission: "&cYou do not have permission to do that!"
+  only-player: "&cOnly players can open the media GUI."
+  usage: "&cUsage: /media [reload]"
+
+sounds:
+  open: "UI_BUTTON_CLICK"
+  click: "UI_BUTTON_CLICK"
+  reload: "ENTITY_PLAYER_LEVELUP"

@@ -1,0 +1,59 @@
+#permissions
+#none
+
+#Plugin Placeholders
+#%holorams_balance_name_1-100%
+#%holorams_balance_amount_1-100%
+#%holorams_balance_amount_1-100_formatted%
+#%holorams_playtime_name_1-100%
+#%holorams_playtime_amount_1-100%
+#%holorams_playtime_amount_1-100_formatted%
+#%holorams_mobs_killed_name_1-100%
+#%holorams_mobs_killed_amount_1-100%
+#%holorams_mobs_killed_amount_1-100_formatted%
+#%holorams_deaths_name_1-100%
+#%holorams_deaths_amount_1-100%
+#%holorams_deaths_amount_1-100_formatted%
+#%holorams_kills_name_1-100%
+#%holorams_kills_amount_1-100%
+#%holorams_kills_amount_1-100_formatted%
+#%holorams_balance_position%
+#%holorams_playtime_position%
+#%holorams_mobs_killed_position%
+#%holorams_deaths_position%
+#%holorams_kills_position%
+#%holorams_balance_me%
+#%holorams_playtime_me%
+#%holorams_mobs_killed_me%
+#%holorams_deaths_me%
+#%holorams_kills_me%
+#%holorams_balance_me_formatted%
+#%holorams_playtime_me_formatted%
+#%holorams_mobs_killed_me_formatted%
+#%holorams_deaths_me_formatted%
+#%holorams_kills_me_formatted%
+#%holorams_player_name%
+#%holorams_blocks_placed_name_1-100%
+#%holorams_blocks_placed_amount_1-100%
+#%holorams_blocks_placed_amount_1-100_formatted%
+#%holorams_blocks_placed_position%
+#%holorams_blocks_placed_me%
+#%holorams_blocks_placed_me_formatted%
+#%holorams_blocks_broken_name_1-100%
+#%holorams_blocks_broken_amount_1-100%
+#%holorams_blocks_broken_amount_1-100_formatted%
+#%holorams_blocks_broken_position%
+#%holorams_blocks_broken_me%
+#%holorams_blocks_broken_me_formatted%
+
+amount-format:
+  k: "K"
+  m: "M"
+  b: "B"
+  t: "T"
+playtime-format:
+  d: "d"
+  h: "h"
+  m: "m"
+n/a:
+  - "N/A"

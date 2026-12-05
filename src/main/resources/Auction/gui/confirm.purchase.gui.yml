@@ -1,0 +1,26 @@
+confirm-purchase-gui:
+  title: '&8ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀꜱᴇ'
+  size: 27
+
+confirm:
+  slot:
+    - 15
+  material: LIME_STAINED_GLASS_PANE
+  name: '&#04fc04ᴄᴏɴғɪʀᴍ'
+  lore:
+    - '&fClick to buy'
+
+item:
+  slot: 13
+  lore:
+    - '&fPrice: &#00fc88$%price%'
+    - '&fSeller: &#00fc88%seller%'
+    - '&fTime Left: &#00fc88%time_left%'
+
+cancel:
+  slot:
+    - 11
+  material: RED_STAINED_GLASS_PANE
+  name: '&#fc0404ᴄᴀɴᴄᴇʟ'
+  lore:
+    - '&fClick to cancel'

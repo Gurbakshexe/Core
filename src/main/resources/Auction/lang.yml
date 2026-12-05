@@ -1,0 +1,52 @@
+#Here you can change all the messages and actions bars of the plugin
+
+#Here you can change the prefix of the plugin
+prefix-enable: false
+prefix: "&#00fc88ᴀᴜᴄᴛɪᴏɴ &7» "
+
+chat-broadcast:
+  enable: true
+  message: "&#00fc88ᴀᴜᴄᴛɪᴏɴ &7» &#00fc88%player% &fhas listed &a%amount% %item% &ffor &#00fc88%price% &fon the auction house &7(/ah)"
+
+messages:
+  auction-created: "&fAuction successfully created for &#00fc88%price%&f!"
+  item-bought: "&fYou bought &a%amount% %item% &ffrom the auction house for &#00fc88%price%&f!"
+  item-sold: "&#00fc88%player% &fbought your &a%amount% %item% for &#00fc88%price%&f!"
+  config-reloaded: "&#0bf52bPlugin reloaded!"
+  auction-removed: "&#00fc88You successfully removed the item from the auction house!"
+  item-returned: "&fYour item &a%item% &fhas been returned to you!"
+  price-too-low: '&fThe price you set is below the minimum of &#00fc88%amount%&f!'
+  price-too-high: '&fThe price you set is above the maximum of &#00fc88%amount%&f!'
+  invalid-price: '&cInvalid number!'
+  not-enough-money: '&cYou do not have enough money!'
+  item-not-found: '&cItem not found!'
+  inventory-full: '&cYour inventory is full!'
+  limit-reached: '&fYou have reached the auction limit! &#00fc88(%current%/%limit%)&f!'
+  no-permission: '&cYou do not have permission to use this command!'
+  player-only: 'You must be a player to use this command!'
+  no-item-in-hand: "&cYou must hold an item in your hand!"
+  own-auction: "&cYou cannot buy your own auction!"
+  auction-already-sold: '&cThis auction has already been sold!'
+  expired: "&fYour &a%amount% %item% &fexpired on &#00fc88%date%&f!"
+  no-transactions-found: '&cNo transactions found!'
+  search: '&cType the item name or ID to search for!'
+  search-cancelled: '&cSearch cancelled!'
+  offline-auction-sold: '&fYour &a%amount% %item% &fwas sold while you were offline for &#00fc88%price%&f!'
+  blacklisted-item: '&cYou cannot sell this item on the auction house!'
+  fast-sell-on: '&aFast sell mode enabled!'
+  fast-sell-off: '&cFast sell mode disabled!'
+  fast-buy-on: '&aFast buy mode enabled!'
+  fast-buy-off: '&cFast buy mode disabled!'
+
+help:
+  - '&#00fc88&lAUCTION'
+  - '&#00fc88➤ &f/ah'
+  - '&#00fc88➤ &f/ah view <player>'
+  - '&#00fc88➤ &f/ah sell <price>'
+  - '&#00fc88➤ &f/ah search <item>'
+  - '&#00fc88➤ &f/ah fastbuy'
+  - '&#00fc88➤ &f/ah history'
+admin-help:
+  - '&#00fc88&lAUCTION ADMIN'
+  - '&#00fc88➤ &f/ah reload'
+  - '&#00fc88➤ &f/ah history <player>'

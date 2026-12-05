@@ -1,0 +1,66 @@
+confirm-rules:
+  rows: 3
+  title: "&8ʀᴜʟᴇꜱ ᴄᴏɴꜰɪʀᴍ"
+
+options:
+  first-join: false
+
+items:
+  confirm:
+    slot: 16
+    material: LIME_STAINED_GLASS_PANE
+    displayname: '&#04fc04ᴄᴏɴғɪʀᴍ'
+    lore:
+      - "&fClick to confirm the rules"
+
+  rules_1:
+    material: KNOWLEDGE_BOOK
+    slot: 12
+    displayname: "&#12B5F5Server Rules"
+    lore:
+      - "&#12B5F5⏺ &fNo Hacked Clients"
+      - "&#12B5F5⏺ &fNo Movement Mods"
+      - "&#12B5F5⏺ &fNo Inventory Mods"
+      - "&#12B5F5⏺ &fNo Health Indicators"
+      - "&#12B5F5⏺ &fNo Radar"
+      - "&#12B5F5⏺ &fNo Freecam"
+      - "&#12B5F5⏺ &fNo Auto Place"
+      - "&#12B5F5⏺ &fNo Easy Place"
+      - "&#12B5F5⏺ &fNo Macros or Scripts"
+      - "&#12B5F5⏺ &fNo Abusing bugs"
+      - "&#12B5F5⏺ &fNo Using abuse methods"
+      - "&#12B5F5⏺ &fNo Irl trading"
+      - "&#12B5F5⏺ &fNo Invite Rewards"
+      - "&#12B5F5⏺ &fNo Cross Server Trading"
+      - "&#12B5F5⏺ &fNo Finding or Using the seed"
+      - "&#12B5F5⏺ &fNo Using More Than 5 Accounts"
+      - "&#12B5F5⏺ &fNo Mouse Tweaks / Scrollers"
+      - "&#12B5F5⏺ &fNo Nitro Boost Rewards"
+      - "&#12B5F5⏺ &fNo Crafting Modifications"
+
+  rules_2:
+    material: KNOWLEDGE_BOOK
+    slot: 14
+    displayname: "&#12B5F5Chat Rules"
+    lore:
+      - "&#12B5F5⏺ &fNo Spamming or getting others to spam"
+      - "&#12B5F5⏺ &fNo Harassing"
+      - "&#12B5F5⏺ &fNo Advertising or Promotion"
+      - "&#12B5F5⏺ &fNo Discrimination or Hate Speech"
+      - "&#12B5F5⏺ &fNo Death Threats"
+      - "&#12B5F5⏺ &fNo Sharing Others Private Information"
+      - "&#12B5F5⏺ &fNo Pretending to be someone else"
+      - "&#12B5F5⏺ &fNo Ban Evasion"
+      - "&#12B5F5⏺ &fNo Lying to Staff Members"
+      - "&#12B5F5⏺ &fReport All Bugs, Glitches, and Cheaters"
+
+  decline:
+    slot: 10
+    material: RED_STAINED_GLASS_PANE
+    displayname: '&#fc0404ᴄᴀɴᴄᴇʟ'
+    lore:
+      - "&fClick to deny the rules"
+
+kick-screen:
+  - "&#00F2FC&lSMP Rules"
+  - "&#FF0000You must accept the rules to play on this server!"

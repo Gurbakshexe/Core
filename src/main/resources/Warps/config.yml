@@ -1,0 +1,12 @@
+teleport_countdown: 5
+messages-chat: false
+messages-action-bar: true
+countdown-bypass-worlds:
+  - spawn
+  - spawn2
+
+sounds:
+  enable: true
+  teleport_start: ENTITY_EXPERIENCE_ORB_PICKUP
+  teleport_cancel: BLOCK_NOTE_BLOCK_BASS
+  teleport_success: ENTITY_ENDERMAN_TELEPORT

@@ -1,0 +1,37 @@
+#permissions
+#killreward.reload - Permission to reload the plugin
+
+reward-commands:
+  - "eco give %player% 100k"
+  - "shards give %player% 1000"
+
+messages:
+  no-permission: '&cYou have no permission for that!'
+  player-only: 'Only Players can use this command!'
+  plugin-reloaded: '&aKillReward has been reloaded!'
+
+cooldown:
+  enabled: true
+  time: 60 #Cooldown Time in Minutes
+
+#Reward Messages
+kill-reward:
+  module:
+    chat:
+      enabled: true
+      message:
+        - "&#FF0000&lKILL REWARD"
+        - "&f➤ &a+100k Money"
+        - "&f➤ &#A303F9+1000 Shards"
+    actionbar:
+      enabled: false
+      message:
+        - ""
+    title:
+      enabled: true
+      message:
+        - "&#FF0000☠ %player% Eliminated"
+    subtitle:
+      enabled: false
+      message:
+        - ""

@@ -1,0 +1,25 @@
+confirm-listing-gui:
+  title: '&8ᴄᴏɴꜰɪʀᴍ ʟɪꜱᴛɪɴɢ'
+  size: 27
+
+confirm:
+  slot:
+    - 15
+  material: LIME_STAINED_GLASS_PANE
+  name: '&#04fc04ᴄᴏɴғɪʀᴍ'
+  lore:
+    - '&fClick to sell'
+
+item:
+  slot: 13
+  lore:
+    - '&fYou are going to sell'
+    - '&fthis item for &#00fc88$%price%'
+
+cancel:
+  slot:
+    - 11
+  material: RED_STAINED_GLASS_PANE
+  name: '&#fc0404ᴄᴀɴᴄᴇʟ'
+  lore:
+    - '&fClick to cancel the sale'

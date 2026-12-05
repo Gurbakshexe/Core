@@ -1,0 +1,24 @@
+#permissions
+#paycore.admin - Admin Permission
+
+#Plugin Placeholders
+#none
+
+#Economy Settings
+economy:
+  provider: VAULT
+  currency-format: "#,##0.##"
+  abbreviations:
+    enabled: true #Accept 100k, 10k, 1m, etc... in the sign of price.
+    formats:
+      - 'K'
+      - 'M'
+      - 'B'
+      - 'T'
+
+#options
+default-balance: 0
+
+sounds:
+  click-sound: "UI_BUTTON_CLICK"
+  pay-sound: "ENTITY_PLAYER_LEVELUP"

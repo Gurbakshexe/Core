@@ -1,0 +1,67 @@
+Gui_Title: "#545657%amount% sᴋᴇʟᴇᴛᴏɴ sᴘᴀᴡɴᴇʀs"
+
+#How often the spawner generates items.
+#Example: 60 = Spawner generates items 1x every 60s
+Generation_Speed: 60 #seconds
+
+#Formatting for adding new/other material into spawner:
+# - "Material:<Amount per Tick>:<sell price>"
+Generated_Items:
+  - "BONE:5:8"
+  - "ARROW:4:6"
+
+SpawnerItem_name: "&dSpawner"
+SpawnerItem_lore:
+  - "&7Skeleton"
+
+#AntiESP radius in blocks
+AntiESP_radius: 15
+
+#Maximal Stacks of items in every page
+Stacks_per_page: 45
+
+#Basic max storage for 1 Spawner
+Spawner_storage: 9999
+
+#Sellall button
+SellAll:
+  slot: 48
+  Name: "#ff0000sᴇʟʟ ᴀʟʟ"
+  Material: GOLD_INGOT
+  lore:
+    - "&fClick to sell all mob drops!"
+
+#Dropall button
+DropAll:
+  slot: 50
+  Name: "#00fc88ᴅʀᴏᴘ ʟᴏᴏᴛ"
+  Material: DROPPER
+  lore:
+    - "&fClick to drop all loot on the page"
+
+#Info button
+Storage_list: "#00fc88%amount% &f%item%"
+Info:
+  slot: 49
+  Name: "#00fc88%amount% sᴋᴇʟᴇᴛᴏɴ sᴘᴀᴡɴᴇʀs"
+  Material: SKELETON_SKULL
+  lore:
+    - "%storage_list%"
+    - "#00fc88(%filled_percent%% filled)"
+
+
+#Previous_Page button
+Previous_Page:
+  slot: 45
+  Name: "#00fc88ʟᴀꜱᴛ ᴘᴀɢᴇ"
+  Material: ARROW
+  Lore:
+    - "&fClick to get on the previous page"
+
+#Next_Page button
+Next_Page:
+  slot: 53
+  Name: "#00fc88ɴᴇxᴛ ᴘᴀɢᴇ"
+  Material: ARROW
+  Lore:
+    - "&fClick to get on the next page"

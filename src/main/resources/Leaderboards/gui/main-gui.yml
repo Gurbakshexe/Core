@@ -1,0 +1,53 @@
+main:
+  title: "&8ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅꜱ"
+  rows: 3
+  items:
+    money:
+      enabled: true
+      slot: 10
+      material: EMERALD
+      display-name: "&#04fc84ᴍᴏɴᴇʏ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+      lore:
+        - "&fClick to view the ᴍᴏɴᴇʏ leaderboard"
+    deaths:
+      enabled: true
+      slot: 11
+      material: SKELETON_SKULL
+      display-name: "&#04fc84ᴅᴇᴀᴛʜꜱ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+      lore:
+        - "&fClick to view the ᴅᴇᴀᴛʜꜱ leaderboard"
+    playtime:
+      enabled: true
+      slot: 12
+      material: CLOCK
+      display-name: "&#04fc84ᴘʟᴀʏᴛɪᴍᴇ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+      lore:
+        - "&fClick to view the ᴘʟᴀʏᴛɪᴍᴇ leaderboard"
+    blocks-placed:
+      enabled: true
+      slot: 13
+      material: STONE
+      display-name: "&#04fc84ʙʟᴏᴄᴋꜱ ᴘʟᴀᴄᴇᴅ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+      lore:
+        - "&fClick to view the ʙʟᴏᴄᴋꜱ ᴘʟᴀᴄᴇᴅ leaderboard"
+    blocks-broken:
+      enabled: true
+      slot: 14
+      material: COBBLESTONE
+      display-name: "&#04fc84ʙʟᴏᴄᴋꜱ ʙʀᴏᴋᴇɴ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+      lore:
+        - "&fClick to view the ʙʟᴏᴄᴋꜱ ʙʀᴏᴋᴇɴ leaderboard"
+    mobs-killed:
+      enabled: true
+      slot: 15
+      material: ZOMBIE_HEAD
+      display-name: "&#04fc84ᴍᴏʙꜱ ᴋɪʟʟᴇᴅ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+      lore:
+        - "&fClick to view the ᴍᴏʙꜱ ᴋɪʟʟᴇᴅ leaderboard"
+    player-kills:
+      enabled: true
+      slot: 16
+      material: DIAMOND_SWORD
+      display-name: "&#04fc84ᴘʟᴀʏᴇʀ ᴋɪʟʟꜱ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ"
+      lore:
+        - "&fClick to view the ᴘʟᴀʏᴇʀ ᴋɪʟʟꜱ leaderboard"

@@ -1,0 +1,17 @@
+#permissions
+#store.reload - Allows the player to reload the config with /discord reload
+
+message:
+  reload:
+    - "&aReloaded the config!"
+  store:
+    - "&#E0E319ᴠɪꜱɪᴛ ᴏᴜʀ ꜱᴛᴏʀᴇ"
+    - "&#E0E319• &f&n%link%"
+  link: "https:/yourstore.com"
+
+sounds:
+  pling:
+    enabled: true
+    sound: "minecraft:block.note_block.pling"
+    volume: 0.5
+    pitch: 1.0

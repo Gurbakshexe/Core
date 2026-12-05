@@ -1,0 +1,107 @@
+#permissions
+#help.reload - Allows you to reload the plugin config
+
+#The main command help will always be registered
+command-aliases:
+  - guide
+
+title: "&8Server Info"
+rows: 3
+items:
+  1:
+    item: "LANTERN"
+    slot: 10
+    cmd: "rules"
+    name: "&#13c3f5ExampleSMP"
+    lore:
+      - "&fBuild a base, fight players,"
+      - "&fand become the richest."
+      - ""
+      - "&#13c3f5PVP: &cEnabled"
+      - "&#13c3f5Difficulty: &cHard"
+      - "&#13c3f5keepInventory: &cFalse"
+
+  2:
+    item: "GOLD_INGOT"
+    slot: 11
+    cmd: "economy"
+    name: "&#13c3f5Economy"
+    lore:
+      - "&fYou can earn server money by selling items in game."
+      - "&fThis allows you to buy better things like armor and pvp gear."
+      - ""
+      - "&#13c3f5cmds: &f/sell and /auction"
+
+  3:
+    item: "BOOK"
+    slot: 12
+    cmd: "rules"
+    name: "&#13c3f5Rules"
+    lore:
+      - "&fTo keep the community safe, everyone must"
+      - "&ffollow the rules or be subject to punishment."
+      - ""
+      - "&#13c3f5cmd: &f/rules"
+
+  4:
+    item: "CLOCK"
+    slot: 13
+    cmd: "leaderboards"
+    name: "&#13c3f5Leaderboards"
+    lore:
+      - "&fLook at the top players and"
+      - "&fcompete for the top spots."
+      - ""
+      - "&#13c3f5cmd: &f/leaderboards"
+
+  5:
+    item: "AMETHYST_SHARD"
+    slot: 14
+    cmd: "afk"
+    name: "&#13c3f5AFK Shards"
+    lore:
+      - "&fYou can earn shards by sitting idle, then"
+      - "&fbuy things like spawners, keys, and more."
+      - "&fitems in the shard shop."
+      - ""
+      - "&#13c3f5cmd: &f/afk"
+
+
+  6:
+    item: "GRAY_DYE"
+    slot: 15
+    cmd: "settings"
+    name: "&#13c3f5Settings"
+    lore:
+      - "&fYou can change certain settings"
+      - "&fbased on your preferences."
+      - ""
+      - "&#13c3f5cmd: &f/settings"
+
+  7:
+    item: "OAK_SAPLING"
+    slot: 16
+    cmd: "rtp"
+    name: "&#13c3f5Random Teleport"
+    lore:
+      - "&fUse the random teleport"
+      - "&fto get far away from spawn"
+      - ""
+      - "&#13c3f5Overworld: &f175k x 175k"
+      - "&#13c3f5Nether: &f7.5k x 7.5k"
+      - "&#13c3f5End: &f225k x 225k"
+      - ""
+      - "&#13c3f5cmd: &f/rtp"
+
+messages:
+  reload: "&aConfig reloaded!"
+  no-perm: "&cYou do not have permission to do that!"
+  only-player: "&cOnly players can use this"
+
+sounds:
+  gui-click:
+    sound: "minecraft:ui.button.click"
+  reload:
+    sound: "minecraft:entity.player.levelup"
+  no-perm:
+    sound: "minecraft:entity.villager.no"

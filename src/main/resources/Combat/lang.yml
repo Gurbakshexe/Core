@@ -1,0 +1,15 @@
+messages:
+  no-permission: "&cYou don't have permission for this!"
+  player-only: "&cOnly players can use this command!"
+  reload-success: "&aCombat has been reloaded!"
+
+actionbar:
+  combat: "&fCombat: &#00A4FC%time%s"
+  combat-end: "&aYou are no longer in combat"
+  enderpearl-blocked: "&cYou can't use ender pearls here!"
+  item-blocked: "&cYou can't use this item in combat!"
+  command-blocked: "&cYou can't use this command in combat!"
+
+placeholder:
+  in-combat: "Combat"
+  not-in-combat: "Safe"
