@@ -96,144 +96,116 @@ TabCompleter {
         return number * multiplier;
     }
 
-    /*
-     * Unable to fully structure code
-     */
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
+            this.openMainGui(sender);
+            return true;
+        }
+        switch (args[0].toLowerCase()) {
+            case "add":
+                return this.handleAdd(sender, args);
+            case "reload":
+                return this.handleReload(sender);
+            default:
+                this.openMainGui(sender);
+                return true;
+        }
+    }
+
+    private void openMainGui(CommandSender sender) {
+        if (sender instanceof Player) {
+            new BountyGUI(this.plugin, (Player)sender, this.signManager).open();
+        } else {
+            sender.sendMessage(ColorUtils.color(this.plugin.getConfigManager().getMessage("player-only")));
+        }
+    }
+
+    private boolean handleReload(CommandSender sender) {
+        if (!sender.hasPermission("bounty.reload")) {
             if (sender instanceof Player) {
-                new BountyGUI(this.plugin, (Player)sender, this.signManager).open();
-            } else {
-                sender.sendMessage(ColorUtils.color(this.plugin.getConfigManager().getMessage("player-only")));
+                MessageUtils.sendMessage((Player)sender, this.plugin.getConfigManager().getMessage("no-permission"));
+                this.plugin.getSoundManager().playSound((Player)sender, "no-perm");
             }
             return true;
         }
-        var5_5 = args[0].toLowerCase();
-        var6_6 = -1;
-        switch (var5_5.hashCode()) {
-            case 96417: {
-                if (!var5_5.equals("add")) break;
-                var6_6 = 0;
-                break;
-            }
-            case -934641255: {
-                if (!var5_5.equals("reload")) break;
-                var6_6 = 1;
-            }
+        this.plugin.getConfigManager().reload();
+        this.plugin.reloadConfig();
+        sender.sendMessage(ColorUtils.color(this.plugin.getConfigManager().getMessage("reload")));
+        return true;
+    }
+
+    private boolean handleAdd(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(ColorUtils.color(this.plugin.getConfigManager().getMessage("player-only")));
+            return true;
         }
-        switch (var6_6) {
-            case 0: {
-                if (!(sender instanceof Player)) {
-                    sender.sendMessage(ColorUtils.color(this.plugin.getConfigManager().getMessage("player-only")));
-                    return true;
-                }
-                player = (Player)sender;
-                if (!player.hasPermission("bounty.use")) {
-                    MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("no-permission"));
-                    this.plugin.getSoundManager().playSound(player, "no-perm");
-                    return true;
-                }
-                if (args.length < 3) {
-                    return true;
-                }
-                targetName = args[1];
-                try {
-                    amount = this.parseAmountWithAbbreviation(args[2]);
-                }
-                catch (NumberFormatException e) {
-                    MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("invalid-amount"));
-                    return true;
-                }
-                targetOnline = Bukkit.getPlayer((String)targetName);
-                targetUUID = null;
-                finalName = targetName;
-                if (targetOnline == null || !targetOnline.isOnline()) ** GOTO lbl43
-                targetUUID = targetOnline.getUniqueId();
-                finalName = targetOnline.getName();
-                ** GOTO lbl64
-lbl43:
-                // 1 sources
-
-                offlineTarget = Bukkit.getOfflinePlayer((String)targetName);
-                if (offlineTarget == null || !offlineTarget.hasPlayedBefore()) ** GOTO lbl48
+        Player player = (Player)sender;
+        if (!player.hasPermission("bounty.use")) {
+            MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("no-permission"));
+            this.plugin.getSoundManager().playSound(player, "no-perm");
+            return true;
+        }
+        if (args.length < 3) {
+            return true;
+        }
+        String targetName = args[1];
+        double amount;
+        try {
+            amount = this.parseAmountWithAbbreviation(args[2]);
+        }
+        catch (NumberFormatException e) {
+            MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("invalid-amount"));
+            return true;
+        }
+        Player targetOnline = Bukkit.getPlayer((String)targetName);
+        UUID targetUUID = null;
+        if (targetOnline != null && targetOnline.isOnline()) {
+            targetUUID = targetOnline.getUniqueId();
+        } else {
+            OfflinePlayer offlineTarget = Bukkit.getOfflinePlayer((String)targetName);
+            if (offlineTarget != null && offlineTarget.hasPlayedBefore()) {
                 targetUUID = offlineTarget.getUniqueId();
-                finalName = offlineTarget.getName() != null ? offlineTarget.getName() : targetName;
-                ** GOTO lbl64
-lbl48:
-                // 1 sources
-
-                try {
-                    stmt = this.plugin.getHeadDatabaseConnection().prepareStatement("SELECT uuid, name FROM player_heads WHERE name LIKE ? OR uuid LIKE ? LIMIT 1");
-                    try {
-                        stmt.setString(1, "%" + targetName + "%");
-                        stmt.setString(2, "%" + targetName + "%");
-                        rs = stmt.executeQuery();
+            } else {
+                try (PreparedStatement stmt = this.plugin.getHeadDatabaseConnection().prepareStatement("SELECT uuid, name FROM player_heads WHERE name LIKE ? OR uuid LIKE ? LIMIT 1");){
+                    stmt.setString(1, "%" + targetName + "%");
+                    stmt.setString(2, "%" + targetName + "%");
+                    try (ResultSet rs = stmt.executeQuery();){
                         if (rs.next()) {
                             targetUUID = UUID.fromString(rs.getString("uuid"));
-                            finalName = rs.getString("name");
-                        }
-                    }
-                    finally {
-                        if (stmt != null) {
-                            stmt.close();
                         }
                     }
                 }
                 catch (SQLException e) {
                     CoreLog.error("BountyCommand", e);
                 }
-lbl64:
-                // 4 sources
-
-                if (targetUUID == null) {
-                    MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("player-not-found"));
-                    return true;
-                }
-                if (player.getUniqueId().equals(targetUUID)) {
-                    MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("cannot-add-bounty-to-yourself"));
-                    return true;
-                }
-                if (amount < this.plugin.getConfigManager().getMinAmount()) {
-                    msg = this.plugin.getConfigManager().getMessage("amount-below-min").replace("%min_amount_format%", this.formatAmountWithAbbreviation(this.plugin.getConfigManager().getMinAmount()));
-                    MessageUtils.sendMessage(player, msg);
-                    return true;
-                }
-                if (amount > this.plugin.getConfigManager().getMaxAmount()) {
-                    msg = this.plugin.getConfigManager().getMessage("amount-above-max").replace("%max_amount_format%", this.formatAmountWithAbbreviation(this.plugin.getConfigManager().getMaxAmount()));
-                    MessageUtils.sendMessage(player, msg);
-                    return true;
-                }
-                if (!this.plugin.getEconomy().has((OfflinePlayer)player, amount)) {
-                    MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("not-enough-balance"));
-                    return true;
-                }
-                if (targetOnline != null) {
-                    new ConfirmGUI(this.plugin, player, targetOnline, amount).open();
-                    break;
-                }
-                new ConfirmGUI(this.plugin, player, targetUUID, amount).open();
-                break;
             }
-            case 1: {
-                if (!sender.hasPermission("bounty.reload")) {
-                    if (sender instanceof Player) {
-                        MessageUtils.sendMessage((Player)sender, this.plugin.getConfigManager().getMessage("no-permission"));
-                        this.plugin.getSoundManager().playSound((Player)sender, "no-perm");
-                    }
-                    return true;
-                }
-                this.plugin.getConfigManager().reload();
-                this.plugin.reloadConfig();
-                sender.sendMessage(ColorUtils.color(this.plugin.getConfigManager().getMessage("reload")));
-                break;
-            }
-            default: {
-                if (sender instanceof Player) {
-                    new BountyGUI(this.plugin, (Player)sender, this.signManager).open();
-                    break;
-                }
-                sender.sendMessage(ColorUtils.color(this.plugin.getConfigManager().getMessage("player-only")));
-            }
+        }
+        if (targetUUID == null) {
+            MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("player-not-found"));
+            return true;
+        }
+        if (player.getUniqueId().equals(targetUUID)) {
+            MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("cannot-add-bounty-to-yourself"));
+            return true;
+        }
+        if (amount < this.plugin.getConfigManager().getMinAmount()) {
+            String msg = this.plugin.getConfigManager().getMessage("amount-below-min").replace("%min_amount_format%", this.formatAmountWithAbbreviation(this.plugin.getConfigManager().getMinAmount()));
+            MessageUtils.sendMessage(player, msg);
+            return true;
+        }
+        if (amount > this.plugin.getConfigManager().getMaxAmount()) {
+            String msg = this.plugin.getConfigManager().getMessage("amount-above-max").replace("%max_amount_format%", this.formatAmountWithAbbreviation(this.plugin.getConfigManager().getMaxAmount()));
+            MessageUtils.sendMessage(player, msg);
+            return true;
+        }
+        if (!this.plugin.getEconomy().has((OfflinePlayer)player, amount)) {
+            MessageUtils.sendMessage(player, this.plugin.getConfigManager().getMessage("not-enough-balance"));
+            return true;
+        }
+        if (targetOnline != null) {
+            new ConfirmGUI(this.plugin, player, targetOnline, amount).open();
+        } else {
+            new ConfirmGUI(this.plugin, player, targetUUID, amount).open();
         }
         return true;
     }

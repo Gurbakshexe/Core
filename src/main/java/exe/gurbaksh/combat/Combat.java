@@ -492,7 +492,7 @@ TabCompleter {
      */
     @EventHandler(priority=EventPriority.MONITOR)
     public void onPlayerMove(PlayerMoveEvent playerMoveEvent) {
-        void event;
+        PlayerMoveEvent event = playerMoveEvent;
         Player player = playerMoveEvent.getPlayer();
         if (!this.combatPlayers.containsKey(player.getUniqueId())) {
             return;

@@ -36,91 +36,73 @@ public final class PlaceholderFix {
         return string2;
     }
 
-    /*
-     * WARNING - Removed try catching itself - possible behaviour change.
-     * WARNING - void declaration
-     * Enabled aggressive block sorting
-     * Enabled unnecessary exception pruning
-     * Enabled aggressive exception aggregation
-     * Converted monitor instructions to comments
-     * Lifted jumps to return sites
-     */
-    private static String resolveHolorams(Object object, String string) {
-        try {
-            Constructor<?> constructor;
-            Object object2;
-            Object object3;
-            Object object4 = expansion;
-            if (object4 == null) {
-                object3 = PlaceholderFix.class;
-                // MONITORENTER : exe.gurbaksh.stats.PlaceholderFix.class
-                object4 = expansion;
-                if (object4 == null) {
-                    object2 = Class.forName("exe.gurbaksh.placeholders.Placeholders");
-                    Method method = ((Class)object2).getMethod("getInstance", new Class[0]);
-                    Object object5 = method.invoke(null, new Object[0]);
-                    if (object5 == null) {
-                        // MONITOREXIT : object3
-                        return string;
-                    }
-                    Class<?> clazz = Class.forName("exe.gurbaksh.placeholders.Placeholders$HoloramsExpansion");
-                    constructor = null;
-                    for (Constructor<?> constructor2 : clazz.getConstructors()) {
-                        if (constructor2.getParameterCount() != 2) continue;
-                        constructor = constructor2;
-                        break;
-                    }
-                    if (constructor == null) {
-                        // MONITOREXIT : object3
-                        return string;
-                    }
-                    object4 = constructor.newInstance(object5, object5);
-                    try {
-                        Method method2 = clazz.getMethod("register", new Class[0]);
-                        method2.invoke(object4, new Object[0]);
-                    }
-                    catch (Throwable throwable) { CoreLog.warn("PlaceholderFix", throwable); }
-                    expansion = object4;
-                }
-                // MONITOREXIT : object3
+    private static Object loadExpansion() throws ReflectiveOperationException {
+        synchronized (PlaceholderFix.class) {
+            if (expansion != null) {
+                return expansion;
             }
-            object3 = null;
-            for (Method method : object4.getClass().getMethods()) {
-                if (!method.getName().equals("onPlaceholderRequest") || method.getParameterCount() != 2) continue;
-                object3 = method;
+            Class<?> placeholders = Class.forName("exe.gurbaksh.placeholders.Placeholders");
+            Object instance = placeholders.getMethod("getInstance", new Class[0]).invoke(null, new Object[0]);
+            if (instance == null) {
+                return null;
+            }
+            Class<?> expansionClass = Class.forName("exe.gurbaksh.placeholders.Placeholders$HoloramsExpansion");
+            Constructor<?> twoArg = null;
+            for (Constructor<?> candidate : expansionClass.getConstructors()) {
+                if (candidate.getParameterCount() != 2) continue;
+                twoArg = candidate;
                 break;
             }
-            if (object3 == null) return string;
-            if (object == null) {
-                return string;
+            if (twoArg == null) {
+                return null;
             }
-            object2 = HOLORAMS.matcher(string);
-            StringBuffer stringBuffer = new StringBuffer();
-            while (true) {
-                void var7_20;
-                void var7_18;
-                if (!((Matcher)object2).find()) {
-                    ((Matcher)object2).appendTail(stringBuffer);
-                    return stringBuffer.toString();
-                }
-                String string2 = ((Matcher)object2).group(1);
-                Object var7_16 = null;
+            Object created = twoArg.newInstance(instance, instance);
+            try {
+                expansionClass.getMethod("register", new Class[0]).invoke(created, new Object[0]);
+            }
+            catch (Throwable throwable) { CoreLog.warn("PlaceholderFix", throwable); }
+            expansion = created;
+            return created;
+        }
+    }
+
+    private static String resolveHolorams(Object player, String text) {
+        try {
+            Object holorams = PlaceholderFix.loadExpansion();
+            if (holorams == null) {
+                return text;
+            }
+            Method request = null;
+            for (Method method : holorams.getClass().getMethods()) {
+                if (!method.getName().equals("onPlaceholderRequest") || method.getParameterCount() != 2) continue;
+                request = method;
+                break;
+            }
+            if (request == null) {
+                return text;
+            }
+            Matcher matcher = HOLORAMS.matcher(text);
+            StringBuffer out = new StringBuffer();
+            while (matcher.find()) {
+                String key = matcher.group(1);
+                String replacement = null;
                 try {
-                    constructor = ((Method)object3).invoke(object4, object, string2);
-                    if (constructor != null) {
-                        String string3 = String.valueOf(constructor);
+                    Object value = request.invoke(holorams, player, key);
+                    if (value != null) {
+                        replacement = String.valueOf(value);
                     }
                 }
                 catch (Throwable throwable) { CoreLog.warn("PlaceholderFix", throwable); }
-                if (var7_18 == null) {
-                    String string4 = ((Matcher)object2).group(0);
+                if (replacement == null) {
+                    replacement = matcher.group(0);
                 }
-                ((Matcher)object2).appendReplacement(stringBuffer, Matcher.quoteReplacement((String)var7_20));
+                matcher.appendReplacement(out, Matcher.quoteReplacement(replacement));
             }
+            matcher.appendTail(out);
+            return out.toString();
         }
         catch (Throwable throwable) {
-            return string;
+            return text;
         }
     }
 }
-

@@ -269,11 +269,8 @@ implements Listener {
     /*
      * WARNING - void declaration
      */
-    private void saveItemToConfig(YamlConfiguration yamlConfiguration, String string, ItemStack itemStack) {
-        void item;
-        void path;
-        void config;
-        yamlConfiguration.set(string + ".itemstack", (Object)itemStack.clone());
+    private void saveItemToConfig(YamlConfiguration config, String path, ItemStack item) {
+        config.set(path + ".itemstack", (Object)item.clone());
         config.set((String)path + ".material", (Object)item.getType().name());
         if (item.getAmount() > 1) {
             config.set((String)path + ".amount", (Object)item.getAmount());

@@ -232,11 +232,7 @@ public class LangManager {
         this.sendTitle(player, titleKey, null, null);
     }
 
-    /*
-     * WARNING - void declaration
-     */
     public void sendSellSuccess(Player player, int amount, String formattedPrice, Map<String, String> extraPlaceholders) {
-        void var7_15;
         HashMap<String, String> placeholders = new HashMap<String, String>();
         placeholders.put("amount", String.valueOf(amount));
         placeholders.put("price", formattedPrice);
@@ -244,44 +240,33 @@ public class LangManager {
             placeholders.putAll(extraPlaceholders);
         }
         if (this.sellSuccessChatEnabled && this.sellSuccessChatMessages != null && !this.sellSuccessChatMessages.isEmpty()) {
-            Iterator<String> iterator = this.sellSuccessChatMessages.iterator();
-            while (iterator.hasNext()) {
-                void var8_16;
-                String string;
-                String string2 = string = iterator.next();
-                for (Map.Entry entry : placeholders.entrySet()) {
-                    String string3 = var8_16.replace("%" + (String)entry.getKey() + "%", (CharSequence)entry.getValue());
-                }
-                player.sendMessage(ColorUtils.color((String)var8_16));
+            for (String message : this.sellSuccessChatMessages) {
+                player.sendMessage(ColorUtils.color(LangManager.applyPlaceholders(message, placeholders)));
             }
         }
         if (this.sellSuccessActionbarEnabled && this.sellSuccessActionbarMessages != null && !this.sellSuccessActionbarMessages.isEmpty()) {
-            String actionbarMessage = this.sellSuccessActionbarMessages.get(0);
-            for (Map.Entry entry : placeholders.entrySet()) {
-                actionbarMessage = actionbarMessage.replace("%" + (String)entry.getKey() + "%", (CharSequence)entry.getValue());
-            }
+            String actionbarMessage = LangManager.applyPlaceholders(this.sellSuccessActionbarMessages.get(0), placeholders);
             player.sendActionBar(ColorUtils.color(actionbarMessage));
         }
         String titleMessage = null;
-        Object var7_10 = null;
+        String subtitleMessage = null;
         if (this.sellSuccessTitleEnabled && this.sellSuccessTitleMessages != null && !this.sellSuccessTitleMessages.isEmpty()) {
-            titleMessage = this.sellSuccessTitleMessages.get(0);
-            for (Map.Entry entry : placeholders.entrySet()) {
-                titleMessage = titleMessage.replace("%" + (String)entry.getKey() + "%", (CharSequence)entry.getValue());
-            }
-            titleMessage = ColorUtils.color(titleMessage);
+            titleMessage = ColorUtils.color(LangManager.applyPlaceholders(this.sellSuccessTitleMessages.get(0), placeholders));
         }
         if (this.sellSuccessSubtitleEnabled && this.sellSuccessSubtitleMessages != null && !this.sellSuccessSubtitleMessages.isEmpty()) {
-            void var7_12;
-            String string = this.sellSuccessSubtitleMessages.get(0);
-            for (Map.Entry entry : placeholders.entrySet()) {
-                String string4 = var7_12.replace("%" + (String)entry.getKey() + "%", (CharSequence)entry.getValue());
-            }
-            String string5 = ColorUtils.color((String)var7_12);
+            subtitleMessage = ColorUtils.color(LangManager.applyPlaceholders(this.sellSuccessSubtitleMessages.get(0), placeholders));
         }
-        if (titleMessage != null || var7_15 != null) {
-            player.sendTitle(titleMessage != null ? titleMessage : "", (String)(var7_15 != null ? var7_15 : ""), 10, 70, 20);
+        if (titleMessage != null || subtitleMessage != null) {
+            player.sendTitle(titleMessage != null ? titleMessage : "", subtitleMessage != null ? subtitleMessage : "", 10, 70, 20);
         }
+    }
+
+    private static String applyPlaceholders(String message, Map<String, String> placeholders) {
+        String result = message;
+        for (Map.Entry<String, String> entry : placeholders.entrySet()) {
+            result = result.replace("%" + entry.getKey() + "%", entry.getValue());
+        }
+        return result;
     }
 
     public void sendSellSuccess(Player player, int amount, double price) {

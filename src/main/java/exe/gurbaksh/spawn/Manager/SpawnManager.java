@@ -260,7 +260,7 @@ implements Listener {
         Player player = playerMoveEvent.getPlayer();
         UUID uUID = player.getUniqueId();
         if (this.teleportDelays.containsKey(uUID)) {
-            void event;
+            PlayerMoveEvent event = playerMoveEvent;
             if (!this.plugin.getConfig().getBoolean("cancel-on-move", true)) {
                 return;
             }

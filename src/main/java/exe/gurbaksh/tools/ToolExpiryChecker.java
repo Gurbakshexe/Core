@@ -73,7 +73,7 @@ public class ToolExpiryChecker {
      * WARNING - void declaration
      */
     private void checkItemExpiry(Player player, ItemStack itemStack) {
-        void item;
+        ItemStack item = itemStack;
         if (!itemStack.hasItemMeta()) {
             return;
         }

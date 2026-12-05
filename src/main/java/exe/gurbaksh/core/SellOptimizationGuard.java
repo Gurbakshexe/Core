@@ -67,7 +67,7 @@ public final class SellOptimizationGuard {
     private static int materialCount() {
         try {
             Class<?> clazz = Class.forName("org.bukkit.Material", false, SellOptimizationGuard.class.getClassLoader());
-            ?[] objArray = clazz.getEnumConstants();
+            Object[] objArray = clazz.getEnumConstants();
             return objArray == null ? -1 : objArray.length;
         }
         catch (Throwable throwable) {
