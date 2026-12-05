@@ -339,7 +339,7 @@ public class OrderManager {
     }
 
     public Map<String, Object> getOrderViewItems() {
-        Map<Object, Object> items = new HashMap<String, Integer>();
+        Map<String, Object> items = new HashMap<String, Object>();
         ConfigurationSection itemsSection = this.orderViewConfig.getConfigurationSection("order-items.items");
         if (itemsSection != null) {
             ConfigurationSection searchSection;

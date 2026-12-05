@@ -86,11 +86,11 @@ TabCompleter {
             langManager.sendPremiumRequired(player, "home" + n);
             return true;
         }
-        string2 = player.getLocation();
-        if (!mainGUI.canSetHomeAtLocation(player, (Location)string2)) {
+        Location homeLocation = player.getLocation();
+        if (!mainGUI.canSetHomeAtLocation(player, homeLocation)) {
             return true;
         }
-        mainGUI.setHome(player, n, (Location)string2);
+        mainGUI.setHome(player, n, homeLocation);
         if (string3 != null) {
             mainGUI.renameHome(player, n, string3);
         }

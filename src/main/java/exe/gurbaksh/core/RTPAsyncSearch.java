@@ -66,10 +66,10 @@ public final class RTPAsyncSearch {
                 try {
                     int n9 = RTPAsyncSearch.findSafeY(object, object2, n, n2);
                     if (n9 != -1) {
-                        Object obj = LOCATION_CONSTRUCTOR.newInstance(object2, (double)n + 0.5, n9, (double)n2 + 0.5);
+                        Object safeLocation = LOCATION_CONSTRUCTOR.newInstance(object2, (double)n + 0.5, n9, (double)n2 + 0.5);
                         Method method = object.getClass().getMethod("isLocationSafe", LOCATION_CLASS);
-                        if (((Boolean)method.invoke(object, obj)).booleanValue()) {
-                            completableFuture.complete(obj);
+                        if (((Boolean)method.invoke(object, safeLocation)).booleanValue()) {
+                            completableFuture.complete(safeLocation);
                             return;
                         }
                     }

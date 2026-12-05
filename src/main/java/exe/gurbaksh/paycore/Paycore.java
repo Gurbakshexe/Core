@@ -56,7 +56,7 @@ extends FeatureModule {
             this.payGuiToggleManager = new PayGuiToggleManager(this, this.dataManager);
             this.soundManager = new SoundManager(this);
             this.payConfirmGUI = new PayConfirmGUI(this, this.moneyManager, this.langManager, this.soundManager);
-            this.getServer().getServicesManager().register(Economy.class, (Object)this.moneyManager, (Plugin)this, ServicePriority.Highest);
+            this.getServer().getServicesManager().register(Economy.class, (Economy)this.moneyManager, (Plugin)this, ServicePriority.Highest);
             this.registerCommands();
             this.startPerformanceTasks();
             long l = System.currentTimeMillis() - startTime;

@@ -142,8 +142,8 @@ TabCompleter {
                     subtitleMessage = (String)subtitles.get(0);
                 }
             }
-            ArrayList<String> finalChatMessages = chatMessages;
-            ArrayList<String> finalActionbarMessages = actionbarMessages;
+            List<String> finalChatMessages = chatMessages;
+            List<String> finalActionbarMessages = actionbarMessages;
             String finalTitleMessage = titleMessage;
             String finalSubtitleMessage = subtitleMessage;
             String finalVictimName = victimName;

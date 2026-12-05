@@ -96,14 +96,14 @@ Listener {
         FileConfiguration fileConfiguration = this.getConfig();
         if (fileConfiguration.getBoolean("fill.enabled", false)) {
             Material material = this.parseMaterial(fileConfiguration.getString("fill.material", "BLACK_STAINED_GLASS_PANE"), Material.BLACK_STAINED_GLASS_PANE);
-            Object object2 = new ItemStack(material);
-            object = object2.getItemMeta();
-            if (object != null) {
-                object.setDisplayName(ColorUtils.color(fileConfiguration.getString("fill.name", " ")));
-                object2.setItemMeta(object);
+            ItemStack fillItem = new ItemStack(material);
+            ItemMeta fillMeta = fillItem.getItemMeta();
+            if (fillMeta != null) {
+                fillMeta.setDisplayName(ColorUtils.color(fileConfiguration.getString("fill.name", " ")));
+                fillItem.setItemMeta(fillMeta);
             }
             for (n = 0; n < inventory.getSize(); ++n) {
-                inventory.setItem(n, (org.bukkit.inventory.ItemStack)object2);
+                inventory.setItem(n, fillItem);
             }
         }
         if (fileConfiguration.isConfigurationSection("media-ranks")) {
@@ -127,11 +127,11 @@ Listener {
                 itemMeta.setLore(arrayList);
                 itemMeta.addItemFlags(new ItemFlag[]{ItemFlag.HIDE_DYE, ItemFlag.HIDE_ATTRIBUTES});
                 if (itemMeta instanceof LeatherArmorMeta) {
-                    String string;
+                    Color string;
                     LeatherArmorMeta leatherArmorMeta = (LeatherArmorMeta)itemMeta;
                     string = this.parseColor(fileConfiguration.getString((String)object + "leather-color", "#FF69B4"));
                     if (string != null) {
-                        leatherArmorMeta.setColor((Color)string);
+                        leatherArmorMeta.setColor(string);
                     }
                 }
                 itemStack.setItemMeta(itemMeta);

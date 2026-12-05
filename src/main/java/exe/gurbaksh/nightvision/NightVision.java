@@ -50,9 +50,9 @@ implements Listener {
             }
             catch (IllegalArgumentException illegalArgumentException) { CoreLog.debug("NightVision", illegalArgumentException); }
         }
-        for (String string : this.getServer().getOnlinePlayers()) {
+        for (Player string : this.getServer().getOnlinePlayers()) {
             if (this.enabledPlayers.contains(string.getUniqueId())) {
-                this.apply((Player)string);
+                this.apply(string);
                 continue;
             }
             string.removePotionEffect(PotionEffectType.NIGHT_VISION);
@@ -111,7 +111,7 @@ implements Listener {
 
     @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
     public void onPotionChange(EntityPotionEffectEvent entityPotionEffectEvent) {
-        LivingEntity livingEntity = entityPotionEffectEvent.getEntity();
+        org.bukkit.entity.Entity livingEntity = entityPotionEffectEvent.getEntity();
         if (!(livingEntity instanceof Player)) {
             return;
         }

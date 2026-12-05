@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.bukkit.Material;
@@ -66,20 +67,20 @@ public final class SellCopperItems {
                         }
                     }
                 }
-                object3 = new ArrayList();
+                List<Material> copperMaterials = new ArrayList<Material>();
                 for (Material material : Material.values()) {
                     String string;
                     if (material == null || !material.isItem() || !(string = material.name()).contains("COPPER") || string.startsWith("LEGACY_") || hashSet.contains(string)) continue;
-                    object3.add(material);
+                    copperMaterials.add(material);
                 }
-                object3.sort(Comparator.comparing(Enum::name));
+                copperMaterials.sort(Comparator.comparing(Enum::name));
                 if (!file2.exists()) {
                     object = Files.newBufferedWriter(file2.toPath(), StandardCharsets.UTF_8, new OpenOption[0]);
                     try {
                         SellCopperItems.writeHeader((BufferedWriter)object);
-                        Iterator iterator = object3.iterator();
+                        Iterator<Material> iterator = copperMaterials.iterator();
                         while (iterator.hasNext()) {
-                            Material material = (Material)iterator.next();
+                            Material material = iterator.next();
                             SellCopperItems.writeEntry((BufferedWriter)object, material);
                         }
                         break block31;
@@ -90,15 +91,15 @@ public final class SellCopperItems {
                         }
                     }
                 }
-                if (object3.isEmpty()) break block31;
+                if (copperMaterials.isEmpty()) break block31;
                 object = Files.readString(file2.toPath(), StandardCharsets.UTF_8);
                 try (BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter((OutputStream)new FileOutputStream(file2, true), StandardCharsets.UTF_8));){
                     if (!(((String)object).isEmpty() || ((String)object).endsWith("\n") || ((String)object).endsWith("\r"))) {
                         bufferedWriter.newLine();
                     }
-                    Iterator iterator = object3.iterator();
+                    Iterator<Material> iterator = copperMaterials.iterator();
                     while (iterator.hasNext()) {
-                        Material material = (Material)iterator.next();
+                        Material material = iterator.next();
                         SellCopperItems.writeEntry(bufferedWriter, material);
                     }
                 }

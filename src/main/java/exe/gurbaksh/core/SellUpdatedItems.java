@@ -46,7 +46,7 @@ public final class SellUpdatedItems {
                         SellUpdatedItems.collectConfigured(file4, hashSet);
                     }
                 }
-                ArrayList arrayList = new ArrayList();
+                ArrayList<Material> arrayList = new ArrayList<Material>();
                 for (Material material : Material.values()) {
                     String string2;
                     if (material == null || !material.isItem() || "AIR".equals(string2 = material.name()) || string2.startsWith("LEGACY_") || string2.contains("COPPER") || hashSet.contains(string2)) continue;

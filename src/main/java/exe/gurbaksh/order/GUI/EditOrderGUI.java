@@ -123,9 +123,9 @@ implements Listener {
             ArrayList<String> lore = new ArrayList<String>();
             Object loreObj3 = cancelConfig.get("lore");
             if (loreObj3 instanceof List) {
-                material2 = ((List)loreObj3).iterator();
-                while (material2.hasNext()) {
-                    Object line = material2.next();
+                java.util.Iterator<?> loreIt2 = ((List<?>)loreObj3).iterator();
+                while (loreIt2.hasNext()) {
+                    Object line = loreIt2.next();
                     lore.add(ColorUtils.color(line.toString()));
                 }
             }
@@ -167,10 +167,10 @@ implements Listener {
             ArrayList<String> lore = new ArrayList<String>();
             loreObj = backConfig.get("lore");
             if (loreObj instanceof List) {
-                material = ((List)loreObj).iterator();
-                while (material.hasNext()) {
+                java.util.Iterator<?> loreIt = ((List<?>)loreObj).iterator();
+                while (loreIt.hasNext()) {
                     Object line;
-                    line = material.next();
+                    line = loreIt.next();
                     lore.add(ColorUtils.color(line.toString()));
                 }
             }

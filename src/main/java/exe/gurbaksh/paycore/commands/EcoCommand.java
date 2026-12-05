@@ -96,7 +96,7 @@ TabCompleter {
             return true;
         }
         String targetName = args[1];
-        Player target = null;
+        OfflinePlayer target = null;
         Player onlinePlayer = Bukkit.getPlayer((String)targetName);
         if (onlinePlayer != null) {
             target = onlinePlayer;

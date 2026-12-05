@@ -99,9 +99,9 @@ implements CommandExecutor {
         finally {
             CoreBridge.STARTING = false;
         }
-        pluginCommand = this.getCommand("core");
-        if (pluginCommand != null) {
-            pluginCommand.setExecutor((CommandExecutor)this);
+        org.bukkit.command.PluginCommand coreCommand = this.getCommand("core");
+        if (coreCommand != null) {
+            coreCommand.setExecutor((CommandExecutor)this);
         }
         this.bindFeatureCommands();
     }

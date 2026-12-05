@@ -110,6 +110,7 @@ public class DataManager {
             if (key.length() != 36) continue;
             try {
                 OrderItem orderItem;
+                Material material;
                 String ownerIdStr;
                 UUID orderUuid = UUID.fromString(key);
                 String path = key + ".";
@@ -148,13 +149,14 @@ public class DataManager {
                         catch (IllegalArgumentException e) {
                             continue;
                         }
-                    }
-                    try {
-                        Material material = Material.valueOf((String)requirementType);
-                        orderItem = new OrderItem(this.formatMaterialName(requirementType), Arrays.asList("Normal Item"), price, material, requirementType, new ArrayList<String>(), ownerId, requestAmount);
-                    }
-                    catch (IllegalArgumentException e) {
-                        continue;
+                    } else {
+                        try {
+                            material = Material.valueOf((String)requirementType);
+                            orderItem = new OrderItem(this.formatMaterialName(requirementType), Arrays.asList("Normal Item"), price, material, requirementType, new ArrayList<String>(), ownerId, requestAmount);
+                        }
+                        catch (IllegalArgumentException e) {
+                            continue;
+                        }
                     }
                 }
                 orderItem.setOrderUuid(orderUuid);

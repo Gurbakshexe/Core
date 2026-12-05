@@ -312,7 +312,7 @@ TabCompleter {
                     break block14;
                 }
                 if (args.length != 2 || !args[0].equalsIgnoreCase("admin") || !sender.hasPermission("home.others")) break block14;
-                for (Object onlinePlayer : Bukkit.getOnlinePlayers()) {
+                for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                     if (!onlinePlayer.getName().toLowerCase().startsWith(args[1].toLowerCase())) continue;
                     completions.add(onlinePlayer.getName());
                 }

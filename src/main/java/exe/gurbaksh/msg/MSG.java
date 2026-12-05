@@ -95,7 +95,7 @@ implements TabCompleter {
             case "msgtoggle": {
                 return this.handleMsgToggleTabComplete(player, args);
             }
-            case "msgblock": {
+            case "donutmsg": {
                 return this.handleDonutMsgTabComplete(player, args);
             }
         }
@@ -103,7 +103,7 @@ implements TabCompleter {
     }
 
     private List<String> handleMsgTabComplete(Player player, String[] args) {
-        List suggestions;
+        List<String> suggestions;
         if (args.length == 1) {
             return Bukkit.getOnlinePlayers().stream().filter(p -> !p.equals((Object)player)).map(Player::getName).filter(name -> name.toLowerCase().startsWith(args[0].toLowerCase())).collect(Collectors.toList());
         }
@@ -115,7 +115,7 @@ implements TabCompleter {
     }
 
     private List<String> handleReplyTabComplete(Player player, String[] args) {
-        List suggestions;
+        List<String> suggestions;
         if (args.length >= 1 && !(suggestions = this.getConfig().getStringList("tab-suggestions.reply")).isEmpty()) {
             String lastArg = args[args.length - 1];
             return (java.util.List<java.lang.String>)suggestions.stream().filter(suggestion -> suggestion.toLowerCase().startsWith(lastArg.toLowerCase())).collect(Collectors.toList());
@@ -125,7 +125,7 @@ implements TabCompleter {
 
     private List<String> handleMsgBlockTabComplete(Player player, String[] args) {
         if (args.length == 1) {
-            Set blocked = this.blockedPlayers.getOrDefault(player.getUniqueId(), new HashSet());
+            Set<UUID> blocked = this.blockedPlayers.getOrDefault(player.getUniqueId(), new HashSet<UUID>());
             return Bukkit.getOnlinePlayers().stream().filter(p -> !p.equals((Object)player)).filter(p -> !blocked.contains(p.getUniqueId())).map(Player::getName).filter(name -> name.toLowerCase().startsWith(args[0].toLowerCase())).collect(Collectors.toList());
         }
         return new ArrayList<String>();
@@ -361,7 +361,7 @@ implements TabCompleter {
             case "msgtoggle": {
                 return this.handleMsgToggleCommand(player);
             }
-            case "msgblock": {
+            case "donutmsg": {
                 return this.handleReloadCommand(player, args);
             }
         }

@@ -219,6 +219,10 @@ TabCompleter {
         return CoreBridge.CORE.getLifecycleManager();
     }
 
+    public org.bukkit.generator.ChunkGenerator getDefaultWorldGenerator(String worldName, String id) {
+        return null;
+    }
+
     public org.bukkit.generator.BiomeProvider getDefaultBiomeProvider(String worldName, String id) {
         return null;
     }

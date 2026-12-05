@@ -230,7 +230,7 @@ TabCompleter {
                     }
                     for (UUID uuid : AuctionHouse.getInstance().getAuctionManager().getAllPlayerUUIDs()) {
                         String name;
-                        Object playerAuctionList;
+                        java.util.List<exe.gurbaksh.auction.utils.AuctionItem> playerAuctionList;
                         Player p = Bukkit.getPlayer((UUID)uuid);
                         if (p != null || (playerAuctionList = AuctionHouse.getInstance().getAuctionManager().getPlayerAuctions(uuid)).isEmpty() || (name = playerAuctionList.get(0).getSellerName()) == null) continue;
                         String low2 = name.toLowerCase();

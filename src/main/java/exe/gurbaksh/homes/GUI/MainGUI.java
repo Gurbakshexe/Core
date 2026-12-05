@@ -49,13 +49,13 @@ implements Listener {
     private Boolean worldGuardEnabled = null;
     private List<String> blockedWorlds;
     private List<String> blockedRegions;
-    private final InventoryHolder mainHolder = new InventoryHolder(this){
+    private final InventoryHolder mainHolder = new InventoryHolder(){
 
         public Inventory getInventory() {
             return null;
         }
     };
-    private final InventoryHolder confirmHolder = new InventoryHolder(this){
+    private final InventoryHolder confirmHolder = new InventoryHolder(){
 
         public Inventory getInventory() {
             return null;
