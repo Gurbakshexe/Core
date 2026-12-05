@@ -717,9 +717,7 @@ implements Listener {
             Location lastValidLocation;
             String lastWorldName;
             boolean isCancelled;
-            final /* synthetic */ MainGUI this$0;
             {
-                this.this$0 = this$0;
                 this.count = teleportDelay;
                 this.firstRun = true;
                 this.lastValidLocation = startLocation.clone();
@@ -733,10 +731,10 @@ implements Listener {
                 }
                 this.isCancelled = true;
                 if (taskHolder[0] != null) {
-                    this.this$0.plugin.cancelTask(taskHolder[0]);
+                    MainGUI.this.plugin.cancelTask(taskHolder[0]);
                     taskHolder[0] = null;
                 }
-                this.this$0.setTeleporting(player, false);
+                MainGUI.this.setTeleporting(player, false);
             }
 
             @Override
@@ -747,13 +745,13 @@ implements Listener {
                 if (this.firstRun) {
                     this.firstRun = false;
                     int currentCount = this.count;
-                    this.this$0.plugin.runAtPlayer(player, () -> {
-                        this.this$0.langManager.sendTeleportCountdown(player, currentCount);
-                        this.this$0.soundManager.playTeleportCooldown(player);
+                    MainGUI.this.plugin.runAtPlayer(player, () -> {
+                        MainGUI.this.langManager.sendTeleportCountdown(player, currentCount);
+                        MainGUI.this.soundManager.playTeleportCooldown(player);
                     });
                     return;
                 }
-                if (!this.this$0.isTeleporting(player) || !player.isOnline()) {
+                if (!MainGUI.this.isTeleporting(player) || !player.isOnline()) {
                     this.cancelTask();
                     return;
                 }
@@ -768,9 +766,9 @@ implements Listener {
                     double deltaX = currentLocation.getX() - this.lastValidLocation.getX();
                     double distanceSquared = deltaX * deltaX + (deltaY = currentLocation.getY() - this.lastValidLocation.getY()) * deltaY + (deltaZ = currentLocation.getZ() - this.lastValidLocation.getZ()) * deltaZ;
                     if (distanceSquared > maxDistanceSquared) {
-                        this.this$0.plugin.runAtPlayer(player, () -> {
-                            this.this$0.langManager.sendTeleportCancelledMovement(player);
-                            this.this$0.soundManager.playTeleportCancel(player);
+                        MainGUI.this.plugin.runAtPlayer(player, () -> {
+                            MainGUI.this.langManager.sendTeleportCancelledMovement(player);
+                            MainGUI.this.soundManager.playTeleportCancel(player);
                         });
                         this.cancelTask();
                         return;
@@ -781,17 +779,17 @@ implements Listener {
                 if (this.count <= 0) {
                     Location homeLocation;
                     Player target;
-                    UUID targetId = this.this$0.viewingPlayer.get(player.getUniqueId());
+                    UUID targetId = MainGUI.this.viewingPlayer.get(player.getUniqueId());
                     Player player2 = target = targetId != null ? Bukkit.getPlayer((UUID)targetId) : player;
                     if (target == null) {
                         target = player;
                     }
-                    if ((homeLocation = this.this$0.getHome(target, homeNumber)) != null && homeLocation.getWorld() != null && Bukkit.getWorld((UUID)homeLocation.getWorld().getUID()) != null) {
+                    if ((homeLocation = MainGUI.this.getHome(target, homeNumber)) != null && homeLocation.getWorld() != null && Bukkit.getWorld((UUID)homeLocation.getWorld().getUID()) != null) {
                         player.teleportAsync(homeLocation).thenAccept(success -> {
                             if (success.booleanValue()) {
-                                this.this$0.plugin.runAtPlayer(player, () -> {
-                                    this.this$0.langManager.sendTeleportCompleted(player, homeNumber, customName);
-                                    this.this$0.soundManager.playTeleportComplete(player);
+                                MainGUI.this.plugin.runAtPlayer(player, () -> {
+                                    MainGUI.this.langManager.sendTeleportCompleted(player, homeNumber, customName);
+                                    MainGUI.this.soundManager.playTeleportComplete(player);
                                 });
                             }
                         });
@@ -800,9 +798,9 @@ implements Listener {
                     return;
                 }
                 int currentCount = this.count;
-                this.this$0.plugin.runAtPlayer(player, () -> {
-                    this.this$0.langManager.sendTeleportCountdown(player, currentCount);
-                    this.this$0.soundManager.playTeleportCooldown(player);
+                MainGUI.this.plugin.runAtPlayer(player, () -> {
+                    MainGUI.this.langManager.sendTeleportCountdown(player, currentCount);
+                    MainGUI.this.soundManager.playTeleportCooldown(player);
                 });
             }
         };
