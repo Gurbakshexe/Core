@@ -404,6 +404,7 @@ implements Listener {
             return;
         }
         this.processingChat.add(player);
+        final Player playerRef = player;
         OfflinePlayer targetPlayer = this.selectedPlayers.get(player);
         if (targetPlayer == null) {
             this.sendMessage(player, "player-not-found", new Object[0]);
@@ -412,7 +413,7 @@ implements Listener {
                 Player finalPlayer2 = player;
                 ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer2), 2L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(player), 2L);
+                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
             }
             return;
         }
@@ -424,7 +425,7 @@ implements Listener {
                 Player finalPlayer3 = player;
                 ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer3), 2L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(player), 2L);
+                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
             }
             return;
         }
@@ -436,7 +437,7 @@ implements Listener {
                     finalPlayer = player;
                     ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer), 2L);
                 } else {
-                    Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(player), 2L);
+                    Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
                 }
                 return;
             }
@@ -452,7 +453,7 @@ implements Listener {
                 finalPlayer = player;
                 ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer), 2L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(player), 2L);
+                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
             }
         }
     }
