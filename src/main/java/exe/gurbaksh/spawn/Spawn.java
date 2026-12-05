@@ -46,10 +46,11 @@ implements Listener {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         if (this.getConfig().getBoolean("first-join.enabled", false) && !this.spawnManager.getDataManager().isFirstJoinDone(uuid) && this.spawnManager.spawnExists(spawnName = this.getConfig().getString("first-join.spawn-name", "first-join"))) {
+            final String firstJoinSpawn = spawnName;
             player.getScheduler().runDelayed((Plugin)this, task -> {
-                SpawnData spawnData = this.spawnManager.getSpawnData(spawnName);
+                SpawnData spawnData = this.spawnManager.getSpawnData(firstJoinSpawn);
                 if (spawnData != null && this.spawnManager.canPlayerUseSpawn(player, spawnData)) {
-                    this.spawnManager.teleportToSpawnNoDelay(player, spawnName);
+                    this.spawnManager.teleportToSpawnNoDelay(player, firstJoinSpawn);
                     this.spawnManager.getDataManager().setFirstJoinDone(uuid, true);
                     this.spawnManager.getSoundManager().playTeleportComplete(player);
                 }
@@ -57,10 +58,11 @@ implements Listener {
             return;
         }
         if (this.getConfig().getBoolean("join.enable", false) && this.spawnManager.spawnExists(spawnName = this.getConfig().getString("join.spawn-name", "spawn1"))) {
+            final String joinSpawn = spawnName;
             player.getScheduler().runDelayed((Plugin)this, task -> {
-                SpawnData spawnData = this.spawnManager.getSpawnData(spawnName);
+                SpawnData spawnData = this.spawnManager.getSpawnData(joinSpawn);
                 if (spawnData != null && this.spawnManager.canPlayerUseSpawn(player, spawnData)) {
-                    this.spawnManager.teleportToSpawnNoDelay(player, spawnName);
+                    this.spawnManager.teleportToSpawnNoDelay(player, joinSpawn);
                     this.spawnManager.getSoundManager().playTeleportComplete(player);
                 }
             }, null, 5L);
