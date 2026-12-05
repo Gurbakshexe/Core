@@ -435,7 +435,7 @@ implements Listener {
                 this.sendMessage(player, "invalid-number", new Object[0]);
                 if (this.plugin instanceof ShardsPlugin) {
                     finalPlayer = player;
-                    ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer), 2L);
+                    ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(playerRef), 2L);
                 } else {
                     Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
                 }
@@ -451,7 +451,7 @@ implements Listener {
         finally {
             if (this.plugin instanceof ShardsPlugin) {
                 finalPlayer = player;
-                ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer), 2L);
+                ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(playerRef), 2L);
             } else {
                 Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
             }
