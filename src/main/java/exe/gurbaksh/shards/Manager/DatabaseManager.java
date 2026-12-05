@@ -537,40 +537,23 @@ public class DatabaseManager {
     }
 
     private List<PlayerData> getAllPlayersFromBackup() throws SQLException {
-        ArrayList<PlayerData> players;
-        block17: {
-            players = new ArrayList<PlayerData>();
-            if (this.backupConnection == null || this.backupConnection.isClosed()) {
-                return players;
-            }
-            String query = "SELECT uuid, name, gems, gem_level FROM players";
-            try (Statement stmt = this.backupConnection.createStatement();){
-                ResultSet rs = stmt.executeQuery(query);
-                block12: while (true) {
-                    while (rs.next()) {
-                        String uuidStr = rs.getString("uuid");
-                        String name = rs.getString("name");
-                        int gems = rs.getInt("gems");
-                        int gemLevel = rs.getInt("gem_level");
-                        try {
-                            UUID uuid = UUID.fromString(uuidStr);
-                            players.add(new PlayerData(uuid, name, gems, gemLevel));
-                            continue block12;
-                        }
-                        catch (IllegalArgumentException illegalArgumentException) { CoreLog.debug("DatabaseManager", illegalArgumentException); }
-                    }
-                    break block17;
-                    {
-                        continue block12;
-                        break;
-                    }
-                    break;
+        ArrayList<PlayerData> players = new ArrayList<PlayerData>();
+        if (this.backupConnection == null || this.backupConnection.isClosed()) {
+            return players;
+        }
+        String query = "SELECT uuid, name, gems, gem_level FROM players";
+        try (Statement stmt = this.backupConnection.createStatement();
+             ResultSet rs = stmt.executeQuery(query);){
+            while (rs.next()) {
+                String uuidStr = rs.getString("uuid");
+                String name = rs.getString("name");
+                int gems = rs.getInt("gems");
+                int gemLevel = rs.getInt("gem_level");
+                try {
+                    UUID uuid = UUID.fromString(uuidStr);
+                    players.add(new PlayerData(uuid, name, gems, gemLevel));
                 }
-                finally {
-                    if (rs != null) {
-                        rs.close();
-                    }
-                }
+                catch (IllegalArgumentException illegalArgumentException) { CoreLog.debug("DatabaseManager", illegalArgumentException); }
             }
         }
         return players;
