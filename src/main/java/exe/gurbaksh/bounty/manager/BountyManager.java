@@ -47,81 +47,41 @@ public class BountyManager {
 
     public CompletableFuture<Boolean> addBounty(UUID target, String targetName, UUID adder, double amount) {
         return CompletableFuture.supplyAsync(() -> {
-            Boolean bl;
-            block8: {
-                PreparedStatement stmt = this.plugin.getDatabaseConnection().prepareStatement("INSERT INTO bounties (target_uuid, target_name, amount, added_by, timestamp) VALUES (?, ?, ?, ?, ?)");
-                try {
-                    stmt.setString(1, target.toString());
-                    stmt.setString(2, targetName);
-                    stmt.setDouble(3, amount);
-                    stmt.setString(4, adder != null ? adder.toString() : null);
-                    stmt.setLong(5, System.currentTimeMillis());
-                    stmt.execute();
-                    this.bountyCache.merge(target, amount, Double::sum);
-                    this.bountyTimestampCache.put(target, System.currentTimeMillis());
-                    bl = true;
-                    if (stmt == null) break block8;
-                }
-                catch (Throwable throwable) {
-                    try {
-                        if (stmt != null) {
-                            try {
-                                stmt.close();
-                            }
-                            catch (Throwable throwable2) {
-                                throwable.addSuppressed(throwable2);
-                            }
-                        }
-                        throw throwable;
-                    }
-                    catch (SQLException e) {
-                        CoreLog.error("BountyManager", e);
-                        return false;
-                    }
-                }
-                stmt.close();
+            try (PreparedStatement stmt = this.plugin.getDatabaseConnection().prepareStatement("INSERT INTO bounties (target_uuid, target_name, amount, added_by, timestamp) VALUES (?, ?, ?, ?, ?)");){
+                stmt.setString(1, target.toString());
+                stmt.setString(2, targetName);
+                stmt.setDouble(3, amount);
+                stmt.setString(4, adder != null ? adder.toString() : null);
+                stmt.setLong(5, System.currentTimeMillis());
+                stmt.execute();
+                this.bountyCache.merge(target, amount, Double::sum);
+                this.bountyTimestampCache.put(target, System.currentTimeMillis());
+                return true;
             }
-            return bl;
+            catch (SQLException e) {
+                CoreLog.error("BountyManager", e);
+                return false;
+            }
         });
     }
 
     public CompletableFuture<Double> claimBounty(UUID target, UUID killer) {
         return CompletableFuture.supplyAsync(() -> {
-            Double d;
-            block9: {
-                double total = this.getBounty(target);
-                if (total <= 0.0) {
-                    return 0.0;
-                }
-                PreparedStatement stmt = this.plugin.getDatabaseConnection().prepareStatement("UPDATE bounties SET claimed = 1 WHERE target_uuid = ? AND claimed = 0");
-                try {
-                    stmt.setString(1, target.toString());
-                    stmt.execute();
-                    this.bountyCache.remove(target);
-                    this.bountyTimestampCache.remove(target);
-                    d = total;
-                    if (stmt == null) break block9;
-                }
-                catch (Throwable throwable) {
-                    try {
-                        if (stmt != null) {
-                            try {
-                                stmt.close();
-                            }
-                            catch (Throwable throwable2) {
-                                throwable.addSuppressed(throwable2);
-                            }
-                        }
-                        throw throwable;
-                    }
-                    catch (SQLException e) {
-                        CoreLog.error("BountyManager", e);
-                        return 0.0;
-                    }
-                }
-                stmt.close();
+            double total = this.getBounty(target);
+            if (total <= 0.0) {
+                return 0.0;
             }
-            return d;
+            try (PreparedStatement stmt = this.plugin.getDatabaseConnection().prepareStatement("UPDATE bounties SET claimed = 1 WHERE target_uuid = ? AND claimed = 0");){
+                stmt.setString(1, target.toString());
+                stmt.execute();
+                this.bountyCache.remove(target);
+                this.bountyTimestampCache.remove(target);
+                return total;
+            }
+            catch (SQLException e) {
+                CoreLog.error("BountyManager", e);
+                return 0.0;
+            }
         });
     }
 

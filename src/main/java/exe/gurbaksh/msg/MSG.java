@@ -133,7 +133,7 @@ implements TabCompleter {
 
     private List<String> handleMsgUnblockTabComplete(Player player, String[] args) {
         if (args.length == 1) {
-            Set blocked = this.blockedPlayers.getOrDefault(player.getUniqueId(), new HashSet());
+            Set<UUID> blocked = this.blockedPlayers.getOrDefault(player.getUniqueId(), new HashSet<UUID>());
             return blocked.stream().map(blockedId -> Bukkit.getPlayer(blockedId)).filter(Objects::nonNull).map(Player::getName).filter(name -> name.toLowerCase().startsWith(args[0].toLowerCase())).collect(Collectors.toList());
         }
         return new ArrayList<String>();
