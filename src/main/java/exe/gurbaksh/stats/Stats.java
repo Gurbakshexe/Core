@@ -58,7 +58,7 @@ implements Listener {
             Object registryObj = getRegistryMethod.invoke(null, soundRegistryConstant);
             if (registryObj != null && registryObj instanceof Iterable) {
                 Iterable soundRegistry = (Iterable)registryObj;
-                for (Sound sound : (org.bukkit.Sound)soundRegistry) {
+                for (Sound sound : (Iterable<Sound>)(Iterable<?>)soundRegistry) {
                     if (!(sound instanceof Keyed)) continue;
                     String key = sound.getKey().getKey();
                     map.put(key.toUpperCase(), sound);

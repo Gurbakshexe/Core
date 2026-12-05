@@ -217,11 +217,11 @@ public class DataManager {
         List oldHistory = oldConfig.getMapList("payment-history");
         List newHistory = newConfig.getMapList("payment-history");
         HashSet<String> existingTransactions = new HashSet<String>();
-        for (Map entry : (java.util.Map)newHistory) {
+        for (Map entry : (Iterable<Map>)(Iterable<?>)newHistory) {
             if (entry.get("transactionId") == null) continue;
             existingTransactions.add(entry.get("transactionId").toString());
         }
-        for (Map entry : (java.util.Map)oldHistory) {
+        for (Map entry : (Iterable<Map>)(Iterable<?>)oldHistory) {
             if (entry.get("transactionId") == null || existingTransactions.contains(entry.get("transactionId").toString())) continue;
             newHistory.add(entry);
         }
@@ -750,7 +750,7 @@ public class DataManager {
             }
             if (this.config.contains("payment-history")) {
                 List historyList = this.config.getMapList("payment-history");
-                for (Map historyEntry : (java.util.Map)historyList) {
+                for (Map historyEntry : (Iterable<Map>)(Iterable<?>)historyList) {
                     PaymentRecord record = PaymentRecord.fromMap(historyEntry);
                     if (record == null) continue;
                     this.paymentHistory.add(record);

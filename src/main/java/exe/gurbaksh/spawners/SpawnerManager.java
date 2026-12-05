@@ -255,7 +255,7 @@ public final class SpawnerManager {
                 continue;
             }
             HashMap hashMap = player.getInventory().addItem(new ItemStack[]{itemStack});
-            for (ItemStack itemStack2 : (org.bukkit.inventory.ItemStack)hashMap.values()) {
+            for (ItemStack itemStack2 : (Iterable<ItemStack>)(Iterable<?>)hashMap.values()) {
                 if (location.getWorld() == null) continue;
                 SpawnerDropContext.drop(location.getWorld(), location, itemStack2);
             }

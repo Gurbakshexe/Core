@@ -1579,7 +1579,7 @@ implements Listener {
         }
         if (!enchantments.isEmpty()) {
             ArrayList<String> enchantList = new ArrayList<String>();
-            for (Map.Entry entry : (java.util.Map.Entry)enchantments.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>)(Iterable<?>)enchantments.entrySet()) {
                 enchantList.add(((Enchantment)entry.getKey()).getKey().getKey() + ":" + String.valueOf(entry.getValue()));
             }
             shopConfig.set(itemPath + ".enchant", enchantList);

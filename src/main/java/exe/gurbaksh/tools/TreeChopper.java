@@ -523,8 +523,7 @@ public class TreeChopper {
             case STRIPPED_ACACIA_WOOD: 
             case STRIPPED_DARK_OAK_WOOD: 
             case STRIPPED_MANGROVE_WOOD: 
-            case STRIPPED_CHERRY_WOOD: 
-            case STRIPPED_PALE_OAK_WOOD: {
+            case STRIPPED_CHERRY_WOOD: {
                 return true;
             }
         }

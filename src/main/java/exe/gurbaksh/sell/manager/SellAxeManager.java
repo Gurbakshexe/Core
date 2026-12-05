@@ -430,7 +430,7 @@ implements Listener {
             String string = this.createItemsSoldString(soldItemsMap, shulkerContentsMap);
             HashMap<String, Integer> flattenedShulkerContents = new HashMap<String, Integer>();
             for (Map.Entry entry : shulkerContentsMap.entrySet()) {
-                for (Map.Entry contentEntry : (java.util.Map.Entry)((Map)entry.getValue()).entrySet()) {
+                for (Map.Entry contentEntry : (Iterable<Map.Entry>)(Iterable<?>)((Map)entry.getValue()).entrySet()) {
                     flattenedShulkerContents.put((String)contentEntry.getKey(), flattenedShulkerContents.getOrDefault(contentEntry.getKey(), 0) + (Integer)contentEntry.getValue());
                 }
             }
@@ -544,7 +544,7 @@ implements Listener {
             sb.append(entry.getKey()).append(":").append(entry.getValue());
         }
         for (Map.Entry<String, Object> entry : shulkerContents.entrySet()) {
-            for (Map.Entry contentEntry : (java.util.Map.Entry)((Map)entry.getValue()).entrySet()) {
+            for (Map.Entry contentEntry : (Iterable<Map.Entry>)(Iterable<?>)((Map)entry.getValue()).entrySet()) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }

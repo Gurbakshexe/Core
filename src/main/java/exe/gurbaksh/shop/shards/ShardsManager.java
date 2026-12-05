@@ -370,7 +370,7 @@ public class ShardsManager {
                         itemToGive.setItemMeta(meta);
                     }
                     if (!(leftover = player.getInventory().addItem(new ItemStack[]{itemToGive})).isEmpty()) {
-                        for (ItemStack remainingItem : (org.bukkit.inventory.ItemStack)leftover.values()) {
+                        for (ItemStack remainingItem : (Iterable<ItemStack>)(Iterable<?>)leftover.values()) {
                             player.getWorld().dropItemNaturally(player.getLocation(), remainingItem);
                         }
                     }

@@ -554,7 +554,7 @@ implements Listener {
         } else {
             expectedEnchantName = expectedSubType;
         }
-        for (Map.Entry entry : (java.util.Map.Entry)storedEnchants.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>)(Iterable<?>)storedEnchants.entrySet()) {
             String expectedKey;
             String enchantKey = ((Enchantment)entry.getKey()).getKey().getKey().toLowerCase();
             if (!enchantKey.equals(expectedKey = expectedEnchantName.toLowerCase()) && !enchantKey.replace("_", "").equals(expectedKey.replace("_", ""))) continue;

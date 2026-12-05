@@ -66,7 +66,7 @@ TabCompleter {
                 n = Math.min(64, i);
                 ItemStack itemStack = this.plugin.manager().item(spawnerType.id, n);
                 HashMap hashMap = player.getInventory().addItem(new ItemStack[]{itemStack});
-                for (ItemStack itemStack2 : (org.bukkit.inventory.ItemStack)hashMap.values()) {
+                for (ItemStack itemStack2 : (Iterable<ItemStack>)(Iterable<?>)hashMap.values()) {
                     player.getWorld().dropItemNaturally(player.getLocation(), itemStack2);
                 }
             }
