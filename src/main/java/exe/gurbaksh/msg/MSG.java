@@ -63,7 +63,6 @@ implements TabCompleter {
         this.getCommand("msgblock").setTabCompleter((TabCompleter)this);
         this.getCommand("msgunblock").setTabCompleter((TabCompleter)this);
         this.getCommand("msgtoggle").setTabCompleter((TabCompleter)this);
-        this.getCommand("msgblock").setTabCompleter((TabCompleter)this);
         this.initDatabase();
         this.loadDataFromDatabase();
     }
@@ -89,6 +88,11 @@ implements TabCompleter {
                 return this.handleReplyTabComplete(player, args);
             }
             case "msgblock": {
+                if (args.length == 1 && player.hasPermission("msg.reload") && "reload".startsWith(args[0].toLowerCase())) {
+                    ArrayList<String> withReload = new ArrayList<String>(this.handleMsgBlockTabComplete(player, args));
+                    withReload.add("reload");
+                    return withReload;
+                }
                 return this.handleMsgBlockTabComplete(player, args);
             }
             case "msgunblock": {
@@ -96,9 +100,6 @@ implements TabCompleter {
             }
             case "msgtoggle": {
                 return this.handleMsgToggleTabComplete(player, args);
-            }
-            case "donutmsg": {
-                return this.handleDonutMsgTabComplete(player, args);
             }
         }
         return new ArrayList<String>();
@@ -142,15 +143,6 @@ implements TabCompleter {
     }
 
     private List<String> handleMsgToggleTabComplete(Player player, String[] args) {
-        return new ArrayList<String>();
-    }
-
-    private List<String> handleDonutMsgTabComplete(Player player, String[] args) {
-        if (args.length == 1 && player.hasPermission("msgblock.reload")) {
-            ArrayList<String> suggestions = new ArrayList<String>();
-            suggestions.add("reload");
-            return suggestions.stream().filter(s -> s.toLowerCase().startsWith(args[0].toLowerCase())).collect(Collectors.toList());
-        }
         return new ArrayList<String>();
     }
 
@@ -341,12 +333,18 @@ implements TabCompleter {
         Player player = (Player)sender;
         switch (command.getName().toLowerCase()) {
             case "msg": {
+                if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+                    return this.handleReloadCommand(player, args);
+                }
                 return this.handleMsgCommand(player, args);
             }
             case "reply": {
                 return this.handleReplyCommand(player, args);
             }
             case "msgblock": {
+                if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+                    return this.handleReloadCommand(player, args);
+                }
                 return this.handleMsgBlockCommand(player, args);
             }
             case "msgunblock": {
@@ -354,9 +352,6 @@ implements TabCompleter {
             }
             case "msgtoggle": {
                 return this.handleMsgToggleCommand(player);
-            }
-            case "donutmsg": {
-                return this.handleReloadCommand(player, args);
             }
         }
         return false;

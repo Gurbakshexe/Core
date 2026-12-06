@@ -56,6 +56,10 @@ extends FeatureModule {
             this.payGuiToggleManager = new PayGuiToggleManager(this, this.dataManager);
             this.soundManager = new SoundManager(this);
             this.payConfirmGUI = new PayConfirmGUI(this, this.moneyManager, this.langManager, this.soundManager);
+            org.bukkit.plugin.Plugin externalVault = org.bukkit.Bukkit.getPluginManager().getPlugin("Vault");
+            if (externalVault != null && externalVault != CoreBridge.owner()) {
+                CoreBridge.owner().getLogger().warning("A separate Vault plugin is installed. Core already includes Vault's economy API; remove Vault.jar, otherwise plugins that use Vault may not see Core's economy.");
+            }
             this.getServer().getServicesManager().register(Economy.class, (Economy)this.moneyManager, CoreBridge.owner(), ServicePriority.Highest);
             this.registerCommands();
             this.startPerformanceTasks();

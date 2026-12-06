@@ -135,97 +135,30 @@ public class TransactionDataManager {
         return 0;
     }
 
-    /*
-     * Enabled aggressive block sorting
-     * Enabled unnecessary exception pruning
-     * Enabled aggressive exception aggregation
-     */
     public double getTotalSpent(UUID playerUUID) {
-        PreparedStatement pstmt;
-        block7: {
-            String sql = "SELECT SUM(price) FROM transactions WHERE buyer_uuid = ? AND type = 'PURCHASE'";
-            try {
-                double d;
-                pstmt = this.connection.prepareStatement(sql);
-                try {
-                    pstmt.setString(1, playerUUID.toString());
-                    ResultSet rs = pstmt.executeQuery();
-                    if (!rs.next()) break block7;
-                    d = rs.getDouble(1);
-                    if (pstmt == null) return d;
+        return this.sumPrice("SELECT SUM(price) FROM transactions WHERE buyer_uuid = ? AND type = 'PURCHASE'", playerUUID);
+    }
+
+
+    public double getTotalMade(UUID playerUUID) {
+        return this.sumPrice("SELECT SUM(price) FROM transactions WHERE seller_uuid = ? AND type = 'SALE'", playerUUID);
+    }
+
+    private double sumPrice(String sql, UUID playerUUID) {
+        try (PreparedStatement pstmt = this.connection.prepareStatement(sql);){
+            pstmt.setString(1, playerUUID.toString());
+            try (ResultSet rs = pstmt.executeQuery();){
+                if (rs.next()) {
+                    return rs.getDouble(1);
                 }
-                catch (Throwable throwable) {
-                    if (pstmt == null) throw throwable;
-                    try {
-                        pstmt.close();
-                        throw throwable;
-                    }
-                    catch (Throwable throwable2) {
-                        throwable.addSuppressed(throwable2);
-                    }
-                    throw throwable;
-                }
-                pstmt.close();
-                return d;
-            }
-            catch (SQLException e) {
-                CoreLog.error("TransactionDataManager", e);
-                return 0.0;
             }
         }
-        if (pstmt == null) return 0.0;
-        try {
-            pstmt.close();
+        catch (SQLException e) {
+            CoreLog.error("TransactionDataManager", e);
         }
-        catch (SQLException closeError) { CoreLog.debug("TransactionDataManager", closeError); }
         return 0.0;
     }
 
-    /*
-     * Enabled aggressive block sorting
-     * Enabled unnecessary exception pruning
-     * Enabled aggressive exception aggregation
-     */
-    public double getTotalMade(UUID playerUUID) {
-        PreparedStatement pstmt;
-        block7: {
-            String sql = "SELECT SUM(price) FROM transactions WHERE seller_uuid = ? AND type = 'SALE'";
-            try {
-                double d;
-                pstmt = this.connection.prepareStatement(sql);
-                try {
-                    pstmt.setString(1, playerUUID.toString());
-                    ResultSet rs = pstmt.executeQuery();
-                    if (!rs.next()) break block7;
-                    d = rs.getDouble(1);
-                    if (pstmt == null) return d;
-                }
-                catch (Throwable throwable) {
-                    if (pstmt == null) throw throwable;
-                    try {
-                        pstmt.close();
-                        throw throwable;
-                    }
-                    catch (Throwable throwable2) {
-                        throwable.addSuppressed(throwable2);
-                    }
-                    throw throwable;
-                }
-                pstmt.close();
-                return d;
-            }
-            catch (SQLException e) {
-                CoreLog.error("TransactionDataManager", e);
-                return 0.0;
-            }
-        }
-        if (pstmt == null) return 0.0;
-        try {
-            pstmt.close();
-        }
-        catch (SQLException closeError) { CoreLog.debug("TransactionDataManager", closeError); }
-        return 0.0;
-    }
 
     /*
      * Enabled aggressive block sorting
