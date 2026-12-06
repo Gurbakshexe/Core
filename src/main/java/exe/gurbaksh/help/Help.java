@@ -75,11 +75,11 @@ Listener {
                 knownCommandsField.setAccessible(true);
                 Map knownCommands = (Map)knownCommandsField.get(commandMap);
                 knownCommands.remove("help");
-                knownCommands.remove("help:help");
+                knownCommands.remove("core:help");
                 List<String> aliases = this.getConfig().getStringList("command-aliases");
                 for (String alias : aliases) {
                     knownCommands.remove(alias);
-                    knownCommands.remove("help:" + alias);
+                    knownCommands.remove("core:" + alias);
                 }
             }
             catch (Exception knownCommandsField) { CoreLog.warn("Help", knownCommandsField); }
@@ -90,7 +90,7 @@ Listener {
                 mainCommand.setUsage("/help");
                 mainCommand.setLabel("help");
                 mainCommand.setAliases(new ArrayList());
-                commandMap.register("", (Command)mainCommand);
+                commandMap.register("core", (Command)mainCommand);
             }
             List<String> aliases = this.getConfig().getStringList("command-aliases");
             for (String alias : aliases) {
@@ -106,7 +106,7 @@ Listener {
                 aliasCommand.setUsage("/" + alias);
                 aliasCommand.setLabel(alias);
                 aliasCommand.setAliases(new ArrayList());
-                commandMap.register("", (Command)aliasCommand);
+                commandMap.register("core", (Command)aliasCommand);
             }
         }
         catch (Exception e) {

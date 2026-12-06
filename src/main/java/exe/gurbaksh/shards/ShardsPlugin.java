@@ -168,11 +168,11 @@ implements Listener {
                 knownCommandsField.setAccessible(true);
                 Map knownCommands = (Map)knownCommandsField.get(commandMap);
                 knownCommands.remove("shards");
-                knownCommands.remove("shards:shards");
+                knownCommands.remove("core:shards");
                 aliases = this.getConfig().getStringList("command-aliases");
                 for (String alias : aliases) {
                     knownCommands.remove(alias);
-                    knownCommands.remove("shards:" + alias);
+                    knownCommands.remove("core:" + alias);
                 }
             }
             catch (Exception knownCommandsField) { CoreLog.warn("ShardsPlugin", knownCommandsField); }
@@ -184,7 +184,7 @@ implements Listener {
                 mainCommand.setUsage("/shards");
                 mainCommand.setLabel("shards");
                 mainCommand.setAliases(new ArrayList());
-                commandMap.register("", (Command)mainCommand);
+                commandMap.register("core", (Command)mainCommand);
             }
             aliases = this.getConfig().getStringList("command-aliases");
             for (String alias : aliases) {
@@ -195,7 +195,7 @@ implements Listener {
                 aliasCommand.setUsage("/" + alias);
                 aliasCommand.setLabel(alias);
                 aliasCommand.setAliases(new ArrayList());
-                commandMap.register("", (Command)aliasCommand);
+                commandMap.register("core", (Command)aliasCommand);
             }
         }
         catch (Exception e) {

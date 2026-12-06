@@ -122,7 +122,7 @@ Listener {
                     aliasCommand.setUsage("/" + alias);
                     aliasCommand.setLabel(alias);
                     aliasCommand.setAliases(new ArrayList());
-                    commandMap.register("", (Command)aliasCommand);
+                    commandMap.register("core", (Command)aliasCommand);
                 }
             }
         }
