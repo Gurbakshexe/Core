@@ -458,5 +458,7 @@ permissions:
     default: op
   team.home.bypass:
     default: false
+  tools.admin:
+    default: op
   tpa.admin:
     default: op
