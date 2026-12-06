@@ -445,17 +445,23 @@ GitHub Actions (`.github/workflows/build-release.yml`) builds every push to `mai
 
 ```
 src/main/java/exe/gurbaksh/
-  core/            plugin entry point (CoreManaged), module loader (Core), Sched, ColorUtils, region helpers
+  core/            plugin entry point (CoreManaged), module loader (Core, CoreBridge, FeatureModule), Sched
+    utils/         ColorUtils, CoreLog, SoundUtils, CompactNumber, NumberFormatting, pagination helpers
+    region/        optional WorldGuard access (Regions)
   <feature>/       one package per feature (paycore, auction, homes, sell, teams, ...)
+    commands/      command executors
+    gui/           inventory menus
+    listeners/     event listeners
+    manager/       data and business logic
+    utils/         feature-local helpers
 src/main/resources/plugin.yml
-src/test/java/     unit tests
+src/test/java/     unit tests (mirror the main packages)
 ```
 
-Core is one Bukkit plugin that loads each feature as an internal module, in the order listed in `Core.FEATURES` (Paycore first).
+Sub-package names are the same in every feature. Core is one Bukkit plugin that loads each feature as an internal module, in the order listed in `Core.FEATURES` (Paycore first).
 
 ## Known limitations
 
 - Not tested on Folia, and not tested against third-party plugins that use Vault.
 - Parts of the code come from decompiled sources and are being cleaned up gradually; there is no config schema validation yet.
-- Package names inside features are not fully consistent (for example `Manager` and `managers`).
 - Unit tests cover only pure helpers and the plugin descriptor.
