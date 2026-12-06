@@ -102,7 +102,7 @@ implements Listener {
         Map sortConfig;
         Map<String, Object> items = this.materialsManager.getListMaterialsItems();
         UUID playerId = player.getUniqueId();
-        if (this.playerPages.getOrDefault(player.getUniqueId(), 1) > 1 && items.containsKey("previous-page")) {
+        if (items.containsKey("previous-page")) {
             Object prevSlotObj = items.get("previous-page-slot");
             int prevSlot = this.getIntFromObject(prevSlotObj, 45);
             Map prevConfig = (Map)items.get("previous-page");
