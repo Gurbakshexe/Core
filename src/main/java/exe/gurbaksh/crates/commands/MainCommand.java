@@ -700,7 +700,7 @@ TabCompleter {
         YamlConfiguration keyConfig = new YamlConfiguration();
         keyConfig.set("key.item", (Object)"TRIPWIRE_HOOK");
         keyConfig.set("key.name", (Object)("&f" + crateName + " \u1d04\u0280\u1d00\u1d1b\u1d07 \u1d0b\u1d07\u028f"));
-        keyConfig.set("key.lore", Arrays.asList("&f\u25cf &7Redeem at spawn!", "&f\u25cf &7Buy keys in &f&n/shop"));
+        keyConfig.set("key.lore", Arrays.asList("&f\u2022 &7Redeem at spawn!", "&f\u2022 &7Buy keys in &f&n/shop"));
         try {
             keyConfig.save(keyFile);
         }

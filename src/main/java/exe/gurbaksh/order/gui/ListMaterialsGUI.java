@@ -167,8 +167,8 @@ implements Listener {
         if (config.containsKey("options") && config.containsKey("keys")) {
             List options = (List)config.get("options");
             List keys = (List)config.get("keys");
-            String activePrefix = config.containsKey("active_prefix") ? config.get("active_prefix").toString() : "&#00fc88\u25cf ";
-            String inactivePrefix = config.containsKey("inactive_prefix") ? config.get("inactive_prefix").toString() : "&f\u25cf ";
+            String activePrefix = config.containsKey("active_prefix") ? config.get("active_prefix").toString() : "&#00fc88\u2022 ";
+            String inactivePrefix = config.containsKey("inactive_prefix") ? config.get("inactive_prefix").toString() : "&f\u2022 ";
             for (int i = 0; i < options.size() && i < keys.size(); ++i) {
                 String option = options.get(i).toString();
                 String key = keys.get(i).toString();

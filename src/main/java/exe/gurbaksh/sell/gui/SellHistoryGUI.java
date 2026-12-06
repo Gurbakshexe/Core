@@ -684,8 +684,8 @@ implements InventoryHolder {
                     cfg.set("sellhistory.navigation.sort-button.slot", (Object)50);
                     cfg.set("sellhistory.navigation.sort-button.material", (Object)"CAULDRON");
                     cfg.set("sellhistory.navigation.sort-button.displayname", (Object)"&#04fc84\ua731\u1d0f\u0280\u1d1b\u026a\u0274\u0262");
-                    cfg.set("sellhistory.navigation.sort-button.lore-inactive", Arrays.asList("&f\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&f\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
-                    cfg.set("sellhistory.navigation.sort-button.lore-active", Arrays.asList("&#04fc84\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&#04fc84\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
+                    cfg.set("sellhistory.navigation.sort-button.lore-inactive", Arrays.asList("&f\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&f\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
+                    cfg.set("sellhistory.navigation.sort-button.lore-active", Arrays.asList("&#04fc84\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&#04fc84\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
                     cfg.save(configFile);
                 }
                 cfg = YamlConfiguration.loadConfiguration((File)configFile);
@@ -748,8 +748,8 @@ implements InventoryHolder {
             c.sortButtonSlot = 50;
             c.sortButtonMaterial = Material.CAULDRON;
             c.sortButtonName = "&#04fc84\ua731\u1d0f\u0280\u1d1b\u026a\u0274\u0262";
-            c.sortButtonLoreInactive = ConfigCache.translateList(Arrays.asList("&f\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&f\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
-            c.sortButtonLoreActive = ConfigCache.translateList(Arrays.asList("&#04fc84\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u25cf \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&#04fc84\u25cf \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
+            c.sortButtonLoreInactive = ConfigCache.translateList(Arrays.asList("&f\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&f\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&f\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
+            c.sortButtonLoreActive = ConfigCache.translateList(Arrays.asList("&#04fc84\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029c\u026a\u0262\u029c\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u2022 \u1d18\u0280\u026a\u1d04\u1d07: \u029f\u1d0f\u1d21\u1d07s\u1d1b \u0493\u026a\u0280s\u1d1b", "&#04fc84\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d00-\u1d22", "&#04fc84\u2022 \u0274\u1d00\u1d0d\u1d07: \u1d22-\u1d00"));
             return c;
         }
 

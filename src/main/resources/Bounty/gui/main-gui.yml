@@ -40,8 +40,8 @@ gui-main:
       slot: 48
       lore:
         - "&fClick to change the sorting"
-      active_prefix: "&#00fc88● "
-      inactive_prefix: "&f● "
+      active_prefix: "&#00fc88• "
+      inactive_prefix: "&f• "
       keys:
         - "newest"
         - "oldest"

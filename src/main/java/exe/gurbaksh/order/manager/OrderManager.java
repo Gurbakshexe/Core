@@ -386,8 +386,8 @@ public class OrderManager {
                 sort.put("material", sortSection.getString("material", "CAULDRON"));
                 sort.put("slot", sortSection.getInt("slot", 47));
                 sort.put("name", sortSection.getString("name", "&#00fc88\ua731\u1d0f\u0280\u1d1b"));
-                sort.put("active_prefix", sortSection.getString("active_prefix", "&#00fc88\u25cf "));
-                sort.put("inactive_prefix", sortSection.getString("inactive_prefix", "&f\u25cf "));
+                sort.put("active_prefix", sortSection.getString("active_prefix", "&#00fc88\u2022 "));
+                sort.put("inactive_prefix", sortSection.getString("inactive_prefix", "&f\u2022 "));
                 sort.put("keys", sortSection.getStringList("keys"));
                 sort.put("options", sortSection.getStringList("options"));
                 items.put("sort", sort);
@@ -397,8 +397,8 @@ public class OrderManager {
                 filter.put("material", filterSection.getString("material", "HOPPER"));
                 filter.put("slot", filterSection.getInt("slot", 48));
                 filter.put("name", filterSection.getString("name", "&#00fc88\ua730\u026a\u029f\u1d1b\u1d07\u0280"));
-                filter.put("active_prefix", filterSection.getString("active_prefix", "&#00fc88\u25cf "));
-                filter.put("inactive_prefix", filterSection.getString("inactive_prefix", "&f\u25cf "));
+                filter.put("active_prefix", filterSection.getString("active_prefix", "&#00fc88\u2022 "));
+                filter.put("inactive_prefix", filterSection.getString("inactive_prefix", "&f\u2022 "));
                 filter.put("keys", filterSection.getStringList("keys"));
                 filter.put("options", filterSection.getStringList("options"));
                 items.put("filter", filter);

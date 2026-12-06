@@ -36,8 +36,8 @@ order-items:
       material: CAULDRON
       slot: 47
       name: "&#00fc88ꜱᴏʀᴛ"
-      active_prefix: "&#00fc88● "
-      inactive_prefix: "&f● "
+      active_prefix: "&#00fc88• "
+      inactive_prefix: "&f• "
       keys:
         - "most_money"
         - "most_delivered"
@@ -53,8 +53,8 @@ order-items:
       material: HOPPER
       slot: 48
       name: "&#00fc88ꜰɪʟᴛᴇʀ"
-      active_prefix: "&#00fc88● "
-      inactive_prefix: "&f● "
+      active_prefix: "&#00fc88• "
+      inactive_prefix: "&f• "
       keys:
         - "all"
         - "blocks"

@@ -239,8 +239,8 @@ public class GUIManager {
         }
         List keys = this.guiConfig.getStringList("sort.keys");
         List options = this.guiConfig.getStringList("sort.options");
-        String activePrefix = this.guiConfig.getString("sort.active_prefix", "&#00fc88\u25cf ");
-        String inactivePrefix = this.guiConfig.getString("sort.inactive_prefix", "&f\u25cf ");
+        String activePrefix = this.guiConfig.getString("sort.active_prefix", "&#00fc88\u2022 ");
+        String inactivePrefix = this.guiConfig.getString("sort.inactive_prefix", "&f\u2022 ");
         String coloredActivePrefix = ColorUtils.color(activePrefix);
         String coloredInactivePrefix = ColorUtils.color(inactivePrefix);
         if (this.sortTypeToIndex.isEmpty()) {
@@ -297,8 +297,8 @@ public class GUIManager {
             }
         }
         List options = this.guiConfig.getStringList("filter.options");
-        String activePrefix = this.guiConfig.getString("filter.active_prefix", "&#00fc88\u25cf ");
-        String inactivePrefix = this.guiConfig.getString("filter.inactive_prefix", "&f\u25cf ");
+        String activePrefix = this.guiConfig.getString("filter.active_prefix", "&#00fc88\u2022 ");
+        String inactivePrefix = this.guiConfig.getString("filter.inactive_prefix", "&f\u2022 ");
         String coloredActivePrefix = ColorUtils.color(activePrefix);
         String coloredInactivePrefix = ColorUtils.color(inactivePrefix);
         int currentIndex = 0;

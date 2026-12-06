@@ -21,8 +21,8 @@ items:
     material: CAULDRON
     slot: 48
     name: "&#00fc88ꜱᴏʀᴛ"
-    active_prefix: "&#00fc88● "
-    inactive_prefix: "&f● "
+    active_prefix: "&#00fc88• "
+    inactive_prefix: "&f• "
     keys:
       - "alphabetical_az"
       - "alphabetical_za"
@@ -34,8 +34,8 @@ items:
     material: HOPPER
     slot: 49
     name: "&#00fc88ꜰɪʟᴛᴇʀ"
-    active_prefix: "&#00fc88● "
-    inactive_prefix: "&f● "
+    active_prefix: "&#00fc88• "
+    inactive_prefix: "&f• "
     keys:
       - "all"
       - "blocks"

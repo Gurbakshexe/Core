@@ -216,8 +216,8 @@ implements Listener {
         ItemMeta meta = item.getItemMeta();
         List keys = this.plugin.getConfigManager().getMainGuiConfig().getStringList(path + ".keys");
         List options = this.plugin.getConfigManager().getMainGuiConfig().getStringList(path + ".options");
-        String activePrefix = this.plugin.getConfigManager().getMainGuiConfig().getString(path + ".active_prefix", "&#00fc88\u25cf ");
-        String inactivePrefix = this.plugin.getConfigManager().getMainGuiConfig().getString(path + ".inactive_prefix", "&f\u25cf ");
+        String activePrefix = this.plugin.getConfigManager().getMainGuiConfig().getString(path + ".active_prefix", "&#00fc88\u2022 ");
+        String inactivePrefix = this.plugin.getConfigManager().getMainGuiConfig().getString(path + ".inactive_prefix", "&f\u2022 ");
         meta.setDisplayName(ColorUtils.color(this.plugin.getConfigManager().getMainGuiConfig().getString(path + ".name", "&fSort")));
         ArrayList<String> lore = new ArrayList<String>();
         for (int i = 0; i < keys.size() && i < options.size(); ++i) {
