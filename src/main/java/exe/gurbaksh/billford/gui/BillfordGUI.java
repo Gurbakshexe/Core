@@ -265,7 +265,6 @@ implements Listener {
         successMsg = ColorUtils.color(successMsg);
         player.sendMessage(successMsg);
         this.playSound(player, "trade-success");
-        player.closeInventory();
         this.plugin.getServer().getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, scheduledTask -> new BillfordGUI(this.plugin, player).open(), 2L);
     }
 

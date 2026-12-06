@@ -287,7 +287,6 @@ implements Listener {
         this.pendingPurchases.remove(playerId);
         this.returnToPage.remove(playerId);
         this.processingPurchases.remove(playerId);
-        player.closeInventory();
         AuctionHouse.getInstance().playConfiguredSound(player, "sounds.click-sound");
         AuctionHouse.getInstance().runForPlayer(player, () -> AuctionGUI.openAuctionHouse(player, returnPage));
     }

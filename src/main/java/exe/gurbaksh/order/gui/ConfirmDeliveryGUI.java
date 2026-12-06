@@ -458,7 +458,6 @@ implements Listener {
             if (box == null || box.getType() == Material.AIR) continue;
             player.getInventory().addItem(new ItemStack[]{box});
         }
-        player.closeInventory();
         this.deliveryDataMap.remove(playerId);
         this.openInventories.remove(playerId);
         if (this.plugin.getOrderGUI() != null) {

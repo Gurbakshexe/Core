@@ -302,7 +302,6 @@ implements Listener {
         UUID playerId = player.getUniqueId();
         this.pendingListings.remove(playerId);
         this.processingListings.remove(playerId);
-        player.closeInventory();
         AuctionHouse.getInstance().playConfiguredSound(player, "sounds.click-sound");
         AuctionHouse.getInstance().runForPlayer(player, () -> AuctionGUI.openAuctionHouse(player, 1));
     }

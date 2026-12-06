@@ -211,7 +211,6 @@ implements Listener {
             return;
         }
         this.processedCancels.add(playerId);
-        player.closeInventory();
         Sched.entityLater((Plugin)this.plugin, player, () -> {
             if (player.isOnline() && this.editOrderGUI != null) {
                 this.editOrderGUI.openEditOrderGUI(player, order);
@@ -262,7 +261,6 @@ implements Listener {
             placeholders.put("%amount%", String.valueOf(availableToCollect));
             this.plugin.getLangManager().sendMessage(player, "cannot-cancel-items-to-collect", placeholders);
             this.plugin.getSoundManager().playSound(player, "error");
-            player.closeInventory();
             Sched.entityLater((Plugin)this.plugin, player, () -> {
                 if (player.isOnline() && this.editOrderGUI != null) {
                     this.editOrderGUI.openEditOrderGUI(player, latestOrder);
@@ -286,7 +284,6 @@ implements Listener {
         }
         latestOrder.setActive(false);
         this.orderManager.updateOrderItem(latestOrder);
-        player.closeInventory();
         Sched.entityLater((Plugin)this.plugin, player, () -> {
             if (player.isOnline() && this.plugin.getOrderGUI() != null) {
                 this.plugin.getOrderGUI().openYourOrdersGUI(player);

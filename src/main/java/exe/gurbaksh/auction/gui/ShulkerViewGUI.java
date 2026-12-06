@@ -172,7 +172,6 @@ implements Listener {
         int clickedSlot = event.getSlot();
         if (clickedSlot == (backSlot = this.shulkerConfig.getInt("back-button.slot", 27))) {
             AuctionHouse.getInstance().playConfiguredSound(player, "sounds.click-sound");
-            player.closeInventory();
             AuctionHouse.getInstance().runLater(() -> AuctionGUI.openAuctionHouse(player, 1), 2L);
             return;
         }

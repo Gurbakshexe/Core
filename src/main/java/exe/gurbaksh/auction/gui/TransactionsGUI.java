@@ -440,7 +440,6 @@ implements Listener {
         if (clickedSlot == this.transactionsConfig.getInt("items.previous-page.slot", 45)) {
             AuctionHouse.getInstance().playConfiguredSound(player, "sounds.click-sound");
             if (currentPage <= 1) {
-                player.closeInventory();
                 AuctionHouse.getInstance().runLater(() -> MyAuctionsGUI.openMyAuctions(player), 2L);
                 return;
             }

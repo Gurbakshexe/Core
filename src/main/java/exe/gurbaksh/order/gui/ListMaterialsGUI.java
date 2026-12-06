@@ -371,7 +371,6 @@ implements Listener {
                 if (currentPage > 1) {
                     this.openListMaterialsGUI(player, currentPage - 1, currentSearch);
                 } else {
-                    player.closeInventory();
                     Sched.entityLater((Plugin)this.plugin, player, () -> this.orderGUI.openNewOrderGUI(player), 2L);
 
                 }
@@ -468,7 +467,6 @@ implements Listener {
                 this.orderGUI.setSelectedMaterial(player, selectedEntry);
                 this.searchQuery.remove(playerId);
                 this.searchMode.remove(playerId);
-                player.closeInventory();
                 Sched.entityLater((Plugin)this.plugin, player, () -> this.orderGUI.openNewOrderGUI(player), 2L);
 
             }

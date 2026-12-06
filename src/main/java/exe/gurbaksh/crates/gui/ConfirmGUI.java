@@ -161,7 +161,6 @@ implements Listener {
                 }
                 case "deny": {
                     SoundUtil.playSound(this.player, this.plugin.getDeniedSound(), 0.5f, 1.0f);
-                    this.player.closeInventory();
                     this.player.getScheduler().run((Plugin)this.plugin, scheduledTask -> new CrateGUI(this.plugin, this.crate, this.player).open(), null);
                     break;
                 }

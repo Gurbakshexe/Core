@@ -272,7 +272,6 @@ implements Listener {
                 return;
             }
             this.plugin.getSoundManager().playSound(player, "gui-click");
-            player.closeInventory();
             this.deliveryGUI.openOrderDelivery(player, order);
             return;
         }
@@ -288,7 +287,6 @@ implements Listener {
             this.plugin.getSoundManager().playSound(player, "error");
             return;
         }
-        player.closeInventory();
         if (this.plugin.getConfirmCancelGUI() != null) {
             this.plugin.getConfirmCancelGUI().openConfirmCancelGUI(player, order);
         } else {
@@ -311,7 +309,6 @@ implements Listener {
             this.plugin.getSoundManager().playSound(player, "error");
             return;
         }
-        player.closeInventory();
         if (this.plugin.getCollectItemsGUI() != null) {
             this.plugin.getCollectItemsGUI().openCollectItemsGUI(player, order, 1);
         } else {
@@ -321,7 +318,6 @@ implements Listener {
     }
 
     private void handleBack(Player player, OrderItem order) {
-        player.closeInventory();
         if (this.plugin.getOrderGUI() != null) {
             this.plugin.getOrderGUI().openYourOrdersGUI(player);
         }

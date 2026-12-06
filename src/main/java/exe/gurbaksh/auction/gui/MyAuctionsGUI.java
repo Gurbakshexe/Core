@@ -200,7 +200,6 @@ implements Listener {
         FileConfiguration config = AuctionHouse.getInstance().getGuiManager().getMyItemsGuiConfig();
         if (clickedSlot == config.getInt("items.transactions.slot", 26)) {
             AuctionHouse.getInstance().playConfiguredSound(player, "sounds.click-sound");
-            player.closeInventory();
             AuctionHouse.getInstance().runLater(() -> TransactionsGUI.openTransactions(player), 2L);
             return;
         }
