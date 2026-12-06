@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.order.GUI.OrderGUI;
@@ -299,11 +300,8 @@ implements Listener {
         if (this.plugin.getOrderGUI() != null) {
             this.plugin.getOrderGUI().openOrderGUI(player, 1);
         }
-        if (this.plugin.isFolia()) {
-            player.getScheduler().runDelayed((Plugin)this.plugin, task -> this.processedDeliveries.remove(playerId), null, 20L);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processedDeliveries.remove(playerId), 20L);
-        }
+        Sched.globalLater((Plugin)this.plugin, () -> this.processedDeliveries.remove(playerId), 20L);
+
     }
 
     private void handleConfirm(Player player, DeliveryData data) {
@@ -466,11 +464,8 @@ implements Listener {
         if (this.plugin.getOrderGUI() != null) {
             this.plugin.getOrderGUI().openOrderGUI(player, 1);
         }
-        if (this.plugin.isFolia()) {
-            player.getScheduler().runDelayed((Plugin)this.plugin, task -> this.processedDeliveries.remove(playerId), null, 20L);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processedDeliveries.remove(playerId), 20L);
-        }
+        Sched.globalLater((Plugin)this.plugin, () -> this.processedDeliveries.remove(playerId), 20L);
+
     }
 
     private boolean isCorrectItem(ItemStack item, OrderItem order) {

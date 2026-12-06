@@ -3,6 +3,7 @@ package exe.gurbaksh.msg;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.FeatureModule;
+import exe.gurbaksh.core.Sched;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -27,6 +28,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -302,19 +304,11 @@ implements TabCompleter {
     }
 
     public void runTask(Player player, Runnable task) {
-        if (this.isFolia) {
-            player.getScheduler().run((Plugin)this, scheduledTask -> task.run(), null);
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.entity((Plugin)this, (Entity)player, task);
     }
 
     public void runTaskAsync(Runnable task) {
-        if (this.isFolia) {
-            Bukkit.getGlobalRegionScheduler().run((Plugin)this, scheduledTask -> task.run());
-        } else {
-            Bukkit.getScheduler().runTaskAsynchronously((Plugin)this, task);
-        }
+        Sched.async((Plugin)this, task);
     }
 
     public String formatMessage(String message) {

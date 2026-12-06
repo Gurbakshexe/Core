@@ -4,6 +4,7 @@ import exe.gurbaksh.core.region.Regions;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.core.FeatureModule;
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.shards.Command.ShardsCommand;
 import exe.gurbaksh.shards.GUI.Main;
 import exe.gurbaksh.shards.GUI.PayGUI;
@@ -80,75 +81,39 @@ implements Listener {
     }
 
     public void runAsync(Runnable task) {
-        if (this.isFolia) {
-            Bukkit.getGlobalRegionScheduler().execute((Plugin)this, task);
-        } else {
-            Bukkit.getScheduler().runTaskAsynchronously((Plugin)this, task);
-        }
+        Sched.async((Plugin)this, task);
     }
 
     public void runSync(Runnable task) {
-        if (this.isFolia) {
-            Bukkit.getGlobalRegionScheduler().execute((Plugin)this, task);
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.global((Plugin)this, task);
     }
 
     public void runTaskLater(Runnable task, long delayTicks) {
-        if (this.isFolia) {
-            Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this, scheduledTask -> task.run(), delayTicks);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this, task, delayTicks);
-        }
+        Sched.globalLater((Plugin)this, task, delayTicks);
     }
 
     public void runTaskTimer(Runnable task, long delayTicks, long periodTicks) {
-        if (this.isFolia) {
-            Bukkit.getGlobalRegionScheduler().runAtFixedRate((Plugin)this, scheduledTask -> task.run(), delayTicks, periodTicks);
-        } else {
-            Bukkit.getScheduler().runTaskTimer((Plugin)this, task, delayTicks, periodTicks);
-        }
+        Sched.globalTimer((Plugin)this, task, delayTicks, periodTicks);
     }
 
     public void runForEntity(Entity entity, Runnable task) {
-        if (this.isFolia) {
-            entity.getScheduler().run((Plugin)this, scheduledTask -> task.run(), null);
-        } else {
-            this.runSync(task);
-        }
+        Sched.entity((Plugin)this, entity, task);
     }
 
     public void runForEntityLater(Entity entity, Runnable task, long delayTicks) {
-        if (this.isFolia) {
-            entity.getScheduler().runDelayed((Plugin)this, scheduledTask -> task.run(), null, delayTicks);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this, task, delayTicks);
-        }
+        Sched.entityLater((Plugin)this, entity, task, delayTicks);
     }
 
     public void runForEntityTimer(Entity entity, Runnable task, long delayTicks, long periodTicks) {
-        if (this.isFolia) {
-            entity.getScheduler().runAtFixedRate((Plugin)this, scheduledTask -> task.run(), null, delayTicks, periodTicks);
-        } else {
-            Bukkit.getScheduler().runTaskTimer((Plugin)this, task, delayTicks, periodTicks);
-        }
+        Sched.entityTimer((Plugin)this, entity, task, delayTicks, periodTicks);
     }
 
     public void runAtLocation(Location location, Runnable task) {
-        if (this.isFolia) {
-            Bukkit.getRegionScheduler().execute((Plugin)this, location, task);
-        } else {
-            this.runSync(task);
-        }
+        Sched.region((Plugin)this, location, task);
     }
 
     public void runAtLocationLater(Location location, Runnable task, long delayTicks) {
-        if (this.isFolia) {
-            Bukkit.getRegionScheduler().runDelayed((Plugin)this, location, scheduledTask -> task.run(), delayTicks);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this, task, delayTicks);
-        }
+        Sched.regionLater((Plugin)this, location, task, delayTicks);
     }
 
     private void initializeAfterPluginsLoaded() {

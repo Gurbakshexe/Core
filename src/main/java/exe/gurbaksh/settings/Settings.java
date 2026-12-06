@@ -32,6 +32,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.Entity;
 
 public class Settings
 extends FeatureModule
@@ -82,7 +83,7 @@ TabCompleter {
                 this.getServer().getGlobalRegionScheduler().run((Plugin)this, scheduledTask2 -> this.playerSettings.put(uuid, finalSettings));
             });
         } else {
-            Bukkit.getScheduler().runTaskAsynchronously((Plugin)this, () -> {
+            Sched.async((Plugin)this, () -> {
                 Map<String, Boolean> settings = this.getPlayerSettingsFromFile(uuid);
                 ConfigurationSection section = this.config.getConfigurationSection("settings-gui.items");
                 if (section != null) {
@@ -141,7 +142,7 @@ TabCompleter {
                     catch (Exception exception) { CoreLog.warn("Settings", exception); }
                 }, null, 2L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this, () -> {
+                Sched.entityLater((Plugin)this, (Entity)player, () -> {
                     try {
                         boolean newStatus = this.determineNewStatus(commandWithoutSlash, settingKey, player);
                         this.savePlayerSetting(uuid, settingKey, newStatus);
@@ -172,7 +173,7 @@ TabCompleter {
             this.getServer().getGlobalRegionScheduler().cancelTasks((Plugin)this);
             this.getServer().getAsyncScheduler().cancelTasks((Plugin)this);
         } else {
-            Bukkit.getScheduler().cancelTasks((Plugin)this);
+            Sched.cancelAll((Plugin)this);
         }
     }
 
@@ -258,7 +259,7 @@ TabCompleter {
         if (this.isFolia) {
             this.getServer().getAsyncScheduler().runNow((Plugin)this, scheduledTask -> this.savePlayerSettingToFile(uuid, key, value));
         } else {
-            Bukkit.getScheduler().runTaskAsynchronously((Plugin)this, () -> this.savePlayerSettingToFile(uuid, key, value));
+            Sched.async((Plugin)this, () -> this.savePlayerSettingToFile(uuid, key, value));
         }
     }
 
@@ -481,7 +482,7 @@ TabCompleter {
                     player.getScheduler().runDelayed((Plugin)this, scheduledTask -> this.openSettings(player), null, 1L);
                     break;
                 }
-                Bukkit.getScheduler().runTaskLater((Plugin)this, () -> this.openSettings(player), 1L);
+                Sched.entityLater((Plugin)this, (Entity)player, () -> this.openSettings(player), 1L);
                 break;
             }
         }

@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.order.GUI.EditOrderGUI;
 import exe.gurbaksh.order.Manager.ConfirmCancelManager;
@@ -211,21 +212,13 @@ implements Listener {
         }
         this.processedCancels.add(playerId);
         player.closeInventory();
-        if (this.plugin.isFolia()) {
-            Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> {
-                if (player.isOnline() && this.editOrderGUI != null) {
-                    this.editOrderGUI.openEditOrderGUI(player, order);
-                }
-                this.processedCancels.remove(playerId);
-            }, 2L);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
-                if (player.isOnline() && this.editOrderGUI != null) {
-                    this.editOrderGUI.openEditOrderGUI(player, order);
-                }
-                this.processedCancels.remove(playerId);
-            }, 2L);
-        }
+        Sched.entityLater((Plugin)this.plugin, player, () -> {
+            if (player.isOnline() && this.editOrderGUI != null) {
+                this.editOrderGUI.openEditOrderGUI(player, order);
+            }
+            this.processedCancels.remove(playerId);
+        }, 2L);
+
         this.cancellingOrders.remove(playerId);
         this.openInventories.remove(playerId);
     }
@@ -270,21 +263,13 @@ implements Listener {
             this.plugin.getLangManager().sendMessage(player, "cannot-cancel-items-to-collect", placeholders);
             this.plugin.getSoundManager().playSound(player, "error");
             player.closeInventory();
-            if (this.plugin.isFolia()) {
-                Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> {
-                    if (player.isOnline() && this.editOrderGUI != null) {
-                        this.editOrderGUI.openEditOrderGUI(player, latestOrder);
-                    }
-                    this.processedCancels.remove(playerId);
-                }, 2L);
-            } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
-                    if (player.isOnline() && this.editOrderGUI != null) {
-                        this.editOrderGUI.openEditOrderGUI(player, latestOrder);
-                    }
-                    this.processedCancels.remove(playerId);
-                }, 2L);
-            }
+            Sched.entityLater((Plugin)this.plugin, player, () -> {
+                if (player.isOnline() && this.editOrderGUI != null) {
+                    this.editOrderGUI.openEditOrderGUI(player, latestOrder);
+                }
+                this.processedCancels.remove(playerId);
+            }, 2L);
+
             this.cancellingOrders.remove(playerId);
             return;
         }
@@ -302,21 +287,13 @@ implements Listener {
         latestOrder.setActive(false);
         this.orderManager.updateOrderItem(latestOrder);
         player.closeInventory();
-        if (this.plugin.isFolia()) {
-            Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> {
-                if (player.isOnline() && this.plugin.getOrderGUI() != null) {
-                    this.plugin.getOrderGUI().openYourOrdersGUI(player);
-                }
-                this.processedCancels.remove(playerId);
-            }, 2L);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
-                if (player.isOnline() && this.plugin.getOrderGUI() != null) {
-                    this.plugin.getOrderGUI().openYourOrdersGUI(player);
-                }
-                this.processedCancels.remove(playerId);
-            }, 2L);
-        }
+        Sched.entityLater((Plugin)this.plugin, player, () -> {
+            if (player.isOnline() && this.plugin.getOrderGUI() != null) {
+                this.plugin.getOrderGUI().openYourOrdersGUI(player);
+            }
+            this.processedCancels.remove(playerId);
+        }, 2L);
+
         this.cancellingOrders.remove(playerId);
         this.openInventories.remove(playerId);
     }

@@ -1,6 +1,7 @@
 package exe.gurbaksh.shards.GUI;
 
 import exe.gurbaksh.core.utils.CoreLog;
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.FeatureModule;
 import exe.gurbaksh.shards.Manager.DatabaseManager;
@@ -413,7 +414,7 @@ implements Listener {
                 Player finalPlayer2 = player;
                 ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer2), 2L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
+                Sched.globalLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
             }
             return;
         }
@@ -425,7 +426,7 @@ implements Listener {
                 Player finalPlayer3 = player;
                 ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(finalPlayer3), 2L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
+                Sched.globalLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
             }
             return;
         }
@@ -437,7 +438,7 @@ implements Listener {
                     finalPlayer = player;
                     ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(playerRef), 2L);
                 } else {
-                    Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
+                    Sched.globalLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
                 }
                 return;
             }
@@ -453,7 +454,7 @@ implements Listener {
                 finalPlayer = player;
                 ((ShardsPlugin)this.plugin).runTaskLater(() -> this.processingChat.remove(playerRef), 2L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
+                Sched.globalLater((Plugin)this.plugin, () -> this.processingChat.remove(playerRef), 2L);
             }
         }
     }
@@ -568,7 +569,7 @@ implements Listener {
                 String finalMessage = message;
                 ((ShardsPlugin)this.plugin).runForEntity((Entity)player, () -> this.onChatInput(finalPlayer, finalMessage));
             } else {
-                Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.onChatInput(player, message));
+                Sched.entity((Plugin)this.plugin, (Entity)player, () -> this.onChatInput(player, message));
             }
         }
     }

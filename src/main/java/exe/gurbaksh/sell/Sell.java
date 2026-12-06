@@ -51,6 +51,7 @@ import org.bukkit.inventory.meta.BlockStateMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.Entity;
 import org.bukkit.plugin.RegisteredServiceProvider;
 
 public class Sell
@@ -901,7 +902,7 @@ Listener {
         if (this.isFolia) {
             Bukkit.getGlobalRegionScheduler().execute((Plugin)this, task);
         } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
+            Sched.global((Plugin)this, task);
         }
     }
 
@@ -909,7 +910,7 @@ Listener {
         if (this.isFolia) {
             Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this, t -> task.run(), delayTicks);
         } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this, task, delayTicks);
+            Sched.globalLater((Plugin)this, task, delayTicks);
         }
     }
 
@@ -917,7 +918,7 @@ Listener {
         if (this.isFolia) {
             Bukkit.getGlobalRegionScheduler().runAtFixedRate((Plugin)this, t -> task.run(), delayTicks, periodTicks);
         } else {
-            Bukkit.getScheduler().runTaskTimer((Plugin)this, task, delayTicks, periodTicks);
+            Sched.globalTimer((Plugin)this, task, delayTicks, periodTicks);
         }
     }
 
@@ -925,7 +926,7 @@ Listener {
         if (this.isFolia) {
             Bukkit.getAsyncScheduler().runNow((Plugin)this, t -> task.run());
         } else {
-            Bukkit.getScheduler().runTaskAsynchronously((Plugin)this, task);
+            Sched.async((Plugin)this, task);
         }
     }
 
@@ -937,7 +938,7 @@ Listener {
         if (this.isFolia) {
             player.getScheduler().run((Plugin)this, t -> task.run(), null);
         } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
+            Sched.entity((Plugin)this, (Entity)player, task);
         }
     }
 

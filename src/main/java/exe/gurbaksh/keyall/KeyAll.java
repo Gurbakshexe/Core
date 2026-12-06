@@ -4,8 +4,8 @@ import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.core.FeatureModule;
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.keyall.PAPI1;
-import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.time.DayOfWeek;
@@ -33,8 +33,6 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
 
 public class KeyAll
 extends FeatureModule
@@ -44,8 +42,7 @@ implements TabCompleter {
     private Map<String, Schedule> schedules = new HashMap<String, Schedule>();
     private Set<String> enabledKeyTypes = new HashSet<String>();
     private PAPI1 placeholderExpansion;
-    private ScheduledTask foliaTask;
-    private BukkitTask bukkitTask;
+    private Sched.Handle keyTask;
     private boolean isGivingKeys = false;
     private static final Map<String, Sound> SOUND_MAP = KeyAll.createSoundMap();
 
@@ -187,10 +184,9 @@ implements TabCompleter {
     public void onDisable() {
         if (this.placeholderExpansion != null) {
         }
-        if (this.isFolia() && this.foliaTask != null) {
-            this.foliaTask.cancel();
-        } else if (this.bukkitTask != null) {
-            this.bukkitTask.cancel();
+        if (this.keyTask != null) {
+            this.keyTask.cancel();
+            this.keyTask = null;
         }
     }
 
@@ -203,17 +199,7 @@ implements TabCompleter {
     }
 
     private void startAutoKeyCheck() {
-        if (this.isFolia()) {
-            KeyAll pluginInstance = this;
-            this.foliaTask = Bukkit.getGlobalRegionScheduler().runAtFixedRate((Plugin)this, task -> pluginInstance.checkAndDistributeKeys(), 20L, 20L);
-        } else {
-            this.bukkitTask = new BukkitRunnable(){
-
-                public void run() {
-                    KeyAll.this.checkAndDistributeKeys();
-                }
-            }.runTaskTimer((Plugin)this, 20L, 20L);
-        }
+        this.keyTask = Sched.globalTimer((Plugin)this, () -> this.checkAndDistributeKeys(), 20L, 20L);
     }
 
     private void checkAndDistributeKeys() {
@@ -261,7 +247,7 @@ implements TabCompleter {
                 for (String cmd : commands) {
                     String formattedCmd = cmd.replace("%player%", allPlayerNames);
                     if (this.isFolia()) {
-                        Bukkit.getGlobalRegionScheduler().execute((Plugin)this, () -> Bukkit.dispatchCommand((CommandSender)Bukkit.getConsoleSender(), (String)formattedCmd));
+                        Sched.global((Plugin)this, () -> Bukkit.dispatchCommand((CommandSender)Bukkit.getConsoleSender(), (String)formattedCmd));
                         continue;
                     }
                     Bukkit.dispatchCommand((CommandSender)Bukkit.getConsoleSender(), (String)formattedCmd);
@@ -332,10 +318,9 @@ implements TabCompleter {
                     return true;
                 }
                 this.reloadKeyAllConfig();
-                if (this.isFolia() && this.foliaTask != null) {
-                    this.foliaTask.cancel();
-                } else if (this.bukkitTask != null) {
-                    this.bukkitTask.cancel();
+                if (this.keyTask != null) {
+                    this.keyTask.cancel();
+                    this.keyTask = null;
                 }
                 this.startAutoKeyCheck();
                 String BRIGHT_CYAN = "\u001b[96m";

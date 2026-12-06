@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.Manager;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.order.Order;
 import java.util.HashMap;
@@ -110,27 +111,15 @@ implements Listener {
             }
             sign.update();
         }
-        if (this.plugin.isFolia()) {
-            player.getScheduler().run((Plugin)this.plugin, task -> {
-                Block currentBlock;
-                BlockState patt0$temp;
-                Location currentLoc;
-                if (player.isOnline() && (currentLoc = this.signLocations.get(uuid)) != null && currentLoc.isWorldLoaded() && (patt0$temp = (currentBlock = currentLoc.getBlock()).getState()) instanceof Sign) {
-                    Sign sign = (Sign)patt0$temp;
-                    player.openSign(sign);
-                }
-            }, null);
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> {
-                Block currentBlock;
-                BlockState patt0$temp;
-                Location currentLoc;
-                if (player.isOnline() && (currentLoc = this.signLocations.get(uuid)) != null && currentLoc.isWorldLoaded() && (patt0$temp = (currentBlock = currentLoc.getBlock()).getState()) instanceof Sign) {
-                    Sign sign = (Sign)patt0$temp;
-                    player.openSign(sign);
-                }
-            });
-        }
+        Sched.entity((Plugin)this.plugin, player, () -> {
+            Block currentBlock;
+            BlockState patt0$temp;
+            Location currentLoc;
+            if (player.isOnline() && (currentLoc = this.signLocations.get(uuid)) != null && currentLoc.isWorldLoaded() && (patt0$temp = (currentBlock = currentLoc.getBlock()).getState()) instanceof Sign) {
+                Sign sign = (Sign)patt0$temp;
+                player.openSign(sign);
+            }
+        });
     }
 
     private List<String> getLayoutByType(String type) {

@@ -1,14 +1,14 @@
 package exe.gurbaksh.order.Manager;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.order.Manager.OrderManager;
 import exe.gurbaksh.order.Order;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 public class TimeChecker {
     private final Order plugin;
     private final OrderManager orderManager;
-    private int taskId = -1;
+    private Sched.Handle task = null;
     private boolean running = false;
     private static final long CHECK_INTERVAL = 1200L;
 
@@ -22,12 +22,7 @@ public class TimeChecker {
             return;
         }
         this.running = true;
-        if (this.plugin.isFolia()) {
-            Bukkit.getGlobalRegionScheduler().runAtFixedRate((Plugin)this.plugin, task -> this.checkExpiredOrders(), 1200L, 1200L);
-            this.taskId = -2;
-        } else {
-            this.taskId = Bukkit.getScheduler().scheduleSyncRepeatingTask((Plugin)this.plugin, this::checkExpiredOrders, 1200L, 1200L);
-        }
+        this.task = Sched.globalTimer((Plugin)this.plugin, this::checkExpiredOrders, 1200L, 1200L);
     }
 
     public void stop() {
@@ -35,10 +30,10 @@ public class TimeChecker {
             return;
         }
         this.running = false;
-        if (!this.plugin.isFolia() && this.taskId != -1) {
-            Bukkit.getScheduler().cancelTask(this.taskId);
+        if (this.task != null) {
+            this.task.cancel();
         }
-        this.taskId = -1;
+        this.task = null;
     }
 
     private void checkExpiredOrders() {

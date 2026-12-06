@@ -1,6 +1,7 @@
 package exe.gurbaksh.shards.GUI;
 
 import exe.gurbaksh.core.utils.CoreLog;
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.core.FeatureModule;
@@ -540,7 +541,7 @@ implements Listener {
             });
         } else {
             player.closeInventory();
-            Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
+            Sched.entityLater((Plugin)this.plugin, (Entity)player, () -> {
                 if (player.isOnline()) {
                     this.openUpgradeGUI(player);
                 }

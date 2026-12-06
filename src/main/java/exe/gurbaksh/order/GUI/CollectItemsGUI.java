@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.order.GUI.OrderGUI;
@@ -443,11 +444,8 @@ implements Listener {
             }
         }
         finally {
-            if (this.plugin.isFolia()) {
-                Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> this.processingClicks.remove(playerId), 2L);
-            } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingClicks.remove(playerId), 2L);
-            }
+            Sched.globalLater((Plugin)this.plugin, () -> this.processingClicks.remove(playerId), 2L);
+
         }
     }
 
@@ -490,19 +488,12 @@ implements Listener {
                 order.setActive(false);
                 this.orderManager.updateOrderItem(order);
             }
-            if (this.plugin.isFolia()) {
-                Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> {
-                    if (player.isOnline() && this.orderGUI != null) {
-                        this.orderGUI.openYourOrdersGUI(player);
-                    }
-                }, 2L);
-            } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
-                    if (player.isOnline() && this.orderGUI != null) {
-                        this.orderGUI.openYourOrdersGUI(player);
-                    }
-                }, 2L);
-            }
+            Sched.entityLater((Plugin)this.plugin, player, () -> {
+                if (player.isOnline() && this.orderGUI != null) {
+                    this.orderGUI.openYourOrdersGUI(player);
+                }
+            }, 2L);
+
         } else {
             Inventory gui;
             int newPage = page;
@@ -564,19 +555,12 @@ implements Listener {
                 order.setActive(false);
                 this.orderManager.updateOrderItem(order);
             }
-            if (this.plugin.isFolia()) {
-                Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> {
-                    if (player.isOnline() && this.orderGUI != null) {
-                        this.orderGUI.openYourOrdersGUI(player);
-                    }
-                }, 2L);
-            } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
-                    if (player.isOnline() && this.orderGUI != null) {
-                        this.orderGUI.openYourOrdersGUI(player);
-                    }
-                }, 2L);
-            }
+            Sched.entityLater((Plugin)this.plugin, player, () -> {
+                if (player.isOnline() && this.orderGUI != null) {
+                    this.orderGUI.openYourOrdersGUI(player);
+                }
+            }, 2L);
+
         } else {
             Inventory gui;
             int newPage = page;

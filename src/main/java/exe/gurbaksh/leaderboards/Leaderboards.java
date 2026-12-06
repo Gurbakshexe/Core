@@ -20,6 +20,8 @@ import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.Entity;
+import exe.gurbaksh.core.Sched;
 
 public final class Leaderboards
 extends FeatureModule {
@@ -111,7 +113,7 @@ extends FeatureModule {
         if (this.isFolia()) {
             player.getScheduler().run((Plugin)this, scheduledTask -> runnable.run(), null);
         } else {
-            Bukkit.getScheduler().runTask((Plugin)this, runnable);
+            Sched.entity((Plugin)this, (Entity)player, runnable);
         }
     }
 
@@ -119,7 +121,7 @@ extends FeatureModule {
         if (this.isFolia()) {
             player.getScheduler().runDelayed((Plugin)this, scheduledTask -> runnable.run(), null, delay);
         } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this, runnable, delay);
+            Sched.entityLater((Plugin)this, (Entity)player, runnable, delay);
         }
     }
 

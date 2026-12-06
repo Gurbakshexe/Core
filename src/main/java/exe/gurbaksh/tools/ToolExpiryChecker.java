@@ -1,5 +1,6 @@
 package exe.gurbaksh.tools;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.tools.Drill;
 import exe.gurbaksh.tools.EnderPearl;
 import exe.gurbaksh.tools.Hoe;
@@ -17,7 +18,7 @@ public class ToolExpiryChecker {
     private final Tools plugin;
     private boolean running = false;
     private static final int DEFAULT_CHECK_INTERVAL = 10;
-    private Object taskId = null;
+    private Sched.Handle taskId = null;
 
     public ToolExpiryChecker(Tools plugin) {
         this.plugin = plugin;
@@ -29,28 +30,18 @@ public class ToolExpiryChecker {
         }
         this.running = true;
         int checkInterval = 200;
-        if (this.plugin.isFolia()) {
-            this.plugin.getServer().getGlobalRegionScheduler().runAtFixedRate((Plugin)this.plugin, scheduledTask -> {
-                if (this.running) {
-                    this.checkAllOnlinePlayers();
-                } else {
-                    scheduledTask.cancel();
-                }
-            }, 100L, (long)checkInterval);
-        } else {
-            int taskIdInt = this.plugin.getServer().getScheduler().scheduleSyncRepeatingTask((Plugin)this.plugin, () -> {
-                if (this.running) {
-                    this.checkAllOnlinePlayers();
-                }
-            }, 100L, (long)checkInterval);
-            this.taskId = taskIdInt;
-        }
+        this.taskId = Sched.globalTimer((Plugin)this.plugin, () -> {
+            if (this.running) {
+                this.checkAllOnlinePlayers();
+            }
+        }, 100L, (long)checkInterval);
     }
 
     public void stop() {
         this.running = false;
-        if (!this.plugin.isFolia() && this.taskId instanceof Integer) {
-            this.plugin.getServer().getScheduler().cancelTask(((Integer)this.taskId).intValue());
+        if (this.taskId != null) {
+            this.taskId.cancel();
+            this.taskId = null;
         }
     }
 

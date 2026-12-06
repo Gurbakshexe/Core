@@ -25,6 +25,8 @@ import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.Entity;
+import exe.gurbaksh.core.Sched;
 
 public class SignManager
 implements Listener {
@@ -87,7 +89,7 @@ implements Listener {
                     }
                 }, null);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
+                Sched.entityLater((Plugin)this.plugin, (Entity)player, () -> {
                     if (!player.isOnline()) {
                         return;
                     }

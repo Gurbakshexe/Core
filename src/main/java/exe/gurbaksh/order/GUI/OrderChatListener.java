@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.NumberFormatting;
 import exe.gurbaksh.order.GUI.OrderGUI;
 import exe.gurbaksh.order.Order;
@@ -45,11 +46,8 @@ implements Listener {
             this.orderGUI.getNewOrderData().put(playerId, playerData);
             this.plugin.getLangManager().sendMessage(player, "chat-input-cancel");
             this.plugin.getSoundManager().playSound(player, "error");
-            if (this.plugin.isFolia()) {
-                player.getScheduler().run((Plugin)this.plugin, task -> this.orderGUI.openNewOrderGUI(player), null);
-            } else {
-                Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.orderGUI.openNewOrderGUI(player));
-            }
+            Sched.entity((Plugin)this.plugin, player, () -> this.orderGUI.openNewOrderGUI(player));
+
             return;
         }
         try {
@@ -117,11 +115,8 @@ implements Listener {
             }
             playerData.remove("awaiting_input");
             this.orderGUI.getNewOrderData().put(playerId, playerData);
-            if (this.plugin.isFolia()) {
-                player.getScheduler().run((Plugin)this.plugin, task -> this.orderGUI.openNewOrderGUI(player), null);
-            } else {
-                Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.orderGUI.openNewOrderGUI(player));
-            }
+            Sched.entity((Plugin)this.plugin, player, () -> this.orderGUI.openNewOrderGUI(player));
+
             event.setCancelled(true);
         }
         catch (NumberFormatException e) {

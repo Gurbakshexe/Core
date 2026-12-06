@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.order.GUI.OrderDeliveryGUI;
 import exe.gurbaksh.order.Manager.EditOrderManager;
@@ -235,11 +236,8 @@ implements Listener {
         Map<String, Object> items = this.editOrderManager.getEditOrderItems();
         if (items.containsKey("cancel-order") && slot == (cancelSlot = ((Integer)(cancelConfig = (Map)items.get("cancel-order")).get("slot")).intValue())) {
             this.plugin.getSoundManager().playSound(player, "gui-click");
-            if (this.plugin.isFolia()) {
-                Bukkit.getGlobalRegionScheduler().run((Plugin)this.plugin, task -> this.handleCancelOrder(player, latestOrder));
-            } else {
-                Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.handleCancelOrder(player, latestOrder));
-            }
+            Sched.entity((Plugin)this.plugin, player, () -> this.handleCancelOrder(player, latestOrder));
+
             return;
         }
         if (items.containsKey("collect-items")) {

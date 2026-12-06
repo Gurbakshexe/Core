@@ -1,6 +1,7 @@
 package exe.gurbaksh.teams.GUI;
 
 import exe.gurbaksh.core.utils.CoreLog;
+import exe.gurbaksh.core.Sched;
 import com.mojang.authlib.GameProfile;
 import exe.gurbaksh.teams.GUI.TeamGUI;
 import exe.gurbaksh.teams.Manager.DataManager;
@@ -15,6 +16,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
@@ -23,7 +25,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitRunnable;
 
 public class TeamGUIManager {
     private final Team plugin;
@@ -69,8 +70,8 @@ public class TeamGUIManager {
         this.playerSettings.remove(uuid);
         this.waitingForChatInput.remove(uuid);
         Object task = this.loadingTasks.remove(uuid);
-        if (task instanceof BukkitRunnable) {
-            ((BukkitRunnable)task).cancel();
+        if (task instanceof Sched.Handle) {
+            ((Sched.Handle)task).cancel();
         }
     }
 
@@ -91,8 +92,8 @@ public class TeamGUIManager {
         this.cachedPlayerHeads.clear();
         this.nameToUUIDCache.clear();
         this.loadingTasks.values().forEach(task -> {
-            if (task instanceof BukkitRunnable) {
-                ((BukkitRunnable)task).cancel();
+            if (task instanceof Sched.Handle) {
+                ((Sched.Handle)task).cancel();
             }
         });
         this.loadingTasks.clear();
@@ -107,8 +108,8 @@ public class TeamGUIManager {
         final UUID playerUUID = player.getUniqueId();
         if (this.loadingTasks.containsKey(playerUUID)) {
             Object oldTask = this.loadingTasks.get(playerUUID);
-            if (oldTask instanceof BukkitRunnable) {
-                ((BukkitRunnable)oldTask).cancel();
+            if (oldTask instanceof Sched.Handle) {
+                ((Sched.Handle)oldTask).cancel();
             }
             this.loadingTasks.remove(playerUUID);
         }
@@ -141,18 +142,19 @@ public class TeamGUIManager {
                 ++this.currentIndex;
             }
         };
-        if (this.plugin.isFolia()) {
-            this.plugin.runTaskTimer(() -> loadRunnable.run(), 1L, 5L);
-        } else {
-            BukkitRunnable bukkitTask = new BukkitRunnable(){
-
-                public void run() {
-                    loadRunnable.run();
+        final AtomicReference<Sched.Handle> handleRef = new AtomicReference<Sched.Handle>();
+        Sched.Handle loadHandle = Sched.globalTimer((Plugin)this.plugin, () -> {
+            if (!isRunning.get()) {
+                Sched.Handle self = handleRef.get();
+                if (self != null) {
+                    self.cancel();
                 }
-            };
-            bukkitTask.runTaskTimer((Plugin)this.plugin, 0L, 5L);
-            this.loadingTasks.put(playerUUID, bukkitTask);
-        }
+                return;
+            }
+            loadRunnable.run();
+        }, 0L, 5L);
+        handleRef.set(loadHandle);
+        this.loadingTasks.put(playerUUID, loadHandle);
         this.teamGUI.openPlaceholderGUI(player, team, allMembers, page);
     }
 

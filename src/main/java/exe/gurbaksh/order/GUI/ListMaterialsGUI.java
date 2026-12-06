@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.order.GUI.OrderGUI;
@@ -91,11 +92,8 @@ implements Listener {
         this.addMaterialItems(gui, player, page, search);
         this.ignoreCloseEvents.add(playerId);
         player.openInventory(gui);
-        if (this.plugin.isFolia()) {
-            Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> this.ignoreCloseEvents.remove(playerId), 5L);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.ignoreCloseEvents.remove(playerId), 5L);
-        }
+        Sched.globalLater((Plugin)this.plugin, () -> this.ignoreCloseEvents.remove(playerId), 5L);
+
     }
 
     private void addNavigationItems(Inventory gui, Player player) {
@@ -374,11 +372,8 @@ implements Listener {
                     this.openListMaterialsGUI(player, currentPage - 1, currentSearch);
                 } else {
                     player.closeInventory();
-                    if (this.plugin.isFolia()) {
-                        Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> this.orderGUI.openNewOrderGUI(player), 2L);
-                    } else {
-                        Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.orderGUI.openNewOrderGUI(player), 2L);
-                    }
+                    Sched.entityLater((Plugin)this.plugin, player, () -> this.orderGUI.openNewOrderGUI(player), 2L);
+
                 }
                 return;
             }
@@ -474,19 +469,13 @@ implements Listener {
                 this.searchQuery.remove(playerId);
                 this.searchMode.remove(playerId);
                 player.closeInventory();
-                if (this.plugin.isFolia()) {
-                    Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> this.orderGUI.openNewOrderGUI(player), 2L);
-                } else {
-                    Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.orderGUI.openNewOrderGUI(player), 2L);
-                }
+                Sched.entityLater((Plugin)this.plugin, player, () -> this.orderGUI.openNewOrderGUI(player), 2L);
+
             }
         }
         finally {
-            if (this.plugin.isFolia()) {
-                Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> this.processingClicks.remove(playerId), 2L);
-            } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.processingClicks.remove(playerId), 2L);
-            }
+            Sched.globalLater((Plugin)this.plugin, () -> this.processingClicks.remove(playerId), 2L);
+
         }
     }
 
@@ -533,11 +522,8 @@ implements Listener {
             this.searchQuery.remove(playerId);
             this.plugin.getLangManager().sendMessage(player, "chat-input-cancel");
             this.plugin.getSoundManager().playSound(player, "error");
-            if (this.plugin.isFolia()) {
-                player.getScheduler().run((Plugin)this.plugin, task -> this.openListMaterialsGUI(player, 1, null), null);
-            } else {
-                Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.openListMaterialsGUI(player, 1, null));
-            }
+            Sched.entity((Plugin)this.plugin, player, () -> this.openListMaterialsGUI(player, 1, null));
+
             return;
         }
         String search = message.trim();
@@ -546,11 +532,8 @@ implements Listener {
         HashMap<String, String> placeholders = new HashMap<String, String>();
         placeholders.put("%search%", search);
         this.plugin.getSoundManager().playSound(player, "gui-click");
-        if (this.plugin.isFolia()) {
-            player.getScheduler().run((Plugin)this.plugin, task -> this.openListMaterialsGUI(player, 1, search), null);
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.openListMaterialsGUI(player, 1, search));
-        }
+        Sched.entity((Plugin)this.plugin, player, () -> this.openListMaterialsGUI(player, 1, search));
+
     }
 
     @EventHandler

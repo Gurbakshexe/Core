@@ -3,6 +3,7 @@ package exe.gurbaksh.auction.manager;
 import exe.gurbaksh.auction.AuctionHouse;
 import exe.gurbaksh.auction.gui.AuctionGUI;
 import exe.gurbaksh.auction.manager.SignManager;
+import exe.gurbaksh.core.Sched;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -15,7 +16,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitRunnable;
 
 public class ChatSignManager
 implements Listener {
@@ -84,16 +84,7 @@ implements Listener {
                 this.plugin.runForPlayer((Player)p, () -> AuctionGUI.openAuctionHouse(p));
                 return;
             }
-            if (this.plugin.isFolia()) {
-                this.plugin.runForPlayer((Player)p, () -> callback.accept((String)input));
-            } else {
-                new BukkitRunnable(){
-
-                    public void run() {
-                        callback.accept((String)input);
-                    }
-                }.runTask((Plugin)this.plugin);
-            }
+            Sched.entity((Plugin)this.plugin, (Player)p, () -> callback.accept((String)input));
         });
     }
 
@@ -160,16 +151,7 @@ implements Listener {
         final Consumer<String> callback = this.chatListeners.remove(playerId);
         this.chatTimeout.remove(playerId);
         if (callback != null) {
-            if (this.plugin.isFolia()) {
-                this.plugin.runForPlayer(player, () -> callback.accept(message));
-            } else {
-                new BukkitRunnable(){
-
-                    public void run() {
-                        callback.accept(message);
-                    }
-                }.runTask((Plugin)this.plugin);
-            }
+            Sched.entity((Plugin)this.plugin, player, () -> callback.accept(message));
         }
     }
 

@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.GuiPagination;
@@ -108,11 +109,8 @@ implements Listener {
         this.addOrderViewItems(gui, player, page, search);
         this.orderViewIgnoreCloseEvents.add(playerId);
         player.openInventory(gui);
-        if (this.plugin.isFolia()) {
-            player.getScheduler().runDelayed((Plugin)this.plugin, task -> this.orderViewIgnoreCloseEvents.remove(playerId), null, 5L);
-        } else {
-            Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> this.orderViewIgnoreCloseEvents.remove(playerId), 5L);
-        }
+        Sched.globalLater((Plugin)this.plugin, () -> this.orderViewIgnoreCloseEvents.remove(playerId), 5L);
+
     }
 
     private void addOrderViewItems(Inventory gui, Player player, int currentPage, String search) {
@@ -606,22 +604,16 @@ implements Listener {
             this.orderViewSearchQuery.remove(playerId);
             this.plugin.getLangManager().sendMessage(player, "chat-input-cancel");
             this.plugin.getSoundManager().playSound(player, "error");
-            if (this.plugin.isFolia()) {
-                player.getScheduler().run((Plugin)this.plugin, task -> this.openOrderGUI(player, 1, null), null);
-            } else {
-                Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.openOrderGUI(player, 1, null));
-            }
+            Sched.entity((Plugin)this.plugin, player, () -> this.openOrderGUI(player, 1, null));
+
             return;
         }
         String search = message.trim();
         this.orderViewSearchMode.remove(playerId);
         this.orderViewSearchQuery.put(playerId, search);
         this.plugin.getSoundManager().playSound(player, "gui-click");
-        if (this.plugin.isFolia()) {
-            player.getScheduler().run((Plugin)this.plugin, task -> this.openOrderGUI(player, 1, search), null);
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this.plugin, () -> this.openOrderGUI(player, 1, search));
-        }
+        Sched.entity((Plugin)this.plugin, player, () -> this.openOrderGUI(player, 1, search));
+
     }
 
     public Map<UUID, String> getSearchQuery() {

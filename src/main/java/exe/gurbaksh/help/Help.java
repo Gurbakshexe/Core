@@ -31,6 +31,8 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.Entity;
+import exe.gurbaksh.core.Sched;
 
 public class Help
 extends FeatureModule
@@ -309,7 +311,7 @@ Listener {
             if (this.folia) {
                 player.getScheduler().run((Plugin)instance, scheduledTask -> player.performCommand(item.command()), null);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this, () -> player.performCommand(item.command()), 1L);
+                Sched.entityLater((Plugin)this, (Entity)player, () -> player.performCommand(item.command()), 1L);
             }
         }
     }

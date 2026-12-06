@@ -1,5 +1,6 @@
 package exe.gurbaksh.order.GUI;
 
+import exe.gurbaksh.core.Sched;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.order.Manager.MaterialsManager;
@@ -214,19 +215,12 @@ implements Listener {
                     }
                     this.viewingOrders.remove(playerId);
                     this.processingCloses.remove(playerId);
-                    if (this.plugin.isFolia()) {
-                        Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> {
-                            if (player.isOnline() && this.plugin.getOrderGUI() != null) {
-                                this.plugin.getOrderGUI().openOrderGUI(player, 1);
-                            }
-                        }, 2L);
-                    } else {
-                        Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
-                            if (player.isOnline() && this.plugin.getOrderGUI() != null) {
-                                this.plugin.getOrderGUI().openOrderGUI(player, 1);
-                            }
-                        }, 2L);
-                    }
+                    Sched.entityLater((Plugin)this.plugin, player, () -> {
+                        if (player.isOnline() && this.plugin.getOrderGUI() != null) {
+                            this.plugin.getOrderGUI().openOrderGUI(player, 1);
+                        }
+                    }, 2L);
+
                     return;
                 }
                 itemsToDeliver.add(item.clone());
@@ -245,21 +239,13 @@ implements Listener {
                 for (int slot = 0; slot < gui.getSize(); ++slot) {
                     gui.setItem(slot, null);
                 }
-                if (this.plugin.isFolia()) {
-                    Bukkit.getGlobalRegionScheduler().runDelayed((Plugin)this.plugin, task -> {
-                        if (player.isOnline()) {
-                            this.plugin.getConfirmDeliveryGUI().openConfirmDeliveryGUI(player, finalOrder, finalTotalAmount, finalItemsToDeliver, finalShulkerBoxesToReturn);
-                        }
-                        this.processingCloses.remove(playerId);
-                    }, 1L);
-                } else {
-                    Bukkit.getScheduler().runTaskLater((Plugin)this.plugin, () -> {
-                        if (player.isOnline()) {
-                            this.plugin.getConfirmDeliveryGUI().openConfirmDeliveryGUI(player, finalOrder, finalTotalAmount, finalItemsToDeliver, finalShulkerBoxesToReturn);
-                        }
-                        this.processingCloses.remove(playerId);
-                    }, 1L);
-                }
+                Sched.entityLater((Plugin)this.plugin, player, () -> {
+                    if (player.isOnline()) {
+                        this.plugin.getConfirmDeliveryGUI().openConfirmDeliveryGUI(player, finalOrder, finalTotalAmount, finalItemsToDeliver, finalShulkerBoxesToReturn);
+                    }
+                    this.processingCloses.remove(playerId);
+                }, 1L);
+
             } else {
                 this.plugin.getLangManager().sendMessage(player, "order-not-available");
                 this.plugin.getSoundManager().playSound(player, "error");

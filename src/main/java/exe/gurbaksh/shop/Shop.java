@@ -58,6 +58,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.plugin.Plugin;
+import exe.gurbaksh.core.Sched;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -139,7 +140,7 @@ implements Listener {
                     this.pluginEnabled = true;
                 }, 40L);
             } else {
-                Bukkit.getScheduler().runTaskLater((Plugin)this, () -> {
+                Sched.globalLater((Plugin)this, () -> {
                     this.economyEnabled = this.setupEconomy();
                     this.pluginEnabled = true;
                 }, 40L);
