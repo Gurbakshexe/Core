@@ -1,5 +1,6 @@
 package exe.gurbaksh.keyall;
 
+import exe.gurbaksh.core.utils.SoundUtils;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.CoreBridge;
@@ -48,26 +49,11 @@ implements TabCompleter {
 
     private static Map<String, Sound> createSoundMap() {
         HashMap<String, Sound> map = new HashMap<String, Sound>();
-        try {
-            Class<?> registryClass = Class.forName("org.bukkit.Registry");
-            Method getRegistryMethod = Bukkit.class.getMethod("getRegistry", registryClass);
-            Field soundField = registryClass.getField("SOUND");
-            Object soundRegistryConstant = soundField.get(null);
-            Object registryObj = getRegistryMethod.invoke(null, soundRegistryConstant);
-            if (registryObj != null && registryObj instanceof Iterable) {
-                Iterable soundRegistry = (Iterable)registryObj;
-                for (Sound sound : (Iterable<Sound>)(Iterable<?>)soundRegistry) {
-                    if (!(sound instanceof Keyed)) continue;
-                    String key = sound.getKey().getKey();
-                    map.put(key.toUpperCase(), sound);
-                    map.put(sound.getKey().toString().toUpperCase(), sound);
-                }
-            } else {
-                KeyAll.initializeLegacySoundMap(map);
-            }
-        }
-        catch (Exception e) {
-            KeyAll.initializeLegacySoundMap(map);
+        for (Sound sound : org.bukkit.Registry.SOUNDS) {
+            NamespacedKey nk = sound.getKey();
+            map.put(nk.getKey().toUpperCase(), sound);
+            map.put(nk.getKey().replace('.', '_').toUpperCase(), sound);
+            map.put(nk.toString().toUpperCase(), sound);
         }
         return map;
     }
@@ -357,74 +343,19 @@ implements TabCompleter {
     }
 
     private Sound getSoundByKey(String soundKey) {
-        String upperSoundKey = soundKey.toUpperCase();
-        Sound sound = SOUND_MAP.get(upperSoundKey);
+        Sound sound = SOUND_MAP.get(soundKey.toUpperCase());
         if (sound != null) {
             return sound;
         }
-        try {
-            Class<?> registryClass = Class.forName("org.bukkit.Registry");
-            Method getRegistryMethod = Bukkit.class.getMethod("getRegistry", registryClass);
-            Field soundField = registryClass.getField("SOUND");
-            Object soundRegistryConstant = soundField.get(null);
-            Object registryObj = getRegistryMethod.invoke(null, soundRegistryConstant);
-            if (registryObj != null) {
-                Object soundObj;
-                Method getMethod = registryObj.getClass().getMethod("get", NamespacedKey.class);
-                NamespacedKey key = null;
-                key = upperSoundKey.contains(":") ? NamespacedKey.fromString((String)upperSoundKey.toLowerCase()) : NamespacedKey.minecraft((String)upperSoundKey.toLowerCase());
-                if (key != null && (soundObj = getMethod.invoke(registryObj, key)) != null && soundObj instanceof Sound) {
-                    return (Sound)soundObj;
-                }
-            }
+        sound = SoundUtils.find(soundKey);
+        if (sound != null) {
+            return sound;
         }
-        catch (Exception registryClass) { CoreLog.warn("KeyAll", registryClass); }
-        try {
-            if (this.isLegacySoundAPI()) {
-                Sound[] sounds;
-                Method valuesMethod = Sound.class.getMethod("values", new Class[0]);
-                for (Sound s : sounds = (Sound[])valuesMethod.invoke(null, new Object[0])) {
-                    Method nameMethod = Sound.class.getMethod("name", new Class[0]);
-                    String name = (String)nameMethod.invoke((Object)s, new Object[0]);
-                    if (!name.equalsIgnoreCase(upperSoundKey)) continue;
-                    return s;
-                }
-            }
-        }
-        catch (Exception valuesMethod) { CoreLog.warn("KeyAll", valuesMethod); }
-        try {
-            return Sound.ENTITY_PLAYER_LEVELUP;
-        }
-        catch (Exception e) {
-            return this.getAnyAvailableSound();
-        }
+        return this.getAnyAvailableSound();
     }
 
     private Sound getAnyAvailableSound() {
-        try {
-            Iterable soundRegistry;
-            Iterator iterator;
-            Class<?> registryClass = Class.forName("org.bukkit.Registry");
-            Method getRegistryMethod = Bukkit.class.getMethod("getRegistry", registryClass);
-            Field soundField = registryClass.getField("SOUND");
-            Object soundRegistryConstant = soundField.get(null);
-            Object registryObj = getRegistryMethod.invoke(null, soundRegistryConstant);
-            if (registryObj != null && registryObj instanceof Iterable && (iterator = (soundRegistry = (Iterable)registryObj).iterator()).hasNext()) {
-                Sound s = (Sound)iterator.next();
-                return s;
-            }
-        }
-        catch (Exception e) {
-            try {
-                Method valuesMethod = Sound.class.getMethod("values", new Class[0]);
-                Sound[] sounds = (Sound[])valuesMethod.invoke(null, new Object[0]);
-                if (sounds.length > 0) {
-                    return sounds[0];
-                }
-            }
-            catch (Exception exception) { CoreLog.warn("KeyAll", exception); }
-        }
-        return null;
+        return SoundUtils.any();
     }
 
     private boolean isLegacySoundAPI() {

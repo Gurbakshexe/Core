@@ -1,5 +1,6 @@
 package exe.gurbaksh.sell.manager;
 
+import exe.gurbaksh.core.utils.SoundUtils;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.sell.Sell;
 import exe.gurbaksh.sell.manager.LangManager;
@@ -127,36 +128,11 @@ public class SetWorthManager {
     }
 
     private Sound getSoundFromRegistry(String soundName) {
-        try {
-            NamespacedKey namespacedKey;
-            Sound sound;
-            String key = soundName;
-            if (key.startsWith("minecraft:")) {
-                key = key.substring(10);
-            }
-            if ((sound = (Sound)Registry.SOUNDS.get(namespacedKey = NamespacedKey.minecraft((String)(key = key.toLowerCase())))) != null) {
-                return sound;
-            }
-            return this.getSoundByReflection(namespacedKey);
-        }
-        catch (Exception e) {
-            return null;
-        }
+        return SoundUtils.find(soundName);
     }
 
     private Sound getSoundByReflection(NamespacedKey key) {
-        try {
-            Class<?> registryClass = Class.forName("org.bukkit.Registry");
-            Method getRegistryMethod = registryClass.getMethod("getRegistry", Class.class);
-            Object soundRegistry = getRegistryMethod.invoke(null, Sound.class);
-            Method getMethod = soundRegistry.getClass().getMethod("get", NamespacedKey.class);
-            Object sound = getMethod.invoke(soundRegistry, key);
-            if (sound instanceof Sound) {
-                return (Sound)sound;
-            }
-        }
-        catch (Exception exception) { CoreLog.warn("SetWorthManager", exception); }
-        return null;
+        return (Sound)org.bukkit.Registry.SOUNDS.get(key);
     }
 
     private void loadCategoryFiles() {

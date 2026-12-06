@@ -710,18 +710,7 @@ implements Listener {
     }
 
     private Sound getSoundByReflection(NamespacedKey key) {
-        try {
-            Class<?> registryClass = Class.forName("org.bukkit.Registry");
-            Method getRegistryMethod = registryClass.getMethod("getRegistry", Class.class);
-            Object soundRegistry = getRegistryMethod.invoke(null, Sound.class);
-            Method getMethod = soundRegistry.getClass().getMethod("get", NamespacedKey.class);
-            Object sound = getMethod.invoke(soundRegistry, key);
-            if (sound != null && sound instanceof Sound) {
-                return (Sound)sound;
-            }
-        }
-        catch (Exception exception) { CoreLog.warn("SellAxeManager", exception); }
-        return null;
+        return (Sound)org.bukkit.Registry.SOUNDS.get(key);
     }
 
     private Particle matchParticleOrDefault(String name, Particle def) {
