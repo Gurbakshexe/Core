@@ -3,7 +3,7 @@ package exe.gurbaksh.shop.models;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.FeatureModule;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import exe.gurbaksh.shop.Shop;
 import exe.gurbaksh.shop.models.ShopItem;
 import exe.gurbaksh.shop.utils.EconomyManager;

@@ -3,7 +3,7 @@ package exe.gurbaksh.leaderboards.listeners;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.leaderboards.Leaderboards;
-import exe.gurbaksh.leaderboards.managers.DataManager;
+import exe.gurbaksh.leaderboards.manager.DataManager;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;

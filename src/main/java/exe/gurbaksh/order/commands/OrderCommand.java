@@ -1,7 +1,7 @@
 package exe.gurbaksh.order.commands;
 
-import exe.gurbaksh.order.GUI.OrderGUI;
-import exe.gurbaksh.order.Manager.OrderItem;
+import exe.gurbaksh.order.gui.OrderGUI;
+import exe.gurbaksh.order.manager.OrderItem;
 import exe.gurbaksh.order.Order;
 import java.util.ArrayList;
 import java.util.HashSet;

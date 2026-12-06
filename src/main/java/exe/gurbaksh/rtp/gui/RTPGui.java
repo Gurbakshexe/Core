@@ -2,7 +2,7 @@ package exe.gurbaksh.rtp.gui;
 
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.rtp.Manager.RTPManager;
+import exe.gurbaksh.rtp.manager.RTPManager;
 import exe.gurbaksh.rtp.RTP;
 import java.io.File;
 import java.util.ArrayList;

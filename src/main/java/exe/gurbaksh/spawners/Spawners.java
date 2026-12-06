@@ -3,7 +3,7 @@ package exe.gurbaksh.spawners;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.Sched;
 
-import exe.gurbaksh.core.CompactNumber;
+import exe.gurbaksh.core.utils.CompactNumber;
 import exe.gurbaksh.core.FeatureModule;
 import exe.gurbaksh.spawners.NaturalSpawnerBridge;
 import exe.gurbaksh.spawners.SpawnerCommand;

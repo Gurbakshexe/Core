@@ -1,10 +1,10 @@
 package exe.gurbaksh.spawn;
 
 import exe.gurbaksh.core.FeatureModule;
-import exe.gurbaksh.spawn.GUI.AFKGUI;
-import exe.gurbaksh.spawn.GUI.SpawnGUI;
-import exe.gurbaksh.spawn.Manager.AFKManager;
-import exe.gurbaksh.spawn.Manager.SpawnManager;
+import exe.gurbaksh.spawn.gui.AFKGUI;
+import exe.gurbaksh.spawn.gui.SpawnGUI;
+import exe.gurbaksh.spawn.manager.AFKManager;
+import exe.gurbaksh.spawn.manager.SpawnManager;
 import exe.gurbaksh.spawn.SpawnData;
 import java.util.HashMap;
 import java.util.UUID;

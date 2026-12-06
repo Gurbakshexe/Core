@@ -7,7 +7,7 @@ import exe.gurbaksh.bounty.gui.BountyGUI;
 import exe.gurbaksh.bounty.gui.ConfirmGUI;
 import exe.gurbaksh.bounty.manager.SignManager;
 import exe.gurbaksh.bounty.utils.MessageUtils;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;

@@ -1,9 +1,9 @@
 package exe.gurbaksh.paycore.commands;
 
-import exe.gurbaksh.paycore.Manager.ConfigManager;
-import exe.gurbaksh.paycore.Manager.LangManager;
-import exe.gurbaksh.paycore.Manager.MoneyManager;
-import exe.gurbaksh.paycore.Manager.PayGuiToggleManager;
+import exe.gurbaksh.paycore.manager.ConfigManager;
+import exe.gurbaksh.paycore.manager.LangManager;
+import exe.gurbaksh.paycore.manager.MoneyManager;
+import exe.gurbaksh.paycore.manager.PayGuiToggleManager;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.command.Command;

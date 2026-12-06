@@ -1,7 +1,7 @@
 package exe.gurbaksh.sell.manager;
 
 import exe.gurbaksh.core.utils.CoreLog;
-import exe.gurbaksh.core.SellOptimizationGuard;
+import exe.gurbaksh.sell.utils.SellOptimizationGuard;
 import exe.gurbaksh.sell.models.PriceModel;
 import java.io.File;
 import java.io.InputStream;

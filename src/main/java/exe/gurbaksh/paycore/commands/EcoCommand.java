@@ -1,9 +1,9 @@
 package exe.gurbaksh.paycore.commands;
 
 import exe.gurbaksh.core.utils.CoreLog;
-import exe.gurbaksh.paycore.Manager.ConfigManager;
-import exe.gurbaksh.paycore.Manager.LangManager;
-import exe.gurbaksh.paycore.Manager.MoneyManager;
+import exe.gurbaksh.paycore.manager.ConfigManager;
+import exe.gurbaksh.paycore.manager.LangManager;
+import exe.gurbaksh.paycore.manager.MoneyManager;
 import java.util.ArrayList;
 import java.util.List;
 import net.milkbowl.vault.economy.EconomyResponse;

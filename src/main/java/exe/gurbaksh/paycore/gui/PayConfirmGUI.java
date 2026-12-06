@@ -1,9 +1,9 @@
 package exe.gurbaksh.paycore.gui;
 
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.paycore.Manager.LangManager;
-import exe.gurbaksh.paycore.Manager.MoneyManager;
-import exe.gurbaksh.paycore.Manager.SoundManager;
+import exe.gurbaksh.paycore.manager.LangManager;
+import exe.gurbaksh.paycore.manager.MoneyManager;
+import exe.gurbaksh.paycore.manager.SoundManager;
 import exe.gurbaksh.paycore.Paycore;
 import java.io.File;
 import java.util.ArrayList;

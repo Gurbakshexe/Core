@@ -2,7 +2,7 @@ package exe.gurbaksh.auction.manager;
 
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.auction.AuctionHouse;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import java.io.File;
 import java.util.List;
 import org.bukkit.configuration.file.FileConfiguration;

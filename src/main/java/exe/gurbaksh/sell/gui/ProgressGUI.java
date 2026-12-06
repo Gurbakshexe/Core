@@ -2,7 +2,7 @@ package exe.gurbaksh.sell.gui;
 
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import exe.gurbaksh.sell.Sell;
 import exe.gurbaksh.sell.manager.LevelManager;
 import exe.gurbaksh.sell.manager.SellManager;

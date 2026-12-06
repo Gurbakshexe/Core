@@ -2,7 +2,7 @@ package exe.gurbaksh.auction.manager;
 
 import exe.gurbaksh.auction.AuctionHouse;
 import exe.gurbaksh.auction.manager.ConfigManager;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.List;

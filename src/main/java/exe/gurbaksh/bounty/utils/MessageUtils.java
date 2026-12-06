@@ -1,7 +1,7 @@
 package exe.gurbaksh.bounty.utils;
 
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import org.bukkit.entity.Player;
 
 public class MessageUtils {

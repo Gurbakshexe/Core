@@ -3,7 +3,7 @@ package exe.gurbaksh.leaderboards.listeners;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.leaderboards.Leaderboards;
-import exe.gurbaksh.leaderboards.managers.DataManager;
+import exe.gurbaksh.leaderboards.manager.DataManager;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

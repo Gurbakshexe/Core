@@ -1,9 +1,9 @@
 package exe.gurbaksh.leaderboards.gui;
 
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import exe.gurbaksh.leaderboards.Leaderboards;
-import exe.gurbaksh.leaderboards.managers.DataManager;
+import exe.gurbaksh.leaderboards.manager.DataManager;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

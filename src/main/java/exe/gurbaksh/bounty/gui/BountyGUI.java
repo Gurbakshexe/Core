@@ -6,7 +6,7 @@ import com.destroystokyo.paper.profile.ProfileProperty;
 import exe.gurbaksh.bounty.Bounty;
 import exe.gurbaksh.bounty.manager.SignManager;
 import exe.gurbaksh.bounty.utils.MessageUtils;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

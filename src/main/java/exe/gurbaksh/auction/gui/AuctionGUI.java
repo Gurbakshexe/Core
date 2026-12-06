@@ -10,7 +10,7 @@ import exe.gurbaksh.auction.manager.ChatSignManager;
 import exe.gurbaksh.auction.manager.GUIManager;
 import exe.gurbaksh.auction.manager.LangManager;
 import exe.gurbaksh.auction.utils.AuctionItem;
-import exe.gurbaksh.core.GuiPagination;
+import exe.gurbaksh.core.utils.GuiPagination;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;

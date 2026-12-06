@@ -1,12 +1,12 @@
 package exe.gurbaksh.paycore.commands;
 
 import exe.gurbaksh.core.utils.CoreLog;
-import exe.gurbaksh.paycore.Manager.ConfigManager;
-import exe.gurbaksh.paycore.Manager.LangManager;
-import exe.gurbaksh.paycore.Manager.MoneyManager;
-import exe.gurbaksh.paycore.Manager.PayGuiToggleManager;
-import exe.gurbaksh.paycore.Manager.PayToggleManager;
-import exe.gurbaksh.paycore.Manager.SoundManager;
+import exe.gurbaksh.paycore.manager.ConfigManager;
+import exe.gurbaksh.paycore.manager.LangManager;
+import exe.gurbaksh.paycore.manager.MoneyManager;
+import exe.gurbaksh.paycore.manager.PayGuiToggleManager;
+import exe.gurbaksh.paycore.manager.PayToggleManager;
+import exe.gurbaksh.paycore.manager.SoundManager;
 import exe.gurbaksh.paycore.Paycore;
 import exe.gurbaksh.paycore.gui.PayConfirmGUI;
 import java.util.ArrayList;

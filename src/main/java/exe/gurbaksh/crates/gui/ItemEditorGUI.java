@@ -2,7 +2,7 @@ package exe.gurbaksh.crates.gui;
 
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import exe.gurbaksh.crates.Crates;
 import exe.gurbaksh.crates.manager.CrateManager;
 import java.io.File;

@@ -1,6 +1,6 @@
 package exe.gurbaksh.sell.placeholders;
 
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import exe.gurbaksh.sell.Sell;
 import java.util.ArrayList;
 import java.util.Comparator;

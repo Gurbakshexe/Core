@@ -2,7 +2,7 @@ package exe.gurbaksh.shop.utils;
 
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.FeatureModule;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;

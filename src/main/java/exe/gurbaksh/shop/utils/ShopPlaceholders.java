@@ -2,7 +2,7 @@ package exe.gurbaksh.shop.utils;
 
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.CoreBridge;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import exe.gurbaksh.shop.Shop;
 import exe.gurbaksh.shop.utils.EconomyManager;
 import exe.gurbaksh.shop.utils.PlayerDataManager;

@@ -1,7 +1,7 @@
 package exe.gurbaksh.rtp;
 
 import exe.gurbaksh.core.FeatureModule;
-import exe.gurbaksh.rtp.Manager.RTPManager;
+import exe.gurbaksh.rtp.manager.RTPManager;
 import exe.gurbaksh.rtp.gui.QueueGUI;
 import exe.gurbaksh.rtp.gui.RTPGui;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;

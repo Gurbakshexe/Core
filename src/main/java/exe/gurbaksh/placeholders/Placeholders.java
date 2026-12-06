@@ -3,7 +3,7 @@ package exe.gurbaksh.placeholders;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.core.FeatureModule;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;

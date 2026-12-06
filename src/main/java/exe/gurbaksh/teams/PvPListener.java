@@ -1,6 +1,6 @@
 package exe.gurbaksh.teams;
 
-import exe.gurbaksh.teams.Manager.DataManager;
+import exe.gurbaksh.teams.manager.DataManager;
 import exe.gurbaksh.teams.Team;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;

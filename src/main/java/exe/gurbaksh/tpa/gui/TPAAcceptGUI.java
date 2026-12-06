@@ -1,7 +1,7 @@
 package exe.gurbaksh.tpa.gui;
 
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.tpa.Manager.TPARequest;
+import exe.gurbaksh.tpa.manager.TPARequest;
 import exe.gurbaksh.tpa.TPA;
 import java.util.ArrayList;
 import java.util.List;

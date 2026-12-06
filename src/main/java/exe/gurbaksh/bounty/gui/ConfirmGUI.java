@@ -3,7 +3,7 @@ package exe.gurbaksh.bounty.gui;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.bounty.Bounty;
 import exe.gurbaksh.bounty.utils.MessageUtils;
-import exe.gurbaksh.core.NumberFormatting;
+import exe.gurbaksh.core.utils.NumberFormatting;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

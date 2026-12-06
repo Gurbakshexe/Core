@@ -1,8 +1,8 @@
 package exe.gurbaksh.teams;
 
 import exe.gurbaksh.core.utils.ColorUtils;
-import exe.gurbaksh.teams.Manager.DataManager;
-import exe.gurbaksh.teams.Manager.TeamManager;
+import exe.gurbaksh.teams.manager.DataManager;
+import exe.gurbaksh.teams.manager.TeamManager;
 import exe.gurbaksh.teams.Team;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.OfflinePlayer;
