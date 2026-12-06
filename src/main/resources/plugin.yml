@@ -7,7 +7,7 @@ main: exe.gurbaksh.core.CoreManaged
 api-version: '1.21'
 author: Gurbaksh
 description: Core server feature bundle with a built-in Vault-compatible economy
-folia-supported: false
+folia-supported: true
 load: POSTWORLD
 provides:
 - Vault
