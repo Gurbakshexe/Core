@@ -15,7 +15,6 @@ import exe.gurbaksh.teams.Manager.TeamRankManager;
 import exe.gurbaksh.teams.Papi1;
 import exe.gurbaksh.teams.PvPListener;
 import exe.gurbaksh.teams.TeamChatListener;
-import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -24,7 +23,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
@@ -35,7 +33,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitTask;
+import exe.gurbaksh.core.Sched;
 
 public class Team
 extends FeatureModule
@@ -138,132 +136,65 @@ TabCompleter {
     }
 
     public void runTaskAsynchronously(Runnable task) {
-        if (this.isFolia) {
-            this.getServer().getAsyncScheduler().runNow((Plugin)this, scheduledTask -> task.run());
-        } else {
-            this.getServer().getScheduler().runTaskAsynchronously((Plugin)this, task);
-        }
+        Sched.async((Plugin)this, task);
     }
 
     public void runTaskLaterAsynchronously(Runnable task, long delay) {
-        if (this.isFolia) {
-            this.getServer().getAsyncScheduler().runDelayed((Plugin)this, scheduledTask -> task.run(), delay * 50L, TimeUnit.MILLISECONDS);
-        } else {
-            this.getServer().getScheduler().runTaskLaterAsynchronously((Plugin)this, task, delay);
-        }
+        Sched.asyncLater((Plugin)this, task, delay);
     }
 
     public void runTaskTimerAsynchronously(Runnable task, long delay, long period) {
-        if (this.isFolia) {
-            this.getServer().getAsyncScheduler().runAtFixedRate((Plugin)this, scheduledTask -> task.run(), delay * 50L, period * 50L, TimeUnit.MILLISECONDS);
-        } else {
-            this.getServer().getScheduler().runTaskTimerAsynchronously((Plugin)this, task, delay, period);
-        }
+        Sched.asyncTimer((Plugin)this, task, delay, period);
     }
 
     public void runTask(Player player, Runnable task) {
-        if (this.isFolia) {
-            player.getScheduler().run((Plugin)this, scheduledTask -> task.run(), null);
-        } else {
-            this.getServer().getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.entity((Plugin)this, (Entity)player, task);
     }
 
     public void runTask(Runnable task) {
-        if (this.isFolia) {
-            this.getServer().getGlobalRegionScheduler().run((Plugin)this, scheduledTask -> task.run());
-        } else {
-            this.getServer().getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.global((Plugin)this, task);
     }
 
     public void runTaskLater(Player player, Runnable task, long delay) {
-        if (this.isFolia) {
-            player.getScheduler().runDelayed((Plugin)this, scheduledTask -> task.run(), null, delay);
-        } else {
-            this.getServer().getScheduler().runTaskLater((Plugin)this, task, delay);
-        }
+        Sched.entityLater((Plugin)this, (Entity)player, task, delay);
     }
 
     public void runTaskLater(Runnable task, long delay) {
-        if (this.isFolia) {
-            this.getServer().getGlobalRegionScheduler().runDelayed((Plugin)this, scheduledTask -> task.run(), delay);
-        } else {
-            this.getServer().getScheduler().runTaskLater((Plugin)this, task, delay);
-        }
+        Sched.globalLater((Plugin)this, task, delay);
     }
 
     public void runTaskTimer(Player player, Runnable task, long delay, long period) {
-        if (this.isFolia) {
-            player.getScheduler().runAtFixedRate((Plugin)this, scheduledTask -> task.run(), null, delay, period);
-        } else {
-            this.getServer().getScheduler().runTaskTimer((Plugin)this, task, delay, period);
-        }
+        Sched.entityTimer((Plugin)this, (Entity)player, task, delay, period);
     }
 
     public void runTaskTimer(Runnable task, long delay, long period) {
-        if (this.isFolia) {
-            this.getServer().getGlobalRegionScheduler().runAtFixedRate((Plugin)this, scheduledTask -> task.run(), delay, period);
-        } else {
-            this.getServer().getScheduler().runTaskTimer((Plugin)this, task, delay, period);
-        }
+        Sched.globalTimer((Plugin)this, task, delay, period);
     }
 
     public void runTaskAtLocation(Location location, Runnable task) {
-        if (this.isFolia) {
-            this.getServer().getRegionScheduler().run((Plugin)this, location, scheduledTask -> task.run());
-        } else {
-            this.getServer().getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.region((Plugin)this, location, task);
     }
 
     public void runTaskLaterAtLocation(Location location, Runnable task, long delay) {
-        if (this.isFolia) {
-            this.getServer().getRegionScheduler().runDelayed((Plugin)this, location, scheduledTask -> task.run(), delay);
-        } else {
-            this.getServer().getScheduler().runTaskLater((Plugin)this, task, delay);
-        }
+        Sched.regionLater((Plugin)this, location, task, delay);
     }
 
     public void runTaskTimerAtLocation(Location location, Runnable task, long delay, long period) {
-        if (this.isFolia) {
-            this.getServer().getRegionScheduler().runAtFixedRate((Plugin)this, location, scheduledTask -> task.run(), delay, period);
-        } else {
-            this.getServer().getScheduler().runTaskTimer((Plugin)this, task, delay, period);
-        }
+        Sched.regionTimer((Plugin)this, location, task, delay, period);
     }
 
     public Object runGlobalTimer(Runnable task, long delay, long period) {
-        if (this.isFolia) {
-            return this.getServer().getGlobalRegionScheduler().runAtFixedRate((Plugin)this, scheduledTask -> task.run(), delay, period);
-        }
-        return this.getServer().getScheduler().runTaskTimer((Plugin)this, task, delay, period);
+        return Sched.globalTimer((Plugin)this, task, delay, period);
     }
 
     public void cancelTask(Object task) {
-        if (task == null) {
-            return;
-        }
-        if (this.isFolia) {
-            if (task instanceof ScheduledTask) {
-                ((ScheduledTask)task).cancel();
-            }
-        } else if (task instanceof BukkitTask) {
-            ((BukkitTask)task).cancel();
-        } else if (task instanceof Integer) {
-            this.getServer().getScheduler().cancelTask(((Integer)task).intValue());
-        } else if (task instanceof Number) {
-            this.getServer().getScheduler().cancelTask(((Number)task).intValue());
+        if (task instanceof Sched.Handle) {
+            ((Sched.Handle)task).cancel();
         }
     }
 
     public void cancelAllTasks() {
-        if (this.isFolia) {
-            this.getServer().getGlobalRegionScheduler().cancelTasks((Plugin)this);
-            this.getServer().getAsyncScheduler().cancelTasks((Plugin)this);
-        } else {
-            this.getServer().getScheduler().cancelTasks((Plugin)this);
-        }
+        Sched.cancelAll((Plugin)this);
     }
 
     public boolean isFolia() {

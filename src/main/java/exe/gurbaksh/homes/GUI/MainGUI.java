@@ -1,15 +1,7 @@
 package exe.gurbaksh.homes.GUI;
 
+import exe.gurbaksh.core.region.Regions;
 import exe.gurbaksh.core.utils.CoreLog;
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldedit.extent.Extent;
-import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.world.World;
-import com.sk89q.worldguard.WorldGuard;
-import com.sk89q.worldguard.protection.ApplicableRegionSet;
-import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import com.sk89q.worldguard.protection.regions.RegionContainer;
-import com.sk89q.worldguard.protection.regions.RegionQuery;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.homes.Home;
 import exe.gurbaksh.homes.Manager.DataManager;
@@ -118,14 +110,12 @@ implements Listener {
     }
 
     private boolean checkWorldGuardRegion(Location location) {
-        World world = BukkitAdapter.adapt((org.bukkit.World)location.getWorld());
-        BlockVector3 blockVector = BukkitAdapter.asBlockVector((Location)location);
-        com.sk89q.worldedit.util.Location weLocation = new com.sk89q.worldedit.util.Location((Extent)world, (double)blockVector.getX(), (double)blockVector.getY(), (double)blockVector.getZ());
-        RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-        RegionQuery query = container.createQuery();
-        ApplicableRegionSet regions = query.getApplicableRegions(weLocation);
-        for (ProtectedRegion region : regions) {
-            if (!this.blockedRegions.contains(region.getId())) continue;
+        java.util.List<String> ids = Regions.idsAt(location);
+        if (ids == null) {
+            return false;
+        }
+        for (String id : ids) {
+            if (!this.blockedRegions.contains(id)) continue;
             return true;
         }
         return false;
@@ -135,19 +125,14 @@ implements Listener {
         if (this.worldGuardEnabled == null || !this.worldGuardEnabled.booleanValue()) {
             return null;
         }
-        try {
-            World world = BukkitAdapter.adapt((org.bukkit.World)location.getWorld());
-            BlockVector3 blockVector = BukkitAdapter.asBlockVector((Location)location);
-            com.sk89q.worldedit.util.Location weLocation = new com.sk89q.worldedit.util.Location((Extent)world, (double)blockVector.getX(), (double)blockVector.getY(), (double)blockVector.getZ());
-            RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-            RegionQuery query = container.createQuery();
-            ApplicableRegionSet regions = query.getApplicableRegions(weLocation);
-            for (ProtectedRegion region : regions) {
-                if (!this.blockedRegions.contains(region.getId())) continue;
-                return region.getId();
-            }
+        java.util.List<String> ids = Regions.idsAt(location);
+        if (ids == null) {
+            return null;
         }
-        catch (Throwable throwable) { CoreLog.warn("MainGUI", throwable); }
+        for (String id : ids) {
+            if (!this.blockedRegions.contains(id)) continue;
+            return id;
+        }
         return null;
     }
 

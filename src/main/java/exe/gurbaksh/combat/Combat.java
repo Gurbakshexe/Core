@@ -1,18 +1,10 @@
 package exe.gurbaksh.combat;
 
+import exe.gurbaksh.core.region.Regions;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
 import exe.gurbaksh.core.Sched;
 
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldedit.extent.Extent;
-import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.world.World;
-import com.sk89q.worldguard.WorldGuard;
-import com.sk89q.worldguard.protection.ApplicableRegionSet;
-import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import com.sk89q.worldguard.protection.regions.RegionContainer;
-import com.sk89q.worldguard.protection.regions.RegionQuery;
 import exe.gurbaksh.combat.PlaceholderManager;
 import exe.gurbaksh.combat.SoundManager;
 import exe.gurbaksh.core.CoreBridge;
@@ -223,20 +215,13 @@ TabCompleter {
         if (!this.worldGuardEnabled.booleanValue()) {
             return false;
         }
-        try {
-            World world = BukkitAdapter.adapt((org.bukkit.World)location.getWorld());
-            BlockVector3 blockVector = BukkitAdapter.asBlockVector((Location)location);
-            com.sk89q.worldedit.util.Location weLocation = new com.sk89q.worldedit.util.Location((Extent)world, (double)blockVector.getX(), (double)blockVector.getY(), (double)blockVector.getZ());
-            RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-            RegionQuery query = container.createQuery();
-            ApplicableRegionSet regions = query.getApplicableRegions(weLocation);
-            for (ProtectedRegion region : regions) {
-                if (!this.blockedRegions.contains(region.getId())) continue;
-                return true;
-            }
+        java.util.List<String> ids = Regions.idsAt(location);
+        if (ids == null) {
+            return false;
         }
-        catch (Throwable regionError) {
-            CoreLog.debug("Combat", regionError);
+        for (String id : ids) {
+            if (!this.blockedRegions.contains(id)) continue;
+            return true;
         }
         return false;
     }
@@ -248,33 +233,24 @@ TabCompleter {
         if (!this.worldGuardEnabled.booleanValue()) {
             return false;
         }
-        try {
-            World world = BukkitAdapter.adapt((org.bukkit.World)location.getWorld());
-            BlockVector3 blockVector = BukkitAdapter.asBlockVector((Location)location);
-            com.sk89q.worldedit.util.Location weLocation = new com.sk89q.worldedit.util.Location((Extent)world, (double)blockVector.getX(), (double)blockVector.getY(), (double)blockVector.getZ());
-            RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-            RegionQuery query = container.createQuery();
-            ApplicableRegionSet regions = query.getApplicableRegions(weLocation);
-            if (this.combatRegions != null && !this.combatRegions.isEmpty()) {
-                boolean inCombatRegion = false;
-                for (ProtectedRegion region : regions) {
-                    String regionId = region.getId();
-                    if (!this.combatRegions.contains(regionId)) continue;
-                    inCombatRegion = true;
-                }
-                return !inCombatRegion;
-            }
-            if (this.blacklistRegions == null || this.blacklistRegions.isEmpty()) {
-                return false;
-            }
-            for (ProtectedRegion region : regions) {
-                String regionId = region.getId();
-                if (!this.blacklistRegions.contains(regionId)) continue;
-                return true;
-            }
+        java.util.List<String> ids = Regions.idsAt(location);
+        if (ids == null) {
+            return false;
         }
-        catch (Throwable regionError) {
-            CoreLog.debug("Combat", regionError);
+        if (this.combatRegions != null && !this.combatRegions.isEmpty()) {
+            boolean inCombatRegion = false;
+            for (String id : ids) {
+                if (!this.combatRegions.contains(id)) continue;
+                inCombatRegion = true;
+            }
+            return !inCombatRegion;
+        }
+        if (this.blacklistRegions == null || this.blacklistRegions.isEmpty()) {
+            return false;
+        }
+        for (String id : ids) {
+            if (!this.blacklistRegions.contains(id)) continue;
+            return true;
         }
         return false;
     }
@@ -289,20 +265,13 @@ TabCompleter {
         if (this.blockedRegions == null || this.blockedRegions.isEmpty()) {
             return false;
         }
-        try {
-            World world = BukkitAdapter.adapt((org.bukkit.World)location.getWorld());
-            BlockVector3 blockVector = BukkitAdapter.asBlockVector((Location)location);
-            com.sk89q.worldedit.util.Location weLocation = new com.sk89q.worldedit.util.Location((Extent)world, (double)blockVector.getX(), (double)blockVector.getY(), (double)blockVector.getZ());
-            RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-            RegionQuery query = container.createQuery();
-            ApplicableRegionSet regions = query.getApplicableRegions(weLocation);
-            for (ProtectedRegion region : regions) {
-                if (!this.blockedRegions.contains(region.getId())) continue;
-                return true;
-            }
+        java.util.List<String> ids = Regions.idsAt(location);
+        if (ids == null) {
+            return false;
         }
-        catch (Throwable regionError) {
-            CoreLog.debug("Combat", regionError);
+        for (String id : ids) {
+            if (!this.blockedRegions.contains(id)) continue;
+            return true;
         }
         return false;
     }

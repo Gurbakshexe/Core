@@ -1,14 +1,8 @@
 package exe.gurbaksh.rtp.Manager;
 
+import exe.gurbaksh.core.region.Regions;
 import exe.gurbaksh.core.utils.CoreLog;
 import exe.gurbaksh.core.utils.ColorUtils;
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.world.World;
-import com.sk89q.worldguard.WorldGuard;
-import com.sk89q.worldguard.protection.ApplicableRegionSet;
-import com.sk89q.worldguard.protection.managers.RegionManager;
-import com.sk89q.worldguard.protection.regions.RegionContainer;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.rtp.Manager.RTPManager;
 import exe.gurbaksh.rtp.RTP;
@@ -498,20 +492,14 @@ implements Listener {
             if (!loc.getWorld().getName().equals(this.zoneWorld)) {
                 return false;
             }
-            try {
-                RegionContainer container = WorldGuard.getInstance().getPlatform().getRegionContainer();
-                World editWorld = BukkitAdapter.adapt((org.bukkit.World)loc.getWorld());
-                RegionManager regionManager = container.get(editWorld);
-                if (regionManager == null) {
-                    return false;
-                }
-                BlockVector3 vector = BukkitAdapter.asBlockVector((Location)loc);
-                ApplicableRegionSet regions = regionManager.getApplicableRegions(vector);
-                return regions.getRegions().stream().anyMatch(r -> r.getId().equalsIgnoreCase(this.zoneRegion));
-            }
-            catch (Exception e) {
+            java.util.List<String> ids = Regions.idsAt(loc);
+            if (ids == null) {
                 return false;
             }
+            for (String id : ids) {
+                if (id.equalsIgnoreCase(this.zoneRegion)) return true;
+            }
+            return false;
         }
     }
 

@@ -25,7 +25,8 @@
     <repository><id>minecraft-libraries</id><url>https://libraries.minecraft.net</url></repository>
   </repositories>
 
-  <!-- Every dependency is provided by the server or by another plugin: nothing is shaded into the jar.
+  <!-- Only VaultAPI is shaded into the jar: Core ships its own Vault-compatible economy (Paycore), so the
+       Economy classes must exist even when no Vault plugin is installed. Everything else is provided.
        Adventure (MiniMessage, legacy and plain serializers used by ColorUtils) ships with paper-api. -->
   <dependencies>
     <dependency>
@@ -38,7 +39,10 @@
       <groupId>com.github.MilkBowl</groupId>
       <artifactId>VaultAPI</artifactId>
       <version>1.7.1</version>
-      <scope>provided</scope>
+      <scope>compile</scope>
+      <exclusions>
+        <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>me.clip</groupId>
@@ -89,6 +93,29 @@
             <arg>10000</arg>
           </compilerArgs>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <artifactSet>
+                <includes><include>com.github.MilkBowl:VaultAPI</include></includes>
+              </artifactSet>
+              <filters>
+                <filter>
+                  <artifact>com.github.MilkBowl:VaultAPI</artifact>
+                  <excludes><exclude>META-INF/**</exclude><exclude>plugin.yml</exclude></excludes>
+                </filter>
+              </filters>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>

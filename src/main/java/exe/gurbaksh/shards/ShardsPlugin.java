@@ -1,12 +1,7 @@
 package exe.gurbaksh.shards;
 
+import exe.gurbaksh.core.region.Regions;
 import exe.gurbaksh.core.utils.CoreLog;
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldguard.WorldGuard;
-import com.sk89q.worldguard.protection.ApplicableRegionSet;
-import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import com.sk89q.worldguard.protection.regions.RegionContainer;
-import com.sk89q.worldguard.protection.regions.RegionQuery;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.core.FeatureModule;
 import exe.gurbaksh.shards.Command.ShardsCommand;
@@ -66,7 +61,6 @@ implements Listener {
     private Economy economy;
     private boolean isFolia = false;
     private boolean worldGuardEnabled = false;
-    private RegionContainer regionContainer;
     private final Map<UUID, Boolean> lastRegionStatus = new ConcurrentHashMap<UUID, Boolean>();
 
     @Override
@@ -260,38 +254,22 @@ implements Listener {
      * Lifted jumps to return sites
      */
     private void setupWorldGuard() {
-        Plugin wgPlugin = CoreBridge.getPlugin(this.getServer().getPluginManager(), "WorldGuard");
-        if (wgPlugin == null || !wgPlugin.isEnabled()) return;
-        try {
-            this.regionContainer = WorldGuard.getInstance().getPlatform().getRegionContainer();
-            this.worldGuardEnabled = true;
-            if (!this.enabledRegions.isEmpty()) return;
-        }
-        catch (Exception e) {
-            this.worldGuardEnabled = false;
-        }
+        this.worldGuardEnabled = Regions.isAvailable();
     }
 
     public boolean isInAllowedRegion(Player player) {
         if (!this.worldGuardEnabled || this.enabledRegions.isEmpty()) {
             return true;
         }
-        try {
-            Location loc = player.getLocation();
-            RegionQuery query = this.regionContainer.createQuery();
-            ApplicableRegionSet regions = query.getApplicableRegions(BukkitAdapter.adapt((Location)loc));
-            if (regions.size() == 0) {
-                return false;
-            }
-            for (ProtectedRegion region : regions) {
-                if (!this.enabledRegions.contains(region.getId())) continue;
-                return true;
-            }
-            return false;
-        }
-        catch (Exception e) {
+        java.util.List<String> ids = Regions.idsAt(player.getLocation());
+        if (ids == null) {
             return true;
         }
+        for (String id : ids) {
+            if (!this.enabledRegions.contains(id)) continue;
+            return true;
+        }
+        return false;
     }
 
     public List<String> getPlayerRegions(Player player) {
@@ -299,15 +277,10 @@ implements Listener {
         if (!this.worldGuardEnabled) {
             return playerRegions;
         }
-        try {
-            Location loc = player.getLocation();
-            RegionQuery query = this.regionContainer.createQuery();
-            ApplicableRegionSet regions = query.getApplicableRegions(BukkitAdapter.adapt((Location)loc));
-            for (ProtectedRegion region : regions) {
-                playerRegions.add(region.getId());
-            }
+        java.util.List<String> ids = Regions.idsAt(player.getLocation());
+        if (ids != null) {
+            playerRegions.addAll(ids);
         }
-        catch (Exception exception) { CoreLog.warn("ShardsPlugin", exception); }
         return playerRegions;
     }
 

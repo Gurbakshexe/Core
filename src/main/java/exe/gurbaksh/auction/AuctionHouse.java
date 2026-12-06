@@ -21,10 +21,12 @@ import exe.gurbaksh.auction.manager.WebhookManager;
 import exe.gurbaksh.auction.utils.PendingPayment;
 import exe.gurbaksh.core.CoreBridge;
 import exe.gurbaksh.core.FeatureModule;
+import exe.gurbaksh.core.Sched;
 import java.io.File;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -55,8 +57,8 @@ implements Listener {
     private PlayerDataManager playerDataManager;
     private WebhookManager webhookManager;
     private boolean isFolia;
-    private final Map<Integer, Object> taskMap = new ConcurrentHashMap<Integer, Object>();
-    private int taskIdCounter = 0;
+    private final Map<Integer, Sched.Handle> taskMap = new ConcurrentHashMap<Integer, Sched.Handle>();
+    private final AtomicInteger taskIdCounter = new AtomicInteger(0);
 
     @Override
     public void onEnable() {
@@ -255,139 +257,107 @@ implements Listener {
         if (task == null) {
             return;
         }
-        if (this.isFolia) {
-            this.getServer().getGlobalRegionScheduler().run((Plugin)this, scheduledTask -> task.run());
-        } else {
-            Bukkit.getScheduler().runTaskAsynchronously((Plugin)this, task);
-        }
+        Sched.async((Plugin)this, task);
     }
 
     public void runGlobal(Runnable task) {
         if (task == null) {
             return;
         }
-        if (this.isFolia) {
-            this.getServer().getGlobalRegionScheduler().run((Plugin)this, scheduledTask -> task.run());
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.global((Plugin)this, task);
     }
 
     public void runForPlayer(Player player, Runnable task) {
         if (player == null || task == null) {
             return;
         }
-        if (this.isFolia) {
-            player.getScheduler().run((Plugin)this, scheduledTask -> task.run(), null);
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.entity((Plugin)this, player, task);
     }
 
     public void runAtLocation(Location location, Runnable task) {
         if (location == null || task == null) {
             return;
         }
-        if (this.isFolia) {
-            this.getServer().getRegionScheduler().run((Plugin)this, location, scheduledTask -> task.run());
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.region((Plugin)this, location, task);
     }
 
     public void runForEntity(Entity entity, Runnable task) {
         if (entity == null || task == null) {
             return;
         }
-        if (this.isFolia) {
-            entity.getScheduler().run((Plugin)this, scheduledTask -> task.run(), null);
-        } else {
-            Bukkit.getScheduler().runTask((Plugin)this, task);
-        }
+        Sched.entity((Plugin)this, entity, task);
     }
 
     public int runLater(Runnable task, long delayTicks) {
         if (task == null) {
             return -1;
         }
-        if (this.isFolia) {
-            int taskId = ++this.taskIdCounter;
-            this.getServer().getGlobalRegionScheduler().runDelayed((Plugin)this, scheduledTask -> {
-                try {
-                    task.run();
-                }
-                finally {
-                    this.taskMap.remove(taskId);
-                }
-            }, delayTicks);
-            this.taskMap.put(taskId, new Object());
-            return taskId;
-        }
-        return Bukkit.getScheduler().runTaskLater((Plugin)this, task, delayTicks).getTaskId();
+        final int taskId = this.taskIdCounter.incrementAndGet();
+        Sched.Handle handle = Sched.globalLater((Plugin)this, () -> {
+            try {
+                task.run();
+            }
+            finally {
+                this.taskMap.remove(taskId);
+            }
+        }, delayTicks);
+        this.taskMap.put(taskId, handle);
+        return taskId;
     }
 
     public int runLaterForPlayer(Player player, Runnable task, long delayTicks) {
         if (player == null || task == null) {
             return -1;
         }
-        if (this.isFolia) {
-            int taskId = ++this.taskIdCounter;
-            player.getScheduler().runDelayed((Plugin)this, scheduledTask -> {
-                try {
-                    task.run();
-                }
-                finally {
-                    this.taskMap.remove(taskId);
-                }
-            }, null, delayTicks);
-            this.taskMap.put(taskId, new Object());
-            return taskId;
-        }
-        return Bukkit.getScheduler().runTaskLater((Plugin)this, task, delayTicks).getTaskId();
+        final int taskId = this.taskIdCounter.incrementAndGet();
+        Sched.Handle handle = Sched.entityLater((Plugin)this, player, () -> {
+            try {
+                task.run();
+            }
+            finally {
+                this.taskMap.remove(taskId);
+            }
+        }, delayTicks);
+        this.taskMap.put(taskId, handle);
+        return taskId;
     }
 
     public int runTimer(Runnable task, long delayTicks, long periodTicks) {
         if (task == null) {
             return -1;
         }
-        if (this.isFolia) {
-            int taskId = ++this.taskIdCounter;
-            Object marker = new Object();
-            this.taskMap.put(taskId, marker);
-            this.getServer().getGlobalRegionScheduler().runAtFixedRate((Plugin)this, scheduledTask -> {
-                if (!this.taskMap.containsKey(taskId) || this.taskMap.get(taskId) != marker) {
-                    scheduledTask.cancel();
-                    return;
-                }
-                try {
-                    task.run();
-                }
-                catch (Exception e) {
-                    CoreLog.error("AuctionHouse", e);
-                }
-            }, delayTicks, periodTicks);
-            return taskId;
-        }
-        return Bukkit.getScheduler().runTaskTimer((Plugin)this, task, delayTicks, periodTicks).getTaskId();
+        final int taskId = this.taskIdCounter.incrementAndGet();
+        Sched.Handle handle = Sched.globalTimer((Plugin)this, () -> {
+            if (!this.taskMap.containsKey(taskId)) {
+                return;
+            }
+            try {
+                task.run();
+            }
+            catch (Exception e) {
+                CoreLog.error("AuctionHouse", e);
+            }
+        }, delayTicks, periodTicks);
+        this.taskMap.put(taskId, handle);
+        return taskId;
     }
 
     public void cancelTask(int taskId) {
         if (taskId == -1) {
             return;
         }
-        if (this.isFolia) {
-            this.taskMap.remove(taskId);
-        } else {
-            Bukkit.getScheduler().cancelTask(taskId);
+        Sched.Handle handle = this.taskMap.remove(taskId);
+        if (handle != null) {
+            handle.cancel();
         }
     }
 
     public void cancelAllTasks() {
-        if (this.isFolia) {
-            this.taskMap.clear();
-        } else {
-            Bukkit.getScheduler().cancelTasks((Plugin)this);
+        for (Sched.Handle handle : this.taskMap.values()) {
+            handle.cancel();
         }
+        this.taskMap.clear();
+        Sched.cancelAll((Plugin)this);
     }
 
     public void playConfiguredSound(Player player, String configPath) {

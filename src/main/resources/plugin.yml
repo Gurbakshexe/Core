@@ -1,241 +1,392 @@
+# Core plugin descriptor. Commands are routed to feature modules by exe.gurbaksh.core.Core.
+# provides: Vault -> Paycore registers a Vault Economy provider, so no separate Vault plugin is needed.
+# WorldGuard is optional; it is only touched through exe.gurbaksh.core.region.Regions.
 name: Core
 version: '${project.version}'
 main: exe.gurbaksh.core.CoreManaged
 api-version: '1.21'
 author: Gurbaksh
-folia-supported: true
+description: Core server feature bundle with a built-in Vault-compatible economy
+folia-supported: false
+load: POSTWORLD
 provides:
 - Vault
 depend:
 - PlaceholderAPI
 softdepend:
-- Vault
 - LuckPerms
 - WorldGuard
 commands:
   ah:
     aliases:
     - auction
+    description: Open the auction house
+    usage: /<command>
   ahfastbuytoggle:
     aliases:
     - auctionfastbuytoggle
+    description: Toggle fast-buy confirmation in the auction house
+    usage: /<command>
   ahfastselltoggle:
     aliases:
     - auctionfastselltoggle
-  baltop: null
-  billford: null
-  bounty: null
-  combat: null
+    description: Toggle fast-sell confirmation in the auction house
+    usage: /<command>
+  baltop:
+    description: Show the richest players
+    usage: /<command>
+  billford:
+    description: Open the Billford menu
+    usage: /<command>
+  bounty:
+    description: Place or view bounties
+    usage: /<command>
+  combat:
+    description: Manage combat tagging
+    usage: /<command>
   crate:
     aliases:
     - crates
-  deathmessages: null
+    description: Manage and open crates
+    usage: /<command>
+  deathmessages:
+    description: Toggle death messages
+    usage: /<command>
   chathover:
     description: Reloads the ChatHover feature configuration
     usage: /chathover reload
-  discord: {}
+  discord:
+    description: Show the Discord invite
+    usage: /<command>
   home:
     aliases:
     - homes
-  sethome: null
-  delhome: null
-  keyall: null
-  killreward: null
+    description: Teleport to or manage your homes
+    usage: /<command>
+  sethome:
+    description: Set a home
+    usage: /<command>
+  delhome:
+    description: Delete a home
+    usage: /<command>
+  keyall:
+    description: Give a crate key to everyone online
+    usage: /<command>
+  killreward:
+    description: Manage kill rewards
+    usage: /<command>
   leaderboards:
     aliases:
     - leaderboard
+    description: Show leaderboards
+    usage: /<command>
   msg:
     aliases:
     - tell
     - whisper
     - w
+    description: Send a private message
+    usage: /<command>
   reply:
     aliases:
     - r
-  msgblock: null
-  msgunblock: null
-  msgtoggle: null
+    description: Reply to your last private message
+    usage: /<command>
+  msgblock:
+    description: Block private messages from a player
+    usage: /<command>
+  msgunblock:
+    description: Unblock private messages from a player
+    usage: /<command>
+  msgtoggle:
+    description: Toggle receiving private messages
+    usage: /<command>
   media:
     description: Opens the media rank GUI
     usage: /media
     permission: media.use
-  pay: null
+  pay:
+    description: Pay another player
+    usage: /<command>
   money:
     aliases:
     - bal
     - balance
-  eco: null
-  paytoggle: null
-  payguitoggle: null
-  rtp: null
+    description: Show your balance
+    usage: /<command>
+  eco:
+    description: Administer player balances
+    usage: /<command>
+  paytoggle:
+    description: Toggle receiving payments
+    usage: /<command>
+  payguitoggle:
+    description: Toggle the pay GUI
+    usage: /<command>
+  rtp:
+    description: Teleport to a random location
+    usage: /<command>
   rtpqueue:
     aliases:
     - rtpq
-  rules: null
-  sell: null
-  worth: null
-  sellaxe: null
-  worthtoggle: null
-  sellhistory: null
-  setworth: null
-  settings: null
+    description: Join the random teleport queue
+    usage: /<command>
+  rules:
+    description: Show the server rules
+    usage: /<command>
+  sell:
+    description: Sell items
+    usage: /<command>
+  worth:
+    description: Show the worth of an item
+    usage: /<command>
+  sellaxe:
+    description: Get the sell axe
+    usage: /<command>
+  worthtoggle:
+    description: Toggle worth lore on items
+    usage: /<command>
+  sellhistory:
+    description: Show your sell history
+    usage: /<command>
+  setworth:
+    description: Set the worth of an item
+    usage: /<command>
+  settings:
+    description: Open your personal settings
+    usage: /<command>
   shop:
     permission: shop.use
-  spawn: null
+    description: Open the shop
+    usage: /<command>
+  spawn:
+    description: Teleport to spawn
+    usage: /<command>
   setspawn:
     permission: spawn.admin
+    description: Create a spawn point
+    usage: /<command>
   delspawn:
     permission: spawn.admin
+    description: Delete a spawn point
+    usage: /<command>
   spawns:
     permission: spawn.use
-  afk: null
+    description: List spawn points
+    usage: /<command>
+  afk:
+    description: Teleport to the AFK area
+    usage: /<command>
   setafk:
     permission: afk.admin
+    description: Create an AFK area
+    usage: /<command>
   delafk:
     permission: afk.admin
+    description: Delete an AFK area
+    usage: /<command>
   afks:
     permission: afk.use
-  stats: null
-  store: null
-  tpa: null
-  tpahere: null
-  tpaccept: null
-  tpadeny: null
-  tpacancel: null
-  tpatoggle: null
-  tpaheretoggle: null
-  tpagui: null
-  tpaheregui: null
-  tpauto: null
+    description: List AFK areas
+    usage: /<command>
+  stats:
+    description: Show player statistics
+    usage: /<command>
+  store:
+    description: Open the server store
+    usage: /<command>
+  tpa:
+    description: Request to teleport to a player
+    usage: /<command>
+  tpahere:
+    description: Request a player to teleport to you
+    usage: /<command>
+  tpaccept:
+    description: Accept a teleport request
+    usage: /<command>
+  tpadeny:
+    description: Deny a teleport request
+    usage: /<command>
+  tpacancel:
+    description: Cancel your teleport request
+    usage: /<command>
+  tpatoggle:
+    description: Toggle teleport requests
+    usage: /<command>
+  tpaheretoggle:
+    description: Toggle teleport-here requests
+    usage: /<command>
+  tpagui:
+    description: Open the teleport request menu
+    usage: /<command>
+  tpaheregui:
+    description: Open the teleport-here menu
+    usage: /<command>
+  tpauto:
+    description: Toggle automatically accepting teleport requests
+    usage: /<command>
   team:
     aliases:
     - teams
+    description: Manage your team
+    usage: /<command>
   tool:
     aliases:
     - tools
     permission: tools.admin
+    description: Manage special tools
+    usage: /<command>
   help:
     aliases:
     - guide
     permission: help.use
+    description: Show help
+    usage: /<command>
   nv:
     description: Toggle persistent NightVision or reload its config
     usage: /nv [reload]
   setwarp:
     usage: /setwarp <name>
+    description: Create a warp
   delwarp:
     usage: /delwarp <name>
+    description: Delete a warp
   warp:
     usage: /warp <name>
     aliases:
     - warps
-
+    description: Teleport to a warp
   spawner:
     permission: spawner.admin
     usage: /spawner give <spawner> [amount]
+    description: Give spawners
   enderchest:
     aliases:
     - ec
     - echest
     usage: /enderchest [reload]
+    description: Open your ender chest
   endersee:
     usage: /endersee <player>
+    description: View another player's ender chest
+  core:
+    description: Reload Core
+    usage: /core reload
+    permission: core.reload
 permissions:
-  enderchest.use:
+  afk.admin:
+    default: op
+  afk.bypass:
+    default: false
+  afk.use:
     default: true
-  enderchest.admin:
-    default: op
-  enderchest.reload:
-    default: op
-  help.use:
-    default: true
-  help.reload:
-    default: op
-  core.warps.admin:
-    default: op
-  core.warps.use:
-    default: true
-  core.warps.bypasscountdown:
-    default: op
-  core.nightvision.use:
-    default: true
-  core.nightvision.reload:
-    default: op
-  core.chathover.reload:
-    default: op
   auction.admin:
     default: op
   auction.fastbuy:
     default: false
   auction.fastsell:
     default: false
+  baltop.reload:
+    default: op
   baltop.use:
-    default: true
-  billford.use:
     default: true
   billford.admin:
     default: op
   billford.bypass:
     default: false
+  billford.use:
+    default: true
+  bounty.reload:
+    default: op
   bounty.use:
     default: true
   combat.bypass:
     default: false
+  combat.reload:
+    default: op
+  core.chathover.reload:
+    default: op
+  core.nightvision.reload:
+    default: op
+  core.nightvision.use:
+    default: true
+  core.reload:
+    default: op
+  core.warps.admin:
+    default: op
+  core.warps.bypasscountdown:
+    default: op
+  core.warps.use:
+    default: true
   crates.admin:
     default: op
   crates.use:
     default: true
   crates.view:
     default: false
-  deathmessages.toggle:
-    default: true
   deathmessages.admin:
     default: op
+  deathmessages.toggle:
+    default: true
+  discord.reload:
+    default: op
+  enderchest.admin:
+    default: op
+  enderchest.reload:
+    default: op
+  enderchest.use:
+    default: true
+  help.reload:
+    default: op
+  help.use:
+    default: true
   home.bypass:
     default: op
   home.others:
     default: op
+  home.reload:
+    default: op
   keyall.admin:
+    default: op
+  killreward.reload:
+    default: op
+  leaderboards.reload:
     default: op
   leaderboards.use:
     default: true
-  leaderboards.reload:
+  media.reload:
+    default: op
+  media.use:
+    default: true
+  msg.reload:
     default: op
   msg.use:
     default: true
-  media.use:
-    default: true
-  order.use:
-    default: true
+  msgblock.reload:
+    default: op
   order.admin:
     default: op
     children:
       order.use: true
+  order.use:
+    default: true
   paycore.admin:
     default: op
   paycore.bal.other:
     default: op
-  paycore.paytoggle:
-    default: true
   paycore.payguitoggle:
     default: true
-  rtp.use:
+  paycore.paytoggle:
     default: true
+  plots.admin.build:
+    default: op
   rtp.admin:
     default: op
   rtp.bypass:
     default: op
-  sell.use:
+  rtp.use:
     default: true
-  sell.sellaxe:
-    default: op
-  sell.setworth:
-    default: op
-  sell.vip:
-    default: false
-  sell.history.other:
-    default: op
-  sell.reset:
+  rules.reload:
     default: op
   sell.admin:
     default: op
@@ -245,12 +396,34 @@ permissions:
       sell.setworth: true
       sell.history.other: true
       sell.reset: true
+  sell.history.other:
+    default: op
+  sell.reload:
+    default: op
+  sell.reset:
+    default: op
+  sell.sellaxe:
+    default: op
+  sell.setworth:
+    default: op
+  sell.use:
+    default: true
+  sell.vip:
+    default: false
+  settings.reload:
+    default: op
   shards.admin:
     default: op
+  shards.pay:
+    default: true
   shards.use:
     default: true
   shards.vip:
     default: false
+  shop.add:
+    default: op
+  shop.addshop:
+    default: op
   shop.admin:
     default: op
     children:
@@ -259,33 +432,31 @@ permissions:
       shop.addshop: true
       shop.removeshop: true
       shop.use: true
-  shop.use:
-    default: true
-  shop.add:
+  shop.reload:
     default: op
   shop.remove:
     default: op
-  shop.addshop:
-    default: op
   shop.removeshop:
     default: op
-  spawn.use:
+  shop.use:
     default: true
   spawn.admin:
     default: op
   spawn.bypass:
     default: false
-  afk.use:
+  spawn.use:
     default: true
-  afk.admin:
+  spawner.admin:
     default: op
-  afk.bypass:
-    default: false
+  stats.reload:
+    default: op
   stats.use:
     default: true
-  tpa.admin:
+  store.reload:
     default: op
   team.admin:
     default: op
   team.home.bypass:
     default: false
+  tpa.admin:
+    default: op
