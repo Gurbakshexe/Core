@@ -97,6 +97,15 @@ public final class Sched {
         return new Handle(bt::cancel);
     }
 
+    public static Handle regionTimer(Plugin plugin, Location loc, Runnable task, long delayTicks, long periodTicks) {
+        if (FOLIA) {
+            io.papermc.paper.threadedregions.scheduler.ScheduledTask st = Bukkit.getRegionScheduler().runAtFixedRate(plugin, loc, t -> task.run(), Math.max(1L, delayTicks), Math.max(1L, periodTicks));
+            return new Handle(st::cancel);
+        }
+        BukkitTask bt = Bukkit.getScheduler().runTaskTimer(plugin, task, delayTicks, periodTicks);
+        return new Handle(bt::cancel);
+    }
+
     public static Handle entity(Plugin plugin, Entity entity, Runnable task) {
         if (FOLIA) {
             entity.getScheduler().run(plugin, t -> task.run(), null);
